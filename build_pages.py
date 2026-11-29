@@ -26,7 +26,7 @@ SLUGS = {
     'Grey Oasis': 'grey-oasis', 'Grey Altura': 'grey-altura',
 }
 # The enquiry form's <option> text, where it differs from the card name.
-FORM_OPTION = {'The Eden II': 'EDEN II'}
+FORM_OPTION = {}   # card name -> enquiry form option, only where the two differ
 
 # Brochure pages shown on each development page, as (page, caption). `./build.sh render`
 # re-exports them from the PDFs into assets/projects/<slug>/; a normal build only reads them.
@@ -157,6 +157,8 @@ def parse_cards(src):
             'name': name, 'slug': SLUGS[name],
             'status': g(r'data-status="([^"]*)"'), 'stage': int(g(r'data-stage="([^"]*)"') or 0),
             'updated': g(r'data-updated="([^"]*)"'),
+            'stage_label': html.unescape(g(r'data-stage-label="([^"]*)"')),
+            'media': g(r'data-media="([^"]*)"'),
             'cover': g(r'<img src="([^"]*)"'), 'alt': html.unescape(g(r'alt="([^"]*)"')),
             'loc': html.unescape(g(r'text-slate mt-2">(.*?)</p>')),
             'desc': html.unescape(g(r'<p class="text-body text-sm mt-3[^>]*>(.*?)</p>')),
@@ -175,7 +177,15 @@ def parse_units(src):
     return json.loads(out)
 
 
-def stage_label(st):
+MEDIA_CAPTION = {
+    'impression': '<figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-4">Artist&rsquo;s impression</figcaption>',
+    'photo': '<figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-4">Site photograph</figcaption>',
+}
+
+
+def stage_label(st, override=''):
+    if override:
+        return override
     return 'In planning' if st == 0 else ('Delivered' if st >= 5 else STAGES[st])
 
 
@@ -366,7 +376,7 @@ def page(card, cards, units, head, header, footer):
           </div>
           <figure class="hero-in" style="animation-delay:.3s">
             <div class="gal">{img}</div>
-            <figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-4">Artist&rsquo;s impression</figcaption>
+            {MEDIA_CAPTION.get(card['media'], '')}
           </figure>
         </div>
       </div>
@@ -378,11 +388,11 @@ def page(card, cards, units, head, header, footer):
         <dl class="reveal grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-t border-line pt-10" data-delay="1">
           <div><dt class="eyebrow text-[10px] mb-2">Status</dt><dd class="display text-xl text-porcelain">{e(STATUS[card['status']])}</dd></div>
           <div><dt class="eyebrow text-[10px] mb-2">Location</dt><dd class="display text-xl text-porcelain">{e(card['loc'])}</dd></div>
-          <div><dt class="eyebrow text-[10px] mb-2">Delivery stage</dt><dd class="display text-xl text-porcelain">{e(stage_label(st))}</dd></div>
+          <div><dt class="eyebrow text-[10px] mb-2">Delivery stage</dt><dd class="display text-xl text-porcelain">{e(stage_label(st, card['stage_label']))}</dd></div>
           <div><dt class="eyebrow text-[10px] mb-2">Target</dt><dd class="display text-xl text-porcelain" id="target" data-raw="{e(card['updated'])}" data-stage="{st}">{e(card['updated'].title() if st in (0, 5) else 'Schedule on request')}</dd></div>
         </dl>
         <div class="reveal max-w-xl mt-12" data-delay="2">
-          <div class="flex items-center gap-1.5" role="img" aria-label="Delivery progress: {e(stage_label(st))}">{track}</div>
+          <div class="flex items-center gap-1.5" role="img" aria-label="Delivery progress: {e(stage_label(st, card['stage_label']))}">{track}</div>
           <div class="hidden sm:flex justify-between mono text-[9px] uppercase tracking-[0.14em] text-muted mt-3" aria-hidden="true">{''.join(f'<span>{s}</span>' for s in STAGES)}</div>
         </div>
       </div>
@@ -485,8 +495,22 @@ def page(card, cards, units, head, header, footer):
 '''
 
 
+def apply_site_config(src):
+    """Write the contact email from site.json into index.html wherever it appears."""
+    email = json.loads((ROOT / 'site.json').read_text())['email']
+    src = re.sub(r'(<a data-site-email href="mailto:)[^"]*("[^>]*>)[^<]*(</a>)', lambda m: m[1] + email + m[2] + email + m[3], src)
+    src = re.sub(r'("email": ")[^"]*(")', lambda m: m[1] + email + m[2], src, count=1)
+    src = re.sub(r"(const SITE_EMAIL = ')[^']*(')", lambda m: m[1] + email + m[2], src, count=1)
+    return src
+
+
 def main():
     src = (ROOT / 'index.html').read_text()
+    new = apply_site_config(src)
+    if new != src:
+        (ROOT / 'index.html').write_text(new)
+        print('updated email in index.html from site.json')
+    src = new
     cards, units = parse_cards(src), parse_units(src)
 
     icon = re.search(r'  <link rel="icon"[^\n]*\n', src).group(0)

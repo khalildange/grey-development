@@ -522,17 +522,11 @@
     .circ:hover { border-color: var(--gold); color: var(--gold); }
     .btn[disabled] { opacity:.6; cursor:wait; }
 
-    /* Hero nav reveal — over the hero the bar carries only the wordmark and the
-       menu button; the links, the Enquire pill and the Charcoal ground fade in
-       after 80px of scroll (§10). */
-    #siteHeader:not(.scrolled) .nav-reveal { opacity:0; pointer-events:none; transform: translateY(-8px); }
+    /* Hero nav — on desktop (lg+) the links and the Enquire pill show from load and the
+       menu button is hidden. Below lg, over the hero, the bar carries only the wordmark
+       and the menu button; the Enquire pill fades in after 80px of scroll (§10). */
+    @media (max-width:1023px) { #siteHeader:not(.scrolled) .nav-reveal { opacity:0; pointer-events:none; transform: translateY(-8px); } }
     .nav-reveal { transition: opacity .32s ease, transform .32s cubic-bezier(.4,0,.2,1); }
-    /* The links are hidden over the hero, so the menu button has to be reachable at
-       every width there — otherwise the desktop hero offers no navigation at all. */
-    @media (min-width:1024px){
-      #siteHeader:not(.scrolled) #menuBtn { display:inline-flex; }
-      #mobileMenu:not(.hidden) { display:block; }
-    }
 
     /* ---- Hero slideshow ----
        Cross-fade between featured developments, with a slow 6% drift on the visible
@@ -794,6 +788,15 @@
       #projectGrid article, .modal-panel, .modal-backdrop, #fabMenu, #fab { transition:none !important; }
       .spinner { animation-duration:1.4s; }
     }
+    /* MEDIA FLAG: data-media="impression" | "photo" on an image wrapper prints the caption,
+       so a real site photograph can replace a render without touching the layout. */
+    [data-media] { position: relative; }
+    [data-media]::before { position:absolute; right:.75rem; bottom:.75rem; z-index:2; pointer-events:none;
+      font: 500 9px/1 'Century Gothic','URW Gothic','Avant Garde','Avenir Next','Avenir','Segoe UI',Arial,sans-serif;
+      letter-spacing:.16em; text-transform:uppercase; color:#F2F0EC; background:rgba(24,25,27,.78);
+      padding:.45rem .6rem; border-radius:999px; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    [data-media="impression"]::before { content:"Artist\2019s impression"; }
+    [data-media="photo"]::before { content:"Site photograph"; }
   </style>
 
   <!-- Loaded AFTER the custom styles above, because the Play CDN injected its
@@ -801,7 +804,7 @@
        winning ties against the component classes above (e.g. text-offwhite over
        .display, text-[9px] over .eyebrow) or the hero headline turns Charcoal on a
        Charcoal ground. Verified by diffing computed styles against the CDN build. -->
-  <link rel="stylesheet" href="assets/tailwind.css?v=d27de5d7" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=870b53a3" />
 </head>
 
 <body class="bg-ink text-body">
@@ -871,7 +874,7 @@
 
           <div class="min-w-0 lg:flex-1">
             <h2 class="hero-in display display--hero text-offwhite" style="animation-delay:.18s">Built to the standard you were promised.</h2>
-            <p class="hero-in text-offwhite/80 text-sm sm:text-base mt-4 sm:mt-5 max-w-xl leading-relaxed" style="animation-delay:.3s">Residential and mixed-use developments across Abuja and Kaduna &mdash; designed, built and delivered by one accountable team.</p>
+            <p class="hero-in text-offwhite/95 font-medium text-sm sm:text-base mt-4 sm:mt-5 max-w-xl leading-relaxed" style="animation-delay:.3s">Residential and mixed-use developments across Abuja and Kaduna &mdash; designed, built and delivered by one accountable team.</p>
 
         <!-- Quick search: drives the portfolio filters below -->
         <form id="heroSearch" class="hero-in mt-7 sm:mt-9 max-w-3xl" style="animation-delay:.42s" aria-label="Find a development">
@@ -988,13 +991,14 @@
 
           <!-- Shafa's Residences -->
           <article class="reveal group overflow-hidden bg-panel border border-line flex flex-col" data-status="selling" data-location="katampe" data-stage="3" data-updated="FEB 2027">
-            <div class="zoomable relative aspect-[4/3] overflow-hidden">
+            <div class="zoomable relative aspect-[4/3] overflow-hidden" data-media="impression">
               <img src="assets/projects/view-shafas-1100.jpg" srcset="assets/projects/view-shafas-1100.jpg 1100w, assets/projects/view-shafas-2000.jpg 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="664" alt="Shafa's Residences — the terraces, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <span class="absolute top-4 left-4 eyebrow text-[10px] px-3 py-1.5 rounded-full bg-[#18191B]/85 border border-gold/40 text-gold backdrop-blur-sm">Now Selling</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
               <h3 class="display text-xl text-porcelain"><a href="developments/shafas-residences/" class="hover:underline underline-offset-4 decoration-1">Shafa's Residences</a></h3>
               <p class="mono text-[11px] uppercase tracking-[0.18em] text-slate mt-2">Katampe, Abuja</p>
+              <p class="card-specs mono text-[10px] uppercase tracking-[0.16em] text-offwhite/75 mt-1.5">4-bed terrace &asymp;267 m&sup2; &middot; 3-bed flat &asymp;169 m&sup2;</p>
               <p class="text-body text-sm mt-3 leading-relaxed flex-1">An exclusive residential development of considered terraces and flats, minutes from Maitama.</p>
               <div class="tl mt-5 pt-4 border-t border-line">
                 <div class="flex items-center justify-between mb-2.5">
@@ -1013,13 +1017,14 @@
 
           <!-- Amrah's Villas -->
           <article class="reveal group overflow-hidden bg-panel border border-line flex flex-col" data-status="selling" data-location="katampe" data-stage="2" data-updated="OCT 2026" data-delay="1">
-            <div class="zoomable relative aspect-[4/3] overflow-hidden">
+            <div class="zoomable relative aspect-[4/3] overflow-hidden" data-media="impression">
               <img src="assets/projects/view-amrahs-villas-1100.jpg" srcset="assets/projects/view-amrahs-villas-1100.jpg 1100w, assets/projects/view-amrahs-villas-2000.jpg 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="664" alt="Amrah's Villas — front elevation of the semi-detached duplexes, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <span class="absolute top-4 left-4 eyebrow text-[10px] px-3 py-1.5 rounded-full bg-[#18191B]/85 border border-gold/40 text-gold backdrop-blur-sm">Now Selling</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
               <h3 class="display text-xl text-porcelain"><a href="developments/amrahs-villas/" class="hover:underline underline-offset-4 decoration-1">Amrah's Villas</a></h3>
               <p class="mono text-[11px] uppercase tracking-[0.18em] text-slate mt-2">Katampe, Abuja</p>
+              <p class="card-specs mono text-[10px] uppercase tracking-[0.16em] text-offwhite/75 mt-1.5">4-bed semi-detached duplex</p>
               <p class="text-body text-sm mt-3 leading-relaxed flex-1">A collection of semi-detached duplex residences in Katampe — fully serviced with power, water, gas and home automation.</p>
               <div class="tl mt-5 pt-4 border-t border-line">
                 <div class="flex items-center justify-between mb-2.5">
@@ -1038,13 +1043,14 @@
 
           <!-- Eden I -->
           <article class="reveal group overflow-hidden bg-panel border border-line flex flex-col" data-status="completed" data-location="katampe" data-stage="5" data-updated="COMPLETE">
-            <div class="zoomable relative aspect-[4/3] overflow-hidden">
+            <div class="zoomable relative aspect-[4/3] overflow-hidden" data-media="impression">
               <img src="assets/projects/view-eden-i-1100.jpg" srcset="assets/projects/view-eden-i-1100.jpg 1100w, assets/projects/view-eden-i-2000.jpg 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="664" alt="Eden I — the terrace homes seen from the estate road, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <span class="absolute top-4 left-4 eyebrow text-[10px] px-3 py-1.5 rounded-full bg-[#18191B]/85 border border-gold/40 text-gold backdrop-blur-sm">Completed</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
               <h3 class="display text-xl text-porcelain"><a href="developments/eden-i/" class="hover:underline underline-offset-4 decoration-1">Eden I</a></h3>
               <p class="mono text-[11px] uppercase tracking-[0.18em] text-slate mt-2">Katampe, Abuja</p>
+              <p class="card-specs mono text-[10px] uppercase tracking-[0.16em] text-offwhite/75 mt-1.5">4-bed townhome &middot; 360 m&sup2;</p>
               <p class="text-body text-sm mt-3 leading-relaxed flex-1">The first in the EDEN line — a collection of four-bedroom townhomes delivered to the GREY standard.</p>
               <div class="tl mt-5 pt-4 border-t border-line">
                 <div class="flex items-center justify-between mb-2.5">
@@ -1061,15 +1067,16 @@
             </div>
           </article>
 
-          <!-- EDEN II -->
+          <!-- The Eden II -->
           <article class="reveal group overflow-hidden bg-panel border border-line flex flex-col" data-status="selling" data-location="katampe" data-stage="2" data-updated="APR 2027" data-delay="1">
-            <div class="zoomable relative aspect-[4/3] overflow-hidden">
+            <div class="zoomable relative aspect-[4/3] overflow-hidden" data-media="impression">
               <img src="assets/projects/view-eden-ii-1100.jpg" srcset="assets/projects/view-eden-ii-1100.jpg 1100w, assets/projects/view-eden-ii-2000.jpg 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="664" alt="The Eden II — front elevation of the terrace homes, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
-              <span class="absolute top-4 left-4 eyebrow text-[10px] px-3 py-1.5 rounded-full bg-[#18191B]/85 border border-gold/40 text-gold backdrop-blur-sm">Selling</span>
+              <span class="absolute top-4 left-4 eyebrow text-[10px] px-3 py-1.5 rounded-full bg-[#18191B]/85 border border-gold/40 text-gold backdrop-blur-sm">Now Selling</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
               <h3 class="display text-xl text-porcelain"><a href="developments/eden-ii/" class="hover:underline underline-offset-4 decoration-1">The Eden II</a></h3>
               <p class="mono text-[11px] uppercase tracking-[0.18em] text-slate mt-2">Katampe, Abuja</p>
+              <p class="card-specs mono text-[10px] uppercase tracking-[0.16em] text-offwhite/75 mt-1.5">4-bed terrace &middot; 280 m&sup2; &middot; flats</p>
               <p class="text-body text-sm mt-3 leading-relaxed flex-1">A contemporary residential development continuing the EDEN line — refined living, built to the GREY standard.</p>
               <div class="tl mt-5 pt-4 border-t border-line">
                 <div class="flex items-center justify-between mb-2.5">
@@ -1080,21 +1087,22 @@
               </div>
               <div class="flex flex-wrap items-center gap-3 mt-6">
                 <a href="#contact" class="btn btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm">Enquire</a>
-                <button type="button" class="unit-trigger btn btn-secondary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm" data-unit="EDEN II">Units &amp; plans</button>
-                <a href="assets/brochures/eden-ii-brochure.pdf" rel="noopener" data-title="EDEN II" class="brochure-trigger text-sm text-muted hover:text-porcelain t-micro py-1">Brochure &rarr;</a>
+                <button type="button" class="unit-trigger btn btn-secondary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm" data-unit="The Eden II">Units &amp; plans</button>
+                <a href="assets/brochures/eden-ii-brochure.pdf" rel="noopener" data-title="The Eden II" class="brochure-trigger text-sm text-muted hover:text-porcelain t-micro py-1">Brochure &rarr;</a>
               </div>
             </div>
           </article>
 
           <!-- Grey Oasis -->
           <article class="reveal group overflow-hidden bg-panel border border-line flex flex-col" data-status="coming" data-location="kaduna" data-stage="0" data-updated="PLANNING" data-delay="1">
-            <div class="zoomable relative aspect-[4/3] overflow-hidden">
+            <div class="zoomable relative aspect-[4/3] overflow-hidden" data-media="impression">
               <img src="assets/projects/hero-grey-oasis-1100.jpg" srcset="assets/projects/hero-grey-oasis-1100.jpg 1100w, assets/projects/hero-grey-oasis-2000.jpg 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="618" alt="Grey Oasis — luxury townhouses at night, Unguwan Rimi GRA, Kaduna. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <span class="absolute top-4 left-4 eyebrow text-[10px] px-3 py-1.5 rounded-full bg-[#18191B]/85 border border-gold/40 text-gold backdrop-blur-sm">Coming Soon</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
               <h3 class="display text-xl text-porcelain"><a href="developments/grey-oasis/" class="hover:underline underline-offset-4 decoration-1">Grey Oasis</a></h3>
               <p class="mono text-[11px] uppercase tracking-[0.18em] text-slate mt-2">Kaduna, Nigeria</p>
+              <p class="card-specs mono text-[10px] uppercase tracking-[0.16em] text-offwhite/75 mt-1.5">4-bed townhouse</p>
               <p class="text-body text-sm mt-3 leading-relaxed flex-1">A collection of luxury townhouses in Kaduna — exclusive living, timeless value.</p>
               <div class="tl mt-5 pt-4 border-t border-line">
                 <div class="flex items-center justify-between mb-2.5">
@@ -1112,7 +1120,7 @@
           </article>
 
           <!-- Grey Altura -->
-          <article class="reveal group overflow-hidden bg-panel border border-line flex flex-col" data-status="selling" data-location="mabushi" data-stage="0" data-updated="PLANNING">
+          <article class="reveal group overflow-hidden bg-panel border border-line flex flex-col" data-status="selling" data-location="mabushi" data-stage="0" data-stage-label="Off-plan" data-updated="ON REQUEST">
             <div class="zoomable relative aspect-[4/3] overflow-hidden">
               <img src="assets/projects/grey-altura-cover.jpg" width="1000" height="707" alt="Grey Altura brochure cover — Mabushi, Abuja" loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <span class="absolute top-4 left-4 eyebrow text-[10px] px-3 py-1.5 rounded-full bg-[#18191B]/85 border border-gold/40 text-gold backdrop-blur-sm">Now Selling</span>
@@ -1505,8 +1513,8 @@
       <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20 grid lg:grid-cols-2 gap-12">
         <div>
           <p class="reveal eyebrow text-[11px] mb-4">07 | Get in touch</p>
-          <h2 class="reveal display text-3xl sm:text-5xl text-porcelain">Let's build <span class="gradword">something enduring.</span></h2>
-          <p class="reveal text-body mt-5 leading-relaxed max-w-md" data-delay="1">Tell us about your project — a home, a development, or an investment. Our team responds within one business day.</p>
+          <h2 class="reveal display text-3xl sm:text-5xl text-porcelain">Let&rsquo;s build the home you&rsquo;ll <span class="gradword">want to inherit.</span></h2>
+          <p class="reveal text-body mt-5 leading-relaxed max-w-md" data-delay="1">Tell us about your plot, your budget or the development you are weighing up — a home, a development or an investment. Our team responds within one business day.</p>
 
           <ul class="mt-10 space-y-6">
             <li class="reveal flex items-start gap-4" data-delay="1">
@@ -1523,7 +1531,7 @@
             </li>
             <li class="reveal flex items-start gap-4" data-delay="2">
               <span class="w-11 h-11 rounded-full bg-gold/10 border border-gold/25 grid place-items-center text-muted shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg></span>
-              <div><p class="eyebrow text-[10px]">Email</p><a href="mailto:greydevelopment.ng@gmail.com" class="text-porcelain hover:text-porcelain t-micro break-all">greydevelopment.ng@gmail.com</a></div>
+              <div><p class="eyebrow text-[10px]">Email</p><a data-site-email href="mailto:greydevelopment.ng@gmail.com" class="text-porcelain hover:text-porcelain t-micro break-all">greydevelopment.ng@gmail.com</a></div>
             </li>
           </ul>
 
@@ -1537,7 +1545,7 @@
         <!-- Form -->
         <div class="reveal glass-strong p-7 sm:p-9" data-delay="1">
           <!-- NOTE: no backend. On submit this opens the visitor's email app pre-addressed
-               to greydevelopment.ng@gmail.com (mailto fallback). To auto-collect submissions,
+               to the address in site.json (mailto fallback). To auto-collect submissions,
                sign up at https://formspree.io, set <form action="https://formspree.io/f/XXXX" method="POST">
                and remove the JS submit handler at the bottom of this file. -->
           <form id="quoteForm" novalidate>
@@ -1561,7 +1569,7 @@
                 <option>Shafa's Residences</option>
                 <option>Amrah's Villas</option>
                 <option>Eden I</option>
-                <option>EDEN II</option>
+                <option>The Eden II</option>
                 <option>Grey Oasis</option>
                 <option>Grey Altura</option>
                 <option>Real Estate</option>
@@ -1592,24 +1600,6 @@
     </section>
 
     <!-- ============ CTA STRIP ============ -->
-    <!-- ============ CLOSING STATEMENT ============ -->
-    <section class="on-void relative isolate overflow-hidden border-t border-line">
-      <img src="assets/projects/hero-grey-oasis-1100.jpg" width="1100" height="618" srcset="assets/projects/hero-grey-oasis-1100.jpg 1100w, assets/projects/hero-grey-oasis-2000.jpg 2000w" sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async"
-           class="absolute inset-0 w-full h-full object-cover object-center" />
-      <!-- 68% is the floor that keeps Off White above 4.5:1 even over a pure-white
-           pixel of the render: 0.32*255 + 0.68*24 = 98, giving 5.8:1. -->
-      <div class="absolute inset-0 bg-[#18191B]/68" aria-hidden="true"></div>
-      <div class="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20 py-24 sm:py-[104px] text-center">
-        <p class="reveal eyebrow text-[11px] mb-6">06 / Start a conversation</p>
-        <h3 class="reveal display text-3xl sm:text-5xl lg:text-6xl text-porcelain max-w-3xl mx-auto" data-delay="1">Let&rsquo;s build the home you&rsquo;ll want to inherit.</h3>
-        <p class="reveal text-offwhite/85 mt-6 max-w-xl mx-auto leading-relaxed" data-delay="2">Tell us about your plot, your budget or the development you are weighing up. We respond within one business day.</p>
-        <div class="reveal flex flex-col sm:flex-row gap-3 justify-center mt-9" data-delay="2">
-          <a href="#contact" class="btn btn-invert inline-flex justify-center items-center gap-2 px-8 py-3.5">Start an enquiry</a>
-          <a href="tel:+2348078963703" class="btn btn-invert-secondary inline-flex justify-center items-center gap-2 px-8 py-3.5">Call 0807 896 3703</a>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- ============ FOOTER ============ -->
@@ -1643,7 +1633,7 @@
             <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=No.%202%20William%20F.%20Kumuyi%20Street%2C%20Kado%2C%20Abuja%2C%20Nigeria" target="_blank" rel="noopener" class="hover:text-porcelain t-micro">No. 2 William F. Kumuyi Street,<br/>Kado, Abuja</a></li>
             <li><a href="tel:+2348078963703" class="hover:text-porcelain t-micro">0807 896 3703</a></li>
             <li><a href="tel:+2349075024879" class="hover:text-porcelain t-micro">0907 502 4879</a></li>
-            <li><a href="mailto:greydevelopment.ng@gmail.com" class="hover:text-porcelain t-micro break-all">greydevelopment.ng@gmail.com</a></li>
+            <li><a data-site-email href="mailto:greydevelopment.ng@gmail.com" class="hover:text-porcelain t-micro break-all">greydevelopment.ng@gmail.com</a></li>
             <li class="pt-2">
               <span class="flex items-center gap-2">
                 <a href="https://instagram.com/greydevelopment_ng" target="_blank" rel="noopener" class="w-9 h-9 grid place-items-center border border-line hover:border-gold t-micro" aria-label="GREY Development on Instagram"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.9.07s-3.63 0-4.9-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.58 2.2 15.2 2.2 12s0-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.21 8.8 2.2 12 2.2Zm0 1.8c-3.15 0-3.5 0-4.75.07-.9.04-1.38.19-1.7.32-.43.16-.74.36-1.06.68-.32.32-.52.63-.68 1.06-.13.32-.28.8-.32 1.7C3.2 8.5 3.2 8.85 3.2 12s0 3.5.07 4.75c.04.9.19 1.38.32 1.7.16.43.36.74.68 1.06.32.32.63.52 1.06.68.32.13.8.28 1.7.32 1.25.07 1.6.07 4.75.07s3.5 0 4.75-.07c.9-.04 1.38-.19 1.7-.32.43-.16.74-.36 1.06-.68.32-.32.52-.63.68-1.06.13-.32.28-.8.32-1.7.07-1.25.07-1.6.07-4.75s0-3.5-.07-4.75c-.04-.9-.19-1.38-.32-1.7a2.85 2.85 0 0 0-.68-1.06 2.85 2.85 0 0 0-1.06-.68c-.32-.13-.8-.28-1.7-.32C15.5 4 15.15 4 12 4Zm0 3.06A4.94 4.94 0 1 1 12 16.94 4.94 4.94 0 0 1 12 7.06Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.14-.94a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg></a>
@@ -1758,6 +1748,7 @@
 
   <!-- ============ SCRIPTS ============ -->
   <script>
+    const SITE_EMAIL = 'greydevelopment.ng@gmail.com'; // written by build_pages.py from site.json
     document.getElementById('year').textContent = new Date().getFullYear();
 
     const header = document.getElementById('siteHeader');
@@ -1899,7 +1890,7 @@
       const body = encodeURIComponent('Name: ' + vals.name + '\nPhone: ' + vals.phone + '\nEmail: ' + vals.email + '\nInterested in: ' + vals.service + '\n\nProject details:\n' + vals.message);
       // Brief, honest "preparing" state, then hand off to the visitor's mail app.
       setTimeout(() => {
-        try { window.location.href = 'mailto:greydevelopment.ng@gmail.com?subject=' + subject + '&body=' + body; } catch (_) {}
+        try { window.location.href = 'mailto:' + SITE_EMAIL + '?subject=' + subject + '&body=' + body; } catch (_) {}
         setLoading(false);
         formSuccess.classList.remove('hidden');
         formSuccess.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
@@ -1998,7 +1989,7 @@
           frag += '<span class="tl-seg ' + cls + '"></span>';
         }
         track.innerHTML = frag;
-        const label = stage === 0 ? 'In planning' : (stage >= 5 ? 'Delivered' : STAGES[stage]);
+        const label = (card && card.dataset.stageLabel) || (stage === 0 ? 'In planning' : (stage >= 5 ? 'Delivered' : STAGES[stage]));
         tl.querySelector('.tl-stage').textContent = label;
         tl.querySelector('.tl-updated').textContent = deliveryTarget(card && card.dataset.updated, stage);
         track.setAttribute('role', 'img');
@@ -2018,7 +2009,7 @@
         const loc  = (card.querySelector('.mono') || {}).textContent || '';
         let st = parseInt(card.dataset.stage || '0', 10); if (isNaN(st)) st = 0;
         st = Math.max(0, Math.min(5, st));
-        const stage = st === 0 ? 'In planning' : (st >= 5 ? 'Delivered' : STAGES[st]);
+        const stage = card.dataset.stageLabel || (st === 0 ? 'In planning' : (st >= 5 ? 'Delivered' : STAGES[st]));
         const target = deliveryTarget(card.dataset.updated, st);
         html += '<tr class="border-b border-line align-top">' +
           '<td class="py-4 pr-4 text-porcelain font-medium">' + name + '</td>' +
@@ -2051,7 +2042,7 @@
     // Eden II room areas are the published sheet schedules (A-01..A-04);
     // Shafa's areas are the brochure's own summed room-schedule figures.
     const UNIT_DATA = {
-      "EDEN II": {
+      "The Eden II": {
         brochure: 'assets/brochures/eden-ii-brochure.pdf',
         meta: 'Katampe District, Abuja — Iduriaseobo Igba Ave',
         price: 'Price available on request',

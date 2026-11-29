@@ -67,6 +67,12 @@ blocks.** The utilities are expected to win ties against the component classes
 above them (`text-offwhite` over `.display`, `text-[9px]` over `.eyebrow`).
 Moving the link earlier turns the hero headline Charcoal on a Charcoal ground.
 
+## Site settings
+
+- **Contact email** lives in `site.json`. Change it there and run `./build.sh`; the build writes it into the contact section, the footer, the form's mail fallback and the search-engine data on every page.
+- **Delivery stage label**: a card's stage comes from `data-stage` (0 = In planning … 5 = Delivered). Add `data-stage-label="Off-plan"` (or any text) to a card's `<article>` to override the label on the card, the Invest table and the development page.
+- **Photo or render**: each card image wrapper carries `data-media="impression"`, which prints an "Artist's impression" tag on the image and caption on the development page. When a real site photograph replaces the image, change it to `data-media="photo"` (shows "Site photograph"), update the alt text, and rebuild. Leave the attribute off for artwork such as a brochure cover.
+
 ## Images
 
 Covers are sized for their render box (~410px CSS, 820px at 2x DPR) and carry
