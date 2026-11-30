@@ -95,9 +95,10 @@
       --void-72:#18191B; --void-64:#18191B; --void-40:#878787; --void-14:rgba(135,135,135,.30);
       --gold-soft:#DAA520; --gold-deep:#18191B;
       --ow-80:rgba(252,252,252,.80); --ow-64:#878787; --ow-14:rgba(135,135,135,.30);
-      /* Radius — DEVIATION from §10 ("Radius 0 px, no rounded corners anywhere"),
-         adopted at the owner's direction to match the SOLEN reference. */
-      --r-card:14px; --r-img:16px; --r-pill:999px; --r-chip:10px;
+      /* Radius — 2px across buttons, chips, badges, cards, images and fields, at the
+         owner's direction (Nov 2026), replacing the earlier rounded SOLEN geometry.
+         Close to §10's "Radius 0 px"; the 2px only softens anti-aliasing on edges. */
+      --r-card:2px; --r-img:2px; --r-pill:2px; --r-chip:2px;
       /* §10 — 8px base spacing scale */
       --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px;
     }
@@ -209,7 +210,7 @@
     #mobileMenu .border-line { border-color: var(--ow-14); }
 
 
-    /* Rounded geometry (SOLEN reference) */
+    /* Corner geometry: all corners use the 2px radius tokens above */
     .zoomable, .zoomable img, .r-img { border-radius: var(--r-img); overflow:hidden; }
     #projectGrid article, #developments article, .glass, .glass-strong,
     .modal-panel, .fab-item, .hero-card, .hero-picks { border-radius: var(--r-card); }
@@ -306,10 +307,10 @@
     .lb::backdrop { background: rgba(24,25,27,.95); }
     .lb figure { margin:0; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
                  gap:1rem; padding:4.5rem 5.5rem 1.5rem; }
-    .lb img { max-width:100%; max-height:calc(100dvh - 9rem); width:auto; height:auto; object-fit:contain; border-radius:10px; }
+    .lb img { max-width:100%; max-height:calc(100dvh - 9rem); width:auto; height:auto; object-fit:contain; border-radius:2px; }
     .lb figcaption { display:flex; gap:1.25rem; font-size:11px; letter-spacing:.18em; text-transform:uppercase; }
     .lb figcaption .n { color: var(--grey); font-variant-numeric: tabular-nums; }
-    .lb button { position:absolute; width:2.75rem; height:2.75rem; border-radius:50%; display:grid; place-items:center;
+    .lb button { position:absolute; width:2.75rem; height:2.75rem; border-radius:2px; display:grid; place-items:center;
                  border:1px solid rgba(252,252,252,.3); background: rgba(24,25,27,.6); color: var(--offwhite); cursor:pointer;
                  transition: border-color .16s ease, color .16s ease; }
     .lb button:hover { border-color: var(--gold); color: var(--gold); }
@@ -539,7 +540,7 @@
     [data-media]::before { position:absolute; right:.75rem; bottom:.75rem; z-index:2; pointer-events:none;
       font: 500 9px/1 'Century Gothic','URW Gothic','Avant Garde','Avenir Next','Avenir','Segoe UI',Arial,sans-serif;
       letter-spacing:.16em; text-transform:uppercase; color:#F2F0EC; background:rgba(24,25,27,.78);
-      padding:.45rem .6rem; border-radius:999px; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+      padding:.45rem .6rem; border-radius:2px; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
     [data-media="impression"]::before { content:"Artist\2019s impression"; }
     [data-media="photo"]::before { content:"Site photograph"; }
     /* ============ ABOUT PAGE (pilot palette) ============
@@ -596,13 +597,13 @@
     tr.row-link:hover td { background: rgba(252,252,252,.03); }
     /* Preferred-contact pills (enquiry form): same border and ink as the form inputs */
     .pref { cursor:pointer; }
-    .pref span { display:inline-flex; align-items:center; min-height:2.5rem; padding:.5rem 1.1rem; border-radius:999px;
+    .pref span { display:inline-flex; align-items:center; min-height:2.5rem; padding:.5rem 1.1rem; border-radius:2px;
       border:1px solid rgb(135,135,135); font-size:.875rem; color:#18191B; transition: border-color .2s, background .2s, color .2s; }
     .pref:hover span { border-color:#18191B; }
     .pref input:checked + span { border-color:#18191B; background:#18191B; color:#FCFCFC; }
     .pref input:focus-visible + span { outline:2px solid var(--gold); outline-offset:2px; }
   </style>
-  <link rel="stylesheet" href="/assets/tailwind.css?v=4febf20e" />
+  <link rel="stylesheet" href="/assets/tailwind.css?v=4730e1a9" />
 </head>
 
 <body class="bg-ink text-body">
@@ -624,7 +625,7 @@
 
         <div class="flex items-center gap-3">
           <a href="/#contact" class="nav-reveal hidden sm:inline-flex btn btn-invert items-center gap-2 px-5 py-2.5 text-sm">Enquire</a>
-          <button id="menuBtn" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full glass text-porcelain cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <button id="menuBtn" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm glass text-porcelain cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
             <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/></svg>
           </button>
         </div>
@@ -651,7 +652,7 @@
         </nav>
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-end">
           <div>
-            <span class="hero-in inline-block eyebrow text-[10px] px-3 py-1.5 rounded-full border border-gold/40 text-gold" style="animation-delay:.08s">Completed</span>
+            <span class="hero-in inline-block eyebrow text-[10px] px-3 py-1.5 rounded-sm border border-gold/40 text-gold" style="animation-delay:.08s">Completed</span>
             <h1 class="hero-in display display--hero text-offwhite mt-6" style="animation-delay:.16s">Eden I</h1>
             <p class="hero-in mono text-[11px] uppercase tracking-[0.18em] text-muted mt-5" style="animation-delay:.24s">Katampe, Abuja — 3 min Minister’s Hill, 5 min Maitama</p>
             <p class="hero-in text-offwhite/80 mt-6 max-w-xl leading-relaxed" style="animation-delay:.32s">The first in the EDEN line — a collection of four-bedroom townhomes delivered to the GREY standard.</p>
@@ -757,7 +758,7 @@
             <img src="/assets/grey-wordmark-white.png" alt="GREY" width="400" height="81" class="h-8 w-auto" />
             <span class="eyebrow text-[10px] mt-2 tracking-[0.26em]">Development Limited</span>
           </div>
-          <p class="text-stone text-sm leading-relaxed">Realty · Construction · Investment. Architecturally serious developments in Abuja and Kaduna — not just built, but crafted.</p>
+          <p class="text-stone text-sm leading-relaxed">Realty · Construction · Investment. Residential and mixed-use developments in Abuja and Kaduna.</p>
         </div>
 
         <!-- Explore -->
@@ -776,8 +777,8 @@
           <p class="eyebrow text-[11px] mb-4">Get in touch</p>
           <ul class="space-y-3 text-sm text-stone">
             <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=No.%202%20William%20F.%20Kumuyi%20Street%2C%20Kado%2C%20Abuja%2C%20Nigeria" target="_blank" rel="noopener" class="hover:text-porcelain t-micro">No. 2 William F. Kumuyi Street,<br/>Kado, Abuja</a></li>
-            <li><a href="tel:+2348078963703" class="hover:text-porcelain t-micro">0807 896 3703</a></li>
-            <li><a href="tel:+2349075024879" class="hover:text-porcelain t-micro">0907 502 4879</a></li>
+            <li><a href="tel:+2348078963703" class="hover:text-porcelain t-micro">+234 807 896 3703</a></li>
+            <li><a href="tel:+2349075024879" class="hover:text-porcelain t-micro">+234 907 502 4879</a></li>
             <li><a data-site-email href="mailto:greydevelopment.ng@gmail.com" class="hover:text-porcelain t-micro break-all">greydevelopment.ng@gmail.com</a></li>
             <li class="pt-2">
               <span class="flex items-center gap-2">
@@ -799,7 +800,7 @@
 
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mono text-[11px] tracking-wide text-slate">
         <p>&copy; <span id="year">2026</span> GREY DEVELOPMENT LIMITED</p>
-        <p class="hidden md:block text-slate">ABUJA · NIGERIA — 9.07&deg;N 7.48&deg;E</p>
+        <p class="hidden md:block text-slate">Abuja · Nigeria</p>
         <p class="eyebrow text-[10px]">Realty · Construction · Investment</p>
       </div>
     </div>

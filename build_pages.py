@@ -445,7 +445,7 @@ def page(card, cards, units, head, header, footer):
         </nav>
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-end">
           <div>
-            <span class="hero-in inline-block eyebrow text-[10px] px-3 py-1.5 rounded-full border border-gold/40 text-gold" style="animation-delay:.08s">{e(STATUS[card['status']])}</span>
+            <span class="hero-in inline-block eyebrow text-[10px] px-3 py-1.5 rounded-sm border border-gold/40 text-gold" style="animation-delay:.08s">{e(STATUS[card['status']])}</span>
             <h1 class="hero-in display display--hero text-offwhite mt-6" style="animation-delay:.16s">{e(name)}</h1>
             <p class="hero-in mono text-[11px] uppercase tracking-[0.18em] text-muted mt-5" style="animation-delay:.24s">{e(address)}</p>
             <p class="hero-in text-offwhite/80 mt-6 max-w-xl leading-relaxed" style="animation-delay:.32s">{e(desc)}</p>
@@ -629,7 +629,7 @@ def proof_block(cfg):
     fx = ''.join(f'<div><dt class="eyebrow text-[10px] mb-2">{e(f["label"])}</dt><dd class="display text-2xl text-offwhite">{e(f["value"])}</dd></div>' for f in facts)
     qs = ''.join(f'<figure class="border-l-2 border-gold pl-6"><blockquote class="quote text-xl text-offwhite leading-snug">&ldquo;{e(q["quote"])}&rdquo;</blockquote>'
                  f'<figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-4">{e(q.get("who", ""))}</figcaption></figure>' for q in quotes)
-    return (f'<div class="reveal mt-16 border border-line rounded-[14px] p-8 sm:p-10"><p class="eyebrow text-[10px] mb-6">Delivered &middot; Eden I, Katampe</p>'
+    return (f'<div class="reveal mt-16 border border-line rounded-sm p-8 sm:p-10"><p class="eyebrow text-[10px] mb-6">Delivered &middot; Eden I, Katampe</p>'
             + (f'<dl class="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-10">{fx}</dl>' if fx else '')
             + (f'<div class="grid md:grid-cols-2 gap-10">{qs}</div>' if qs else '')
             + '<a href="developments/eden-i/" class="inline-flex items-center gap-2 text-sm text-offwhite mt-8 hover:text-gold t-micro">See Eden I ' + ARROW + '</a></div>')
