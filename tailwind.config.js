@@ -3,12 +3,15 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        charcoal:'#18191B', grey:'#878787', offwhite:'#FCFCFC', gold:'#DAA520',
-        ink:'#F7F4ED', ink2:'#F0EBE0', panel:'#FCFAF5', line:'rgba(135,135,135,.30)',
-        void:'#18191B', porcelain:'#18191B', body:'#18191B', muted:'#18191B',
-        slate:'#18191B', stone:'#18191B', mist:'rgba(135,135,135,.30)',
-        goldsoft:'#DAA520', golddeep:'#18191B', satin:'#DAA520',
-        bronze:'#18191B', champagne:'#18191B',
+        // Warm architectural palette (see :root in index.html). gold follows --gold-rgb,
+        // so it is bronze on light grounds and light bronze inside dark sections.
+        charcoal:'#1A1917', grey:'#9A948A', offwhite:'#F7F5F0',
+        gold:'rgb(var(--gold-rgb) / <alpha-value>)',
+        ink:'#EFECE4', ink2:'#EFECE4', panel:'#F7F5F0', line:'#D8D3C8',
+        void:'#1B1A18', porcelain:'#1A1917', body:'#4A4742', muted:'#6E6961',
+        slate:'#6E6961', stone:'#6E6961', mist:'#D8D3C8',
+        goldsoft:'rgb(var(--gold-rgb) / <alpha-value>)', golddeep:'#1A1917', satin:'rgb(var(--gold-rgb) / <alpha-value>)',
+        bronze:'#1A1917', champagne:'#1A1917',
       },
       fontFamily: {
         sans: ['Century Gothic','URW Gothic','Avant Garde','Avenir Next','Avenir','Segoe UI','Arial','sans-serif'],

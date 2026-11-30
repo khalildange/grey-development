@@ -737,8 +737,6 @@ def main():
         out = ROOT / slug / 'index.html'
         out.parent.mkdir(exist_ok=True)
         hdr = mark_active(header, f'/{slug}/')
-        if slug == 'about':   # limestone page: the black wordmark reads on the light bar
-            hdr = hdr.replace('/assets/grey-wordmark-white.png', '/assets/grey-wordmark-black.png')
         out.write_text(shell(title, desc, url, rebase(body), head, hdr, footer,
                              page_ld(url, title, desc, crumb), body_class=f'page-{slug}'))
         print('wrote', out.relative_to(ROOT))

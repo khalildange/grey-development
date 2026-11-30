@@ -93,9 +93,24 @@ Generated pages share the home page's head, styles, header and footer, so edit t
 
 People appear on `/about/` as a Leadership column under Practice and credentials; the Eden I block appears under the developments grid on the home page. Only list registrations and quotes that are real and approved.
 
-### `/about/` palette (pilot)
+### Colour palette
 
-`/about/` uses a limestone palette (background `#F5F3EE`, ink `#181715`, secondary `#6B665E`, dividers `#DCD7CE`), square buttons and single-colour headings, with no gold. The styles are the ABOUT PAGE block in `index.html` and apply only under `body.page-about`, so the rest of the site is unchanged. The lead image is the Eden I card's image; its caption follows that card's `data-media` flag.
+All colours are CSS variables in `:root` at the top of `index.html`'s `<style>` (every page copies that block) and are mirrored in `tailwind.config.js`:
+
+| Token | Colour | Use |
+|---|---|---|
+| `--ground` | `#EFECE4` | page background (limestone) |
+| `--surface` | `#F7F5F0` | form card, raised surfaces (ivory) |
+| `--ink` | `#1A1917` | headings, active text, primary buttons |
+| `--text` | `#4A4742` | body copy |
+| `--label` | `#6E6961` | small uppercase labels, placeholders |
+| `--field` | `#8A8479` | input borders (3:1, WCAG 1.4.11) |
+| `--edge` / `--hair` | `#CFC9BE` / `#D8D3C8` | card edges / section dividers |
+| `--accent` | `#7D6344` | bronze: links, active states, hover |
+| `--void` | `#1B1A18` | dark sections (hero, developments, footer) |
+| `--accent-lt` | `#B89A74` | bronze on dark sections |
+
+The `gold` names in the code now mean the accent: it is bronze on light grounds and switches to light bronze inside `.on-void` sections automatically. The brochures still use the brand manual's original gold. All text passes WCAG AA; check new colour pairs before adding them.
 
 ## Site settings
 

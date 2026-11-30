@@ -338,18 +338,27 @@
        ============================================================ */
     :root {
       color-scheme: light;
-      /* The four */
-      --charcoal:#18191B; --grey:#878787; --offwhite:#FCFCFC; --gold:#DAA520;
-      /* Authorised tints */
-      --gold-60:rgba(218,165,32,.60); --gold-30:rgba(218,165,32,.30); --gold-15:rgba(218,165,32,.15);
-      --grey-30:rgba(135,135,135,.30);
-      /* Warm light ground (deviation 2) */
-      --ground:#F7F4ED; --ground-2:#F0EBE0; --panel-bg:#FCFAF5;
-      /* Legacy aliases — every one resolves to a colour above */
-      --void:#18191B;
-      --void-72:#18191B; --void-64:#18191B; --void-40:#878787; --void-14:rgba(135,135,135,.30);
-      --gold-soft:#DAA520; --gold-deep:#18191B;
-      --ow-80:rgba(252,252,252,.80); --ow-64:#878787; --ow-14:rgba(135,135,135,.30);
+      /* WARM ARCHITECTURAL PALETTE (Nov 2026, owner direction). Replaces the brand
+         manual's four (Charcoal #18191B, Grey #878787, Off White #FCFCFC, Gold #DAA520)
+         on the website; the brochures still use the originals.
+         Light ground (AA on #EFECE4 / on ivory #F7F5F0):
+           ink #1A1917 14.9 / 16.1 · body #4A4742 7.8 / 8.5 · label #6E6961 4.6 / 5.0
+           accent bronze #7D6344 4.8 / 5.2 · field edge #8A8479 3.1 / 3.4 (WCAG 1.4.11)
+         Dark ground (obsidian #1B1A18): text #F7F5F0 16.0 · secondary #9A948A 5.8
+           · accent light bronze #B89A74 6.6. Dark contexts re-point --gold to it. */
+      --ink:#1A1917; --text:#4A4742; --label:#6E6961; --surface:#F7F5F0;
+      --edge:#CFC9BE; --hair:#D8D3C8; --field:#8A8479; --placeholder:#6E6961;
+      --accent:#7D6344; --accent-lt:#B89A74;
+      /* Legacy names, re-pointed to the palette above */
+      --charcoal:#1A1917; --grey:#9A948A; --offwhite:#F7F5F0;
+      --gold-rgb:125 99 68; --gold:rgb(var(--gold-rgb));
+      --gold-60:rgb(var(--gold-rgb) / .60); --gold-30:rgb(var(--gold-rgb) / .30); --gold-15:rgb(var(--gold-rgb) / .15);
+      --grey-30:rgba(154,148,138,.35);
+      --ground:#EFECE4; --ground-2:#EFECE4; --panel-bg:#F7F5F0;
+      --void:#1B1A18;
+      --void-72:#1A1917; --void-64:#1A1917; --void-40:#6E6961; --void-14:#D8D3C8;
+      --gold-soft:var(--gold); --gold-deep:#1A1917;
+      --ow-80:rgba(247,245,240,.80); --ow-64:#9A948A; --ow-14:rgba(247,245,240,.14);
       /* Radius — 2px across buttons, chips, badges, cards, images and fields, at the
          owner's direction (Nov 2026), replacing the earlier rounded SOLEN geometry.
          Close to §10's "Radius 0 px"; the 2px only softens anti-aliasing on edges. */
@@ -358,6 +367,10 @@
       --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px;
     }
     html, body { background-color: var(--ground); }
+    /* On the dark ground the accent is light bronze (6.6:1); bronze itself is 3.1:1 there. */
+    .on-void, #home, #siteHeader:not(.scrolled), .modal-panel, #lb, .lb {
+      --gold-rgb:184 154 116; --gold:rgb(184 154 116); --gold-soft:rgb(184 154 116);
+      --gold-60:rgb(184 154 116 / .60); --gold-30:rgb(184 154 116 / .30); --gold-15:rgb(184 154 116 / .15); }
     /* §10 — Body: Glacial 17px / 1.65, 620px measure */
     body { font-family:'Century Gothic','URW Gothic','Avant Garde','Avenir Next','Avenir','Segoe UI',Arial,sans-serif;
            color: var(--charcoal); -webkit-font-smoothing: antialiased;
@@ -446,7 +459,8 @@
     /* Two-tone headline (SOLEN reference): the second clause drops to Grey.
        Every .display size is 30px+, so Grey's 3.4:1 on cream clears the 3:1
        large-text threshold; on Charcoal it is 4.9:1. */
-    .gradword, .text-bronze-grad { color: var(--grey); -webkit-text-fill-color: var(--grey); }
+    /* Headings are one colour: the old muted second half is retired site-wide. */
+    .gradword, .text-bronze-grad { color: inherit; -webkit-text-fill-color: currentColor; }
     .accent-gold { color: var(--gold); }
 
     /* ---- Void bands (header, pull-quote, footer) ---- */
@@ -458,11 +472,12 @@
     .on-void .bg-line, .on-void .h-px { background-color: var(--ow-14); }
     .text-goldsoft { color: var(--gold-soft); }
     /* Mobile menu sits inside the Void header */
-    #mobileMenu { background: rgba(24,25,27,.97); border-top-color: var(--ow-14); }
-    #mobileMenu a:not(.btn) { color: var(--grey); }
-    #mobileMenu a:not(.btn):hover { color: var(--offwhite); }
-    #mobileMenu a.nav-active:not(.btn) { color: var(--offwhite); }
-    #mobileMenu .border-line { border-color: var(--ow-14); }
+    #mobileMenu { background: var(--ground); border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); }
+    #mobileMenu a:not(.btn) { color: var(--text); }
+    #mobileMenu a:not(.btn):hover, #mobileMenu a.nav-active:not(.btn) { color: var(--ink); }
+    #mobileMenu .border-line { border-color: var(--hair); }
+    #mobileMenu .btn-invert { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+    #mobileMenu .nav-active::after { background: var(--accent); }
 
 
     /* Corner geometry: all corners use the 2px radius tokens above */
@@ -582,17 +597,24 @@
     /* Header — Void bar; compacts after 80px (§10 motion: fade + 8px slide) */
     .t-std { transition: all 240ms cubic-bezier(.4,0,.2,1); }
     .t-micro { transition: all 160ms cubic-bezier(.4,0,.2,1); }
-    #siteHeader .eyebrow { color: var(--gold-soft); }
-    /* Off White, not Grey: the bar is 92% opaque, so Grey composites to 3.97:1 at
-       13px — under 4.5:1. The active item is distinguished by §10's gold underline
-       rather than by colour. */
+    /* Over the hero the bar is transparent with ivory type; scrolled (and on every
+       other page) it is limestone with charcoal type and a 1px hairline. */
+    #siteHeader .eyebrow { color: var(--gold); }
     #siteHeader nav ul a { color: var(--offwhite); }
     #siteHeader nav ul a:hover { color: var(--gold); }
     #siteHeader nav ul a.nav-active { color: var(--offwhite); }
-    #siteHeader #menuBtn { color: var(--offwhite); border-color: rgba(252,252,252,.22); }
-    #siteHeader.scrolled { background: rgba(24,25,27,.74); backdrop-filter: blur(22px) saturate(1.5);
-                           -webkit-backdrop-filter: blur(22px) saturate(1.5); border-bottom:1px solid var(--ow-14); }
-    .nav-active { color: var(--offwhite); position: relative; }
+    #siteHeader #menuBtn { color: var(--offwhite); border-color: rgba(247,245,240,.28); background:transparent; }
+    #siteHeader.scrolled { background: rgba(239,236,228,.95); backdrop-filter: blur(18px) saturate(1.2);
+                           -webkit-backdrop-filter: blur(18px) saturate(1.2); border-bottom:1px solid var(--hair); }
+    #siteHeader.scrolled nav ul a { color: var(--text); }
+    #siteHeader.scrolled nav ul a:hover, #siteHeader.scrolled nav ul a.nav-active { color: var(--ink); }
+    #siteHeader.scrolled #menuBtn { color: var(--ink); border-color: var(--edge); }
+    #siteHeader.scrolled .btn-invert { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+    #siteHeader.scrolled .btn-invert:hover { background:#34322E; border-color:#34322E; }
+    .nav-logo--dark { display:none; }
+    #siteHeader.scrolled .nav-logo--light { display:none; }
+    #siteHeader.scrolled .nav-logo--dark { display:block; }
+    .nav-active { position: relative; }
     .nav-active::after { content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px; background: var(--gold); }
     .navbar-inner { transition: height .3s cubic-bezier(.4,0,.2,1); }
     #siteHeader.scrolled .navbar-inner { height: 3.75rem; }
@@ -730,10 +752,13 @@
     /* §10 / WCAG 1.4.11 — a control's boundary needs 3:1. Grey 30 is a decorative
        hairline (dividers, panel edges); every interactive edge takes full Grey,
        which clears 3:1 on the cream ground and 4.9:1 on Charcoal. */
-    .utab, .filter-chip, .fab-item,
+    .fab-item,
     input:not([type="checkbox"]):not([type="radio"]), select, textarea {
-      border-color: var(--grey) !important;
+      border-color: var(--field) !important;
     }
+    input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:focus { border-color: var(--ink) !important; }
+    input::placeholder, textarea::placeholder { color: var(--placeholder); opacity:1; }
+    .utab, .filter-chip { border-color: var(--field) !important; }
     .on-void .utab, .on-void .filter-chip { border-color: var(--grey) !important; }
     .utab[aria-selected="true"], .filter-chip[aria-pressed="true"] { border-color: var(--charcoal) !important; }
     .on-void .utab[aria-selected="true"], .on-void .filter-chip[aria-pressed="true"] { border-color: var(--offwhite) !important; }
@@ -802,8 +827,8 @@
        /about/ is set on warm limestone with charcoal ink, stone secondary text and 1px
        dividers: no gold, no pills, single-colour headings. Scoped to body.page-about so
        the rest of the site is unchanged until the palette is rolled out further.
-       Contrast on #F5F3EE: #181715 16.9:1, #3B3833 10.4:1, #6B665E 5.3:1. */
-    .page-about { --ab-bg:#F5F3EE; --ab-ink:#181715; --ab-text:#3B3833; --ab-stone:#6B665E; --ab-line:#DCD7CE; }
+       Colours come from the shared palette tokens in :root. */
+    .page-about { --ab-bg:var(--ground); --ab-ink:var(--ink); --ab-text:var(--text); --ab-stone:var(--label); --ab-line:var(--hair); }
     body.page-about { background: var(--ab-bg); color: var(--ab-text); }
     .page-about .ab-label { font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--ab-stone); }
     .page-about .ab-h1 { font-size: clamp(2.25rem, 5.2vw, 4.5rem); line-height:1.06; font-weight:500; letter-spacing:-.015em; color:var(--ab-ink); text-wrap:balance; }
@@ -832,18 +857,6 @@
     .page-about .ab-btn--line { background:transparent; color:var(--ab-ink); }
     .page-about .ab-btn--line:hover { background:var(--ab-ink); color:var(--ab-bg); border-color:var(--ab-ink); }
     .page-about .ab-btn:focus-visible { outline:2px solid var(--ab-ink); outline-offset:3px; }
-    /* Header on the light page: limestone bar, charcoal links, square Enquire, no gold */
-    .page-about #siteHeader.scrolled { background: rgba(245,243,238,.92); border-bottom:1px solid var(--ab-line); box-shadow:none; }
-    .page-about #siteHeader nav ul a { color:var(--ab-stone); }
-    .page-about #siteHeader nav ul a:hover, .page-about #siteHeader nav ul a.nav-active { color:var(--ab-ink); }
-    .page-about .nav-active::after { background: var(--ab-ink); }
-    .page-about #siteHeader .eyebrow { color:var(--ab-stone); }
-    .page-about #siteHeader .btn { border-radius:0; background:var(--ab-ink); color:var(--ab-bg); border-color:var(--ab-ink); }
-    .page-about #siteHeader .btn:hover { background:#3B3833; }
-    .page-about #siteHeader #menuBtn { color:var(--ab-ink); border-color:var(--ab-line); background:transparent; border-radius:0; }
-    .page-about #mobileMenu { background: var(--ab-bg); border-top-color: var(--ab-line); }
-    .page-about #mobileMenu a:not(.btn), .page-about #mobileMenu a.nav-active:not(.btn) { color:var(--ab-ink); }
-    .page-about #mobileMenu .border-line { border-color: var(--ab-line); }
     /* Footer stays charcoal; gold accents become warm bone */
     .page-about footer .eyebrow { color:#A8A39A; }
     .page-about footer a:hover { color:#EAE6DF; border-color:#EAE6DF; }
@@ -853,9 +866,9 @@
     /* Preferred-contact pills (enquiry form): same border and ink as the form inputs */
     .pref { cursor:pointer; }
     .pref span { display:inline-flex; align-items:center; min-height:2.5rem; padding:.5rem 1.1rem; border-radius:2px;
-      border:1px solid rgb(135,135,135); font-size:.875rem; color:#18191B; transition: border-color .2s, background .2s, color .2s; }
-    .pref:hover span { border-color:#18191B; }
-    .pref input:checked + span { border-color:#18191B; background:#18191B; color:#FCFCFC; }
+      border:1px solid var(--field); font-size:.875rem; color:var(--ink); transition: border-color .2s, background .2s, color .2s; }
+    .pref:hover span { border-color:var(--ink); }
+    .pref input:checked + span { border-color:var(--ink); background:var(--ink); color:var(--surface); }
     .pref input:focus-visible + span { outline:2px solid var(--gold); outline-offset:2px; }
   </style>
 
@@ -864,7 +877,7 @@
        winning ties against the component classes above (e.g. text-offwhite over
        .display, text-[9px] over .eyebrow) or the hero headline turns Charcoal on a
        Charcoal ground. Verified by diffing computed styles against the CDN build. -->
-  <link rel="stylesheet" href="assets/tailwind.css?v=4730e1a9" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=c427f7b9" />
 </head>
 
 <body class="bg-ink text-body">
@@ -876,7 +889,8 @@
     <nav class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
       <div class="navbar-inner flex items-center justify-between h-20">
         <a href="#home" class="flex flex-col items-start justify-center leading-none min-h-[1.75rem]" aria-label="GREY Development Limited — home">
-          <img src="assets/grey-wordmark-white.png" alt="GREY" width="400" height="81" class="nav-logo h-6 sm:h-7 w-auto" />
+          <img src="assets/grey-wordmark-white.png" alt="GREY" width="400" height="81" class="nav-logo nav-logo--light h-6 sm:h-7 w-auto" />
+          <img src="assets/grey-wordmark-black.png" alt="" aria-hidden="true" width="400" height="81" class="nav-logo nav-logo--dark h-6 sm:h-7 w-auto" />
           <span class="nav-desc eyebrow text-[9px] sm:text-[10px] mt-1.5 tracking-[0.26em]">Development Limited</span>
         </a>
 
@@ -1261,19 +1275,19 @@
 
           <ul class="mt-10 space-y-6">
             <li class="reveal flex items-start gap-4" data-delay="1">
-              <span class="w-11 h-11 rounded-sm bg-gold/10 border border-gold/25 grid place-items-center text-muted shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg></span>
-              <div><p class="eyebrow text-[10px]">Office</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=No.%202%20William%20F.%20Kumuyi%20Street%2C%20Kado%2C%20Abuja%2C%20Nigeria" target="_blank" rel="noopener" class="text-porcelain hover:text-porcelain t-micro">No. 2 William F. Kumuyi Street, Kado, Abuja</a><p class="mono text-[10px] text-muted tracking-[0.14em] mt-1">GET DIRECTIONS &rarr;</p></div>
+              <span class="w-11 h-11 rounded-sm border border-[#D5CFC4] grid place-items-center text-charcoal shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg></span>
+              <div><p class="eyebrow text-[10px]">Office</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=No.%202%20William%20F.%20Kumuyi%20Street%2C%20Kado%2C%20Abuja%2C%20Nigeria" target="_blank" rel="noopener" class="text-porcelain hover:text-porcelain t-micro">No. 2 William F. Kumuyi Street, Kado, Abuja</a><p class="mono text-[10px] text-gold tracking-[0.14em] mt-1">GET DIRECTIONS &rarr;</p></div>
             </li>
             <li class="reveal flex items-start gap-4" data-delay="2">
-              <span class="w-11 h-11 rounded-sm bg-gold/10 border border-gold/25 grid place-items-center text-muted shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg></span>
+              <span class="w-11 h-11 rounded-sm border border-[#D5CFC4] grid place-items-center text-charcoal shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg></span>
               <div><p class="eyebrow text-[10px]">Phone</p><a href="tel:+2348078963703" class="text-porcelain hover:text-porcelain t-micro">+234 807 896 3703</a><br/><a href="tel:+2349075024879" class="text-porcelain hover:text-porcelain t-micro">+234 907 502 4879</a></div>
             </li>
             <li class="reveal flex items-start gap-4" data-delay="2">
-              <span class="w-11 h-11 rounded-sm bg-gold/10 border border-gold/25 grid place-items-center text-muted shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.8c2.17 0 4.2.85 5.74 2.38a8.06 8.06 0 0 1 2.38 5.73c0 4.47-3.64 8.11-8.12 8.11a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.07 8.07 0 0 1-1.24-4.29c0-4.47 3.64-8.11 8.11-8.11Zm-4.4 4.6c-.2 0-.53.08-.81.38-.28.3-1.06 1.04-1.06 2.53 0 1.49 1.09 2.93 1.24 3.13.15.2 2.11 3.35 5.2 4.56 2.57 1.01 3.09.81 3.65.76.56-.05 1.81-.74 2.07-1.46.26-.72.26-1.33.18-1.46-.08-.13-.28-.2-.58-.35-.3-.15-1.81-.89-2.09-.99-.28-.1-.48-.15-.68.15-.2.3-.78.99-.96 1.19-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.79-1.68-2.09-.18-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.65-.93-2.26-.24-.58-.49-.5-.68-.51h-.58Z"/></svg></span>
+              <span class="w-11 h-11 rounded-sm border border-[#D5CFC4] grid place-items-center text-charcoal shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.8c2.17 0 4.2.85 5.74 2.38a8.06 8.06 0 0 1 2.38 5.73c0 4.47-3.64 8.11-8.12 8.11a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.07 8.07 0 0 1-1.24-4.29c0-4.47 3.64-8.11 8.11-8.11Zm-4.4 4.6c-.2 0-.53.08-.81.38-.28.3-1.06 1.04-1.06 2.53 0 1.49 1.09 2.93 1.24 3.13.15.2 2.11 3.35 5.2 4.56 2.57 1.01 3.09.81 3.65.76.56-.05 1.81-.74 2.07-1.46.26-.72.26-1.33.18-1.46-.08-.13-.28-.2-.58-.35-.3-.15-1.81-.89-2.09-.99-.28-.1-.48-.15-.68.15-.2.3-.78.99-.96 1.19-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.79-1.68-2.09-.18-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.65-.93-2.26-.24-.58-.49-.5-.68-.51h-.58Z"/></svg></span>
               <div><p class="eyebrow text-[10px]">WhatsApp</p><a href="https://wa.me/2348078963703?text=Hello%20GREY%20Development%2C%20I%27d%20like%20to%20enquire%20about%20your%20developments." target="_blank" rel="noopener" class="text-porcelain hover:text-porcelain t-micro">Chat on WhatsApp</a></div>
             </li>
             <li class="reveal flex items-start gap-4" data-delay="2">
-              <span class="w-11 h-11 rounded-sm bg-gold/10 border border-gold/25 grid place-items-center text-muted shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg></span>
+              <span class="w-11 h-11 rounded-sm border border-[#D5CFC4] grid place-items-center text-charcoal shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg></span>
               <div><p class="eyebrow text-[10px]">Email</p><a data-site-email href="mailto:greydevelopment.ng@gmail.com" class="text-porcelain hover:text-porcelain t-micro break-all">greydevelopment.ng@gmail.com</a></div>
             </li>
           </ul>
@@ -1295,20 +1309,20 @@
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
                 <label for="name" class="block text-sm text-stone mb-2">Full name <span class="text-muted">*</span></label>
-                <input id="name" name="name" type="text" required autocomplete="name" class="w-full rounded-sm bg-transparent border border-line px-4 py-3 text-porcelain placeholder-slate focus:border-gold outline-none t-micro" placeholder="Your name" />
+                <input id="name" name="name" type="text" required autocomplete="name" class="w-full rounded-sm bg-transparent border border-line px-4 py-3 text-porcelain placeholder-slate focus:border-charcoal outline-none t-micro" placeholder="Your name" />
               </div>
               <div>
                 <label for="phone" class="block text-sm text-stone mb-2">Phone <span class="text-muted">*</span></label>
-                <input id="phone" name="phone" type="tel" required autocomplete="tel" class="w-full rounded-sm bg-transparent border border-line px-4 py-3 text-porcelain placeholder-slate focus:border-gold outline-none t-micro" placeholder="080..." />
+                <input id="phone" name="phone" type="tel" required autocomplete="tel" class="w-full rounded-sm bg-transparent border border-line px-4 py-3 text-porcelain placeholder-slate focus:border-charcoal outline-none t-micro" placeholder="080..." />
               </div>
             </div>
             <div class="mt-5">
               <label for="email" class="block text-sm text-stone mb-2">Email <span class="text-muted">*</span></label>
-              <input id="email" name="email" type="email" required autocomplete="email" class="w-full rounded-sm bg-transparent border border-line px-4 py-3 text-porcelain placeholder-slate focus:border-gold outline-none t-micro" placeholder="you@example.com" />
+              <input id="email" name="email" type="email" required autocomplete="email" class="w-full rounded-sm bg-transparent border border-line px-4 py-3 text-porcelain placeholder-slate focus:border-charcoal outline-none t-micro" placeholder="you@example.com" />
             </div>
             <div class="mt-5">
               <label for="service" class="block text-sm text-stone mb-2">I'm interested in</label>
-              <select id="service" name="service" class="w-full rounded-sm bg-transparent border border-line px-4 py-3 text-porcelain focus:border-gold outline-none t-micro">
+              <select id="service" name="service" class="w-full rounded-sm bg-transparent border border-line px-4 py-3 text-porcelain focus:border-charcoal outline-none t-micro">
                 <option value="" selected>Select a development or topic</option>
                 <option>Shafa's Residences</option>
                 <option>Amrah's Villas</option>
@@ -1333,7 +1347,7 @@
             </fieldset>
             <div class="mt-5">
               <label for="message" class="block text-sm text-stone mb-2">Project details <span class="text-muted">(optional)</span></label>
-              <textarea id="message" name="message" rows="4" class="w-full rounded-sm bg-transparent border border-line px-4 py-3 text-porcelain placeholder-slate focus:border-gold outline-none t-micro resize-y" placeholder="Tell us a little about what you'd like to build or invest in..."></textarea>
+              <textarea id="message" name="message" rows="4" class="w-full rounded-sm bg-transparent border border-line px-4 py-3 text-porcelain placeholder-slate focus:border-charcoal outline-none t-micro resize-y" placeholder="Tell us a little about what you'd like to build or invest in..."></textarea>
             </div>
             <p id="formError" class="hidden mt-4 text-sm text-red-700" role="alert"></p>
             <button id="formSubmit" type="submit" class="mt-6 btn btn-primary inline-flex w-full sm:w-auto justify-center items-center gap-2 px-8 py-3.5">
