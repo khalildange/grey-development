@@ -61,7 +61,7 @@ MEDIA = {
         'gallery': [(11, 'The terraces'), (12, 'The estate'), (13, 'Front elevation'), (14, 'Living room'),
                     (15, 'Kitchen'), (16, 'Dining area'), (17, 'Bedroom')]},
     'grey-oasis': {
-        'views': [(1, 'hero-grey-oasis', (0.18, 0.742))],
+        'views': [(1, 'hero-grey-oasis', (0.18, 0.70))],
         'map': [(3, 'Location')],
         'pdf': 'grey-oasis-brochure.pdf',
         'plans': [(7, 'Ground floor'), (8, 'First floor')],
@@ -72,6 +72,85 @@ MEDIA = {
 e = html.escape
 ARROW = ('<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
          'stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
+
+
+PAGE_SCRIPT = r'''  <script>
+    (() => {
+      const header = document.getElementById('siteHeader');
+      const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+      const setMenu = (open) => {
+        menu.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      };
+      menuBtn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+      document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') setMenu(false); });
+
+      // Delivery target: never show a date that has already passed (same rule as the home page)
+      const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+      document.querySelectorAll('[data-raw]').forEach(t => {
+        const m = /^([A-Z]{3})\s+(\d{4})$/i.exec((t.dataset.raw || '').trim());
+        if (!m || +t.dataset.stage >= 5) return;
+        const now = new Date(), mi = MONTHS.indexOf(m[1].toUpperCase());
+        const past = mi >= 0 && new Date(+m[2], mi, 1) < new Date(now.getFullYear(), now.getMonth(), 1);
+        t.textContent = past ? 'Schedule on request' : m[1].charAt(0) + m[1].slice(1).toLowerCase() + ' ' + m[2];
+      });
+
+      // Accordions (due diligence, questions)
+      document.querySelectorAll('.dd').forEach(item => {
+        const head = item.querySelector('.dd-head'), body = item.querySelector('.dd-body');
+        if (!head || !body) return;
+        const inner = document.createElement('div');
+        while (body.firstChild) inner.appendChild(body.firstChild);
+        body.appendChild(inner);
+        head.addEventListener('click', () => { head.setAttribute('aria-expanded', String(item.classList.toggle('is-open'))); });
+      });
+
+      // Table rows that link somewhere: the whole row is the target, the name link stays the keyboard path.
+      document.querySelectorAll('tr[data-href]').forEach(tr => tr.addEventListener('click', (ev) => {
+        if (ev.target.closest('a')) return;
+        location.href = tr.dataset.href;
+      }));
+
+      // Image viewer: plans, gallery and map open in a dialog with previous / next.
+      const lb = document.getElementById('lb'), links = [...document.querySelectorAll('a[data-lb]')];
+      if (lb && lb.showModal && links.length) {
+        const img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), cnt = document.getElementById('lbN');
+        let at = 0;
+        const go = (n) => {
+          at = (n + links.length) % links.length; const a = links[at];
+          img.src = a.href; img.alt = a.querySelector('img').alt;
+          cap.textContent = a.dataset.cap; cnt.textContent = (at + 1) + ' / ' + links.length;
+        };
+        links.forEach((a, n) => a.addEventListener('click', (ev) => {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;   // let "open in new tab" through
+          ev.preventDefault(); go(n); lb.showModal();
+        }));
+        lb.querySelectorAll('[data-lb-step]').forEach(b => b.addEventListener('click', () => go(at + (+b.dataset.lbStep))));
+        lb.querySelector('[data-lb-close]').addEventListener('click', () => lb.close());
+        lb.addEventListener('click', (ev) => { if (ev.target === lb || ev.target.tagName === 'FIGURE') lb.close(); });
+        lb.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight') go(at + 1); if (ev.key === 'ArrowLeft') go(at - 1); });
+        let x0 = null;
+        lb.addEventListener('touchstart', (ev) => { x0 = ev.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', (ev) => {
+          if (x0 === null) return; const dx = ev.changedTouches[0].clientX - x0; x0 = null;
+          if (Math.abs(dx) > 50) go(at + (dx < 0 ? 1 : -1));
+        });
+        lb.addEventListener('close', () => { img.removeAttribute('src'); links[at].focus(); });
+      }
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = document.querySelectorAll('.reveal');
+      if (!reduce && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+        }, { threshold: 0.12 });
+        els.forEach(el => io.observe(el));
+      } else {
+        els.forEach(el => el.classList.add('is-visible'));
+      }
+    })();
+  </script>'''
 
 
 def jpeg_size(path):
@@ -99,7 +178,9 @@ def render():
         # strip cut off (or, for a cover, just the band holding the render), at two widths.
         for view in m.get('views', []):
             page_no, name = view[0], view[1]
-            top, bottom = view[2] if len(view) > 2 else (0.0, 0.855)
+            # The bottom edge stops above the "Artist's impression" chip printed in the corner of
+            # each brochure render; the site adds its own label where one is needed.
+            top, bottom = view[2] if len(view) > 2 else (0.0, 0.80)
             tmp = Path(tempfile.gettempdir()) / 'grey-view.jpg'
             subprocess.run([str(tool), str(pdf), str(page_no), '2400', str(tmp), '0.92'], check=True)
             # sips centres the crop when the offset is 0, so the top edge is asked for as row 1.
@@ -324,7 +405,7 @@ def page(card, cards, units, head, header, footer):
              'primaryImageOfPage': SITE + cover, 'isPartOf': {'@id': SITE + '/#org'}},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
-                {'@type': 'ListItem', 'position': 2, 'name': 'Developments', 'item': SITE + '/#projects'},
+                {'@type': 'ListItem', 'position': 2, 'name': 'Developments', 'item': SITE + '/#developments'},
                 {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]},
         ]}, ensure_ascii=False, indent=2)
 
@@ -360,7 +441,7 @@ def page(card, cards, units, head, header, footer):
     <section class="on-void bg-void pt-28 sm:pt-36 pb-16 sm:pb-24">
       <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
         <nav aria-label="Breadcrumb" class="hero-in mono text-[10px] uppercase tracking-[0.18em] text-muted mb-10">
-          <a href="/#projects" class="hover:text-gold t-micro">Developments</a> <span aria-hidden="true">/</span> <span class="text-offwhite">{e(name)}</span>
+          <a href="/#developments" class="inline-block py-1.5 hover:text-gold t-micro">Developments</a> <span aria-hidden="true">/</span> <span class="text-offwhite">{e(name)}</span>
         </nav>
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-end">
           <div>
@@ -389,7 +470,7 @@ def page(card, cards, units, head, header, footer):
           <div><dt class="eyebrow text-[10px] mb-2">Status</dt><dd class="display text-xl text-porcelain">{e(STATUS[card['status']])}</dd></div>
           <div><dt class="eyebrow text-[10px] mb-2">Location</dt><dd class="display text-xl text-porcelain">{e(card['loc'])}</dd></div>
           <div><dt class="eyebrow text-[10px] mb-2">Delivery stage</dt><dd class="display text-xl text-porcelain">{e(stage_label(st, card['stage_label']))}</dd></div>
-          <div><dt class="eyebrow text-[10px] mb-2">Target</dt><dd class="display text-xl text-porcelain" id="target" data-raw="{e(card['updated'])}" data-stage="{st}">{e(card['updated'].title() if st in (0, 5) else 'Schedule on request')}</dd></div>
+          <div><dt class="eyebrow text-[10px] mb-2">Target</dt><dd class="display text-xl text-porcelain" id="target" data-raw="{e(card['updated'])}" data-stage="{st}">{e(card['updated'].capitalize() if st in (0, 5) else 'Schedule on request')}</dd></div>
         </dl>
         <div class="reveal max-w-xl mt-12" data-delay="2">
           <div class="flex items-center gap-1.5" role="img" aria-label="Delivery progress: {e(stage_label(st, card['stage_label']))}">{track}</div>
@@ -429,70 +510,147 @@ def page(card, cards, units, head, header, footer):
     <figure><img id="lbImg" alt="" /><figcaption><span id="lbCap"></span><span class="n" id="lbN"></span></figcaption></figure>
   </dialog>
 
-  <script>
-    (() => {{
-      const header = document.getElementById('siteHeader');
-      const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
-      const setMenu = (open) => {{
-        menu.classList.toggle('hidden', !open);
-        menuBtn.setAttribute('aria-expanded', String(open));
-        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      }};
-      menuBtn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
-      document.addEventListener('keydown', (ev) => {{ if (ev.key === 'Escape') setMenu(false); }});
-
-      // Delivery target: never show a date that has already passed (same rule as the home page)
-      const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-      const t = document.getElementById('target');
-      const m = /^([A-Z]{{3}})\\s+(\\d{{4}})$/i.exec((t.dataset.raw || '').trim());
-      if (m && +t.dataset.stage < 5) {{
-        const now = new Date(), mi = MONTHS.indexOf(m[1].toUpperCase());
-        const past = mi >= 0 && new Date(+m[2], mi, 1) < new Date(now.getFullYear(), now.getMonth(), 1);
-        t.textContent = past ? 'Schedule on request' : m[1].charAt(0) + m[1].slice(1).toLowerCase() + ' ' + m[2];
-      }}
-
-      // Image viewer: plans, gallery and map open in a dialog with previous / next.
-      const lb = document.getElementById('lb'), links = [...document.querySelectorAll('a[data-lb]')];
-      if (lb && lb.showModal && links.length) {{
-        const img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), cnt = document.getElementById('lbN');
-        let at = 0;
-        const go = (n) => {{
-          at = (n + links.length) % links.length; const a = links[at];
-          img.src = a.href; img.alt = a.querySelector('img').alt;
-          cap.textContent = a.dataset.cap; cnt.textContent = (at + 1) + ' / ' + links.length;
-        }};
-        links.forEach((a, n) => a.addEventListener('click', (ev) => {{
-          if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;   // let "open in new tab" through
-          ev.preventDefault(); go(n); lb.showModal();
-        }}));
-        lb.querySelectorAll('[data-lb-step]').forEach(b => b.addEventListener('click', () => go(at + (+b.dataset.lbStep))));
-        lb.querySelector('[data-lb-close]').addEventListener('click', () => lb.close());
-        lb.addEventListener('click', (ev) => {{ if (ev.target === lb || ev.target.tagName === 'FIGURE') lb.close(); }});
-        lb.addEventListener('keydown', (ev) => {{ if (ev.key === 'ArrowRight') go(at + 1); if (ev.key === 'ArrowLeft') go(at - 1); }});
-        let x0 = null;
-        lb.addEventListener('touchstart', (ev) => {{ x0 = ev.touches[0].clientX; }}, {{ passive: true }});
-        lb.addEventListener('touchend', (ev) => {{
-          if (x0 === null) return; const dx = ev.changedTouches[0].clientX - x0; x0 = null;
-          if (Math.abs(dx) > 50) go(at + (dx < 0 ? 1 : -1));
-        }});
-        lb.addEventListener('close', () => {{ img.removeAttribute('src'); links[at].focus(); }});
-      }}
-
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const els = document.querySelectorAll('.reveal');
-      if (!reduce && 'IntersectionObserver' in window) {{
-        const io = new IntersectionObserver((entries) => {{
-          entries.forEach(en => {{ if (en.isIntersecting) {{ en.target.classList.add('is-visible'); io.unobserve(en.target); }} }});
-        }}, {{ threshold: 0.12 }});
-        els.forEach(el => io.observe(el));
-      }} else {{
-        els.forEach(el => el.classList.add('is-visible'));
-      }}
-    }})();
-  </script>
+{PAGE_SCRIPT}
 </body>
 </html>
 '''
+
+
+def mark_active(header, href):
+    """Underline the menu link for the current page and tell assistive tech it is the page."""
+    return re.sub(r'<a href="' + re.escape(href) + r'" class="', f'<a href="{href}" aria-current="page" class="nav-active ', header)
+
+
+def shell(title, desc, url, body, head, header, footer, ld):
+    return f"""<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- GENERATED by build_pages.py from index.html and src/ - edit those, then run ./build.sh -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{e(title)}</title>
+  <meta name="description" content="{e(desc)}" />
+  <meta property="og:title" content="{e(title)}" />
+  <meta property="og:description" content="{e(desc)}" />
+  <meta property="og:image" content="{SITE}/assets/og-home.jpg" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GREY Development Limited" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#18191B" />
+  <link rel="canonical" href="{url}" />
+  <script type="application/ld+json">
+{ld}
+  </script>
+{head}
+</head>
+
+<body class="bg-ink text-body">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:top-4 focus:left-4 focus:bg-void focus:text-offwhite focus:px-4 focus:py-2 focus:rounded-full">Skip to content</a>
+
+{header}
+
+  <main id="main">
+{body}
+  </main>
+
+{footer}
+
+{PAGE_SCRIPT}
+</body>
+</html>
+"""
+
+
+def page_ld(url, title, desc, crumb):
+    return json.dumps({'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': desc, 'isPartOf': {'@id': SITE + '/#org'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': crumb, 'item': url}]}]}, ensure_ascii=False, indent=2)
+
+
+def credentials_block(cfg):
+    """Leadership and affiliations from site.json. Nothing is shown until real entries exist."""
+    people = [p for p in cfg.get('credentials', {}).get('people', []) if p.get('name')]
+    bodies = [x for x in cfg.get('credentials', {}).get('affiliations', []) if x]
+    if not people and not bodies:
+        return ''
+    cards = ''.join(
+        f'<div class="border-t border-line pt-5"><p class="display text-xl text-porcelain">{e(p["name"])}</p>'
+        f'<p class="text-body text-sm mt-1">{e(p.get("role", ""))}</p>'
+        + (f'<p class="mono text-[10px] uppercase tracking-[0.16em] text-muted mt-3">{e(p["credential"])}</p>' if p.get('credential') else '')
+        + '</div>' for p in people)
+    aff = (f'<p class="mono text-[11px] uppercase tracking-[0.18em] text-muted mt-12">Professional affiliations &middot; '
+           + ' &middot; '.join(e(x) for x in bodies) + '</p>') if bodies else ''
+    return f"""
+    <section class="relative py-20 sm:py-28 bg-ink2 border-t border-line">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
+        <p class="reveal eyebrow text-[11px] mb-4">03 | Leadership</p>
+        <h2 class="reveal display text-3xl sm:text-5xl text-porcelain mb-12">The people <span class="gradword">accountable.</span></h2>
+        <div class="reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10" data-delay="1">{cards}</div>
+        {aff}
+      </div>
+    </section>
+"""
+
+
+def proof_block(cfg):
+    """Eden I delivery proof under the developments grid. Empty until site.json has real content."""
+    pr = cfg.get('eden_i_proof', {})
+    quotes = [q for q in pr.get('quotes', []) if q.get('quote')]
+    facts = [f for f in pr.get('facts', []) if f.get('value')]
+    if not quotes and not facts:
+        return ''
+    fx = ''.join(f'<div><dt class="eyebrow text-[10px] mb-2">{e(f["label"])}</dt><dd class="display text-2xl text-offwhite">{e(f["value"])}</dd></div>' for f in facts)
+    qs = ''.join(f'<figure class="border-l-2 border-gold pl-6"><blockquote class="quote text-xl text-offwhite leading-snug">&ldquo;{e(q["quote"])}&rdquo;</blockquote>'
+                 f'<figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-4">{e(q.get("who", ""))}</figcaption></figure>' for q in quotes)
+    return (f'<div class="reveal mt-16 border border-line rounded-[14px] p-8 sm:p-10"><p class="eyebrow text-[10px] mb-6">Delivered &middot; Eden I, Katampe</p>'
+            + (f'<dl class="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-10">{fx}</dl>' if fx else '')
+            + (f'<div class="grid md:grid-cols-2 gap-10">{qs}</div>' if qs else '')
+            + '<a href="developments/eden-i/" class="inline-flex items-center gap-2 text-sm text-offwhite mt-8 hover:text-gold t-micro">See Eden I ' + ARROW + '</a></div>')
+
+
+def invest_rows(cards):
+    rows = ''
+    for c in cards:
+        st = max(0, min(5, c['stage']))
+        target = c['updated'].capitalize() if st in (0, 5) else c['updated']
+        rows += (f'<tr class="row-link border-b border-line align-top" data-href="/developments/{c["slug"]}/">'
+                 f'<td class="py-4 pr-4"><a href="/developments/{c["slug"]}/" class="text-porcelain font-medium hover:text-gold t-micro">{e(c["name"])}</a></td>'
+                 f'<td class="py-4 pr-4 text-muted text-sm hidden sm:table-cell">{e(c["loc"])}</td>'
+                 f'<td class="py-4 pr-4 text-body text-sm">{e(stage_label(st, c["stage_label"]))}</td>'
+                 f'<td class="py-4 text-right mono text-sm tnum text-porcelain" data-raw="{e(c["updated"])}" data-stage="{st}">{e(target)}</td></tr>')
+    return rows
+
+
+def payment_plans(cards, units):
+    out = ''
+    for c in cards:
+        plan = (units.get(c['unit']) or {}).get('plan')
+        if not plan or c['status'] == 'completed':
+            continue
+        rows = ''.join(f'<div class="uspec text-sm"><dt>{e(a)}</dt><dd>{e(v)}</dd></div>' for a, v in plan[1])
+        out += (f'<div><h3 class="h3"><a href="/developments/{c["slug"]}/" class="inline-block py-1 hover:text-gold t-micro">{e(c["name"])}</a></h3>'
+                f'<p class="mono text-[10px] uppercase tracking-[0.16em] text-muted mt-1 mb-4">{e(plan[0])}</p><dl>{rows}</dl></div>')
+    missing = [c['name'] for c in cards if c['status'] != 'completed' and not (units.get(c['unit']) or {}).get('plan')]
+    if missing:
+        out += ('<div><h3 class="h3">' + ' &middot; '.join(e(m) for m in missing) + '</h3>'
+                '<p class="text-body text-sm leading-relaxed mt-3">No plan is published in the brochure yet. Terms are available on request.</p></div>')
+    return out
+
+
+def fix_img_sizes(src):
+    """Keep width/height on home-page images in step with the files (renders get re-cropped)."""
+    def fix(m):
+        tag = m.group(0)
+        f = re.search(r'\s(?:data-)?src="(assets/[^"]+\.jpe?g)"', tag)
+        if not f or not (ROOT / f.group(1)).exists():
+            return tag
+        w, h = jpeg_size(ROOT / f.group(1))
+        tag = re.sub(r'\swidth="\d+"', f' width="{w}"', tag, count=1)
+        return re.sub(r'\sheight="\d+"', f' height="{h}"', tag, count=1)
+    return re.sub(r'<img\s[^>]*>', fix, src)
 
 
 def apply_site_config(src):
@@ -506,10 +664,13 @@ def apply_site_config(src):
 
 def main():
     src = (ROOT / 'index.html').read_text()
+    cfg = json.loads((ROOT / 'site.json').read_text())
     new = apply_site_config(src)
+    new = re.sub(r'<!-- PROOF:start -->.*?<!-- PROOF:end -->', lambda m: '<!-- PROOF:start -->' + proof_block(cfg) + '<!-- PROOF:end -->', new, flags=re.S)
+    new = fix_img_sizes(new)
     if new != src:
         (ROOT / 'index.html').write_text(new)
-        print('updated email in index.html from site.json')
+        print('updated index.html (site.json, image sizes)')
     src = new
     cards, units = parse_cards(src), parse_units(src)
 
@@ -528,10 +689,33 @@ def main():
     for c in cards:
         out = ROOT / 'developments' / c['slug'] / 'index.html'
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(c, cards, units, head, header, footer))
+        out.write_text(page(c, cards, units, head, mark_active(header, '/#developments'), footer))
         print('wrote', out.relative_to(ROOT))
 
-    urls = [(SITE + '/', '1.0')] + [(f'{SITE}/developments/{c["slug"]}/', '0.8') for c in cards]
+    fill = {'{{CREDENTIALS}}': credentials_block(cfg), '{{INVEST_ROWS}}': invest_rows(cards),
+            '{{PAYMENT_PLANS}}': payment_plans(cards, units)}
+    pages = {
+        'about': ('About GREY | GREY Development Limited',
+                  'GREY Development Limited: one accountable team for real estate, construction, project and facility management in Abuja and Kaduna.',
+                  'About us'),
+        'invest': ('Invest with GREY | GREY Development Limited',
+                   'Delivery stage and target for every GREY development, staged payment plans, due diligence and common questions.',
+                   'Invest'),
+    }
+    for slug, (title, desc, crumb) in pages.items():
+        body = (ROOT / 'src' / f'{slug}.html').read_text()
+        body = body[body.index('-->') + 3:].lstrip('\n')          # drop the source note
+        for k, v in fill.items():
+            body = body.replace(k, v)
+        assert '{{' not in body, f'unfilled placeholder in src/{slug}.html'
+        url = f'{SITE}/{slug}/'
+        out = ROOT / slug / 'index.html'
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(shell(title, desc, url, rebase(body), head, mark_active(header, f'/{slug}/'), footer,
+                             page_ld(url, title, desc, crumb)))
+        print('wrote', out.relative_to(ROOT))
+
+    urls = [(SITE + '/', '1.0'), (SITE + '/about/', '0.7'), (SITE + '/invest/', '0.8')] + [(f'{SITE}/developments/{c["slug"]}/', '0.8') for c in cards]
     from datetime import date
     today = date.today().isoformat()
     (ROOT / 'sitemap.xml').write_text(

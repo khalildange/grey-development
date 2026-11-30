@@ -8,7 +8,7 @@ python3 build_pages.py "$@"   # ./build.sh render  also re-exports images from t
 TW="tailwindcss@3.4.17 -c tailwind.config.js -i in.css -o assets/tailwind.css --minify"
 npx $TW || npx --offline $TW   # offline uses the cached copy when the registry is unreachable
 H=$(shasum -a 256 assets/tailwind.css | cut -c1-8)
-for f in index.html developments/*/index.html; do
+for f in index.html developments/*/index.html about/index.html invest/index.html; do
   sed -i '' -E "s#(assets/tailwind\.css)(\?v=[0-9a-f]+)?\"#\1?v=$H\"#" "$f"
 done
 echo "css -> $H"

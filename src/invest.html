@@ -1,0 +1,186 @@
+<!-- /invest/ page body. build_pages.py wraps it in the site's head, header and footer and fills
+     {{INVEST_ROWS}} and {{PAYMENT_PLANS}} from the home page's development cards and UNIT_DATA. -->
+    <section class="on-void bg-void pt-32 sm:pt-40 pb-20 sm:pb-24">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
+        <p class="hero-in eyebrow text-[11px] mb-6">Invest</p>
+        <h1 class="hero-in display text-4xl sm:text-5xl lg:text-6xl text-offwhite max-w-3xl" style="animation-delay:.1s">Built to outlast <span class="gradword">the financing.</span></h1>
+        <p class="hero-in text-offwhite/85 mt-6 leading-relaxed max-w-[620px]" style="animation-delay:.2s">We design, build and retain an interest in what we deliver &mdash; so our incentives survive handover. For institutional and private capital, that is the whole proposition: the programme you are shown is the programme we are held to.</p>
+      </div>
+    </section>
+
+    <section class="on-void relative pb-20 sm:pb-28 bg-void">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
+        <!-- Evidenced assurances only -->
+        <div class="reveal grid md:grid-cols-3 gap-5 " data-delay="1">
+          <article class="border border-line rounded-[14px] p-8">
+            <span class="mono text-[11px] text-muted tracking-[0.2em] tnum">01</span>
+            <h3 class="h3 mt-4 mb-3">Retained interest</h3>
+            <p class="text-body text-sm leading-relaxed">We hold an interest in what we deliver. The standard is set for the second owner, not the first sale, so our exposure does not end at handover.</p>
+          </article>
+          <article class="border border-line rounded-[14px] p-8">
+            <span class="mono text-[11px] text-muted tracking-[0.2em] tnum">02</span>
+            <h3 class="h3 mt-4 mb-3">Documented to survive audit</h3>
+            <p class="text-body text-sm leading-relaxed">Every figure is calculated before it is published and carries its source and date. Variations are raised early, in writing, with the cost attached.</p>
+          </article>
+          <article class="border border-line rounded-[14px] p-8">
+            <span class="mono text-[11px] text-muted tracking-[0.2em] tnum">03</span>
+            <h3 class="h3 mt-4 mb-3">Delivered on the date given</h3>
+            <p class="text-body text-sm leading-relaxed">The handover date is a calculation the whole team is accountable to &mdash; not a forecast. Programme adherence is the figure we are judged on.</p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="relative py-20 sm:py-28 bg-ink border-t border-line">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
+        <p class="reveal eyebrow text-[11px] mb-4">01 | Delivery horizons</p>
+        <h2 class="reveal display text-3xl sm:text-4xl text-porcelain mb-8">Where every development stands.</h2>
+        <div class="reveal overflow-x-auto" data-delay="1">
+          <table class="w-full min-w-[300px] border-collapse text-left">
+            <caption class="sr-only">Delivery stage and target horizon for each GREY development</caption>
+            <thead>
+              <tr class="border-y border-line">
+                <th scope="col" class="eyebrow text-[10px] py-3 pr-4 font-medium">Development</th>
+                <th scope="col" class="eyebrow text-[10px] py-3 pr-4 font-medium hidden sm:table-cell">Location</th>
+                <th scope="col" class="eyebrow text-[10px] py-3 pr-4 font-medium">Stage</th>
+                <th scope="col" class="eyebrow text-[10px] py-3 font-medium text-right">Target</th>
+              </tr>
+            </thead>
+            <tbody>{{INVEST_ROWS}}</tbody>
+          </table>
+        </div>
+        <p class="text-muted text-xs mt-4 max-w-2xl">Stage and target as recorded on each development&rsquo;s programme register and published on its card. Targets are programme horizons, not contractual completion dates. Select a row for the development&rsquo;s page.</p>
+      </div>
+    </section>
+
+    <section class="relative py-20 sm:py-28 bg-ink2 border-t border-line">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
+        <p class="reveal eyebrow text-[11px] mb-4">02 | Payment plans</p>
+        <h2 class="reveal display text-3xl sm:text-4xl text-porcelain mb-4">Staged, and set out in advance.</h2>
+        <p class="reveal text-body text-sm leading-relaxed max-w-2xl mb-10" data-delay="1">As published in each brochure. Terms are confirmed in writing at subscription.</p>
+        <div class="reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10" data-delay="1">{{PAYMENT_PLANS}}</div>
+      </div>
+    </section>
+
+    <section class="relative py-20 sm:py-28 bg-ink border-t border-line">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+          <div>
+            <p class="reveal eyebrow text-[11px] mb-4">03 | Due diligence</p>
+            <h2 class="reveal display text-3xl sm:text-4xl text-porcelain">What to check before you commit.</h2>
+          </div>
+          <p class="mono text-[11px] text-muted tracking-[0.14em]">SOURCE &middot; DEVELOPMENT BROCHURES</p>
+        </div>
+            <div class="border-t border-line" id="ddAccordion">
+
+            <div class="dd">
+              <button type="button" class="dd-head" aria-expanded="false">
+                <span class="h3">Payment structure</span>
+                <svg class="dd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="square"/></svg>
+              </button>
+              <div class="dd-body">
+                <p class="text-body text-sm leading-relaxed">Each development has its own staged plan, published in its brochure, on its page and in the payment plans above. Terms are confirmed in writing at subscription.</p>
+              </div>
+            </div>
+
+            <div class="dd">
+              <button type="button" class="dd-head" aria-expanded="false">
+                <span class="h3">Pricing</span>
+                <svg class="dd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="square"/></svg>
+              </button>
+              <div class="dd-body">
+                <p class="text-body text-sm leading-relaxed mb-4">Pricing for every development is <strong class="text-porcelain font-medium">on request</strong>. Current figures across unit types are released on application &mdash; speak with a sales advisor.</p>
+                <p class="text-body text-sm leading-relaxed">Quoted prices exclude applicable legal fees, agency commission and statutory charges unless stated otherwise.</p>
+              </div>
+            </div>
+
+            <div class="dd">
+              <button type="button" class="dd-head" aria-expanded="false">
+                <span class="h3">Title &amp; documentation</span>
+                <svg class="dd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="square"/></svg>
+              </button>
+              <div class="dd-body">
+                <p class="text-body text-sm leading-relaxed">Title and documentation are made available for review on inspection &mdash; arrange a site visit with a sales advisor to examine the file before committing. We publish the status rather than a claim: where a document is still in process we say so.</p>
+              </div>
+            </div>
+
+            <div class="dd">
+              <button type="button" class="dd-head" aria-expanded="false">
+                <span class="h3">Availability &amp; handover</span>
+                <svg class="dd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="square"/></svg>
+              </button>
+              <div class="dd-body">
+                <p class="text-body text-sm leading-relaxed mb-4">Unit counts and current availability are confirmed per development on enquiry. Programme stage and target horizon for every development are published in the delivery horizons above.</p>
+                <p class="text-muted text-xs">Targets are programme horizons, not contractual completion dates. Confirmed handover dates are issued in writing at subscription.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="relative py-20 sm:py-28 bg-ink2 border-t border-line">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
+        <div class="grid lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] gap-10 lg:gap-20">
+          <div>
+            <p class="reveal eyebrow text-[11px] mb-4">04 | Questions</p>
+            <h2 class="reveal display text-3xl sm:text-5xl text-porcelain">Before <span class="gradword">you ask.</span></h2>
+            <p class="reveal text-body mt-5 leading-relaxed" data-delay="1">The questions buyers raise first, answered from our brochures. For anything else, <a href="#contact" class="underline underline-offset-4 decoration-1">ask the team</a>.</p>
+          </div>
+          <div class="reveal border-t border-line" data-delay="1">
+            <div class="dd">
+              <h3><button type="button" class="dd-head" aria-expanded="false"><span class="h3">Where are the developments?</span><svg class="dd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="square"/></svg></button></h3>
+              <div class="dd-body">
+                <p class="text-body text-sm leading-relaxed mb-3">Shafa&rsquo;s Residences, Amrah&rsquo;s Villas, Eden I and The Eden II are in Katampe, Abuja &mdash; between three and five minutes&rsquo; drive from Maitama, by the brochures&rsquo; own figures. Grey Altura is in Mabushi, Abuja. Grey Oasis is on Gobir Road in Unguwan Rimi GRA, Kaduna.</p>
+                <p class="text-body text-sm leading-relaxed mb-3">Each <a href="/#developments" class="underline underline-offset-4 decoration-1">development page</a> shows its location and drive times.</p>
+              </div>
+            </div>
+            <div class="dd">
+              <h3><button type="button" class="dd-head" aria-expanded="false"><span class="h3">How are payments structured?</span><svg class="dd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="square"/></svg></button></h3>
+              <div class="dd-body">
+                <p class="text-body text-sm leading-relaxed mb-3">Each development has its own staged plan, published in its brochure. The Eden II: 40% on subscription, then 20% after 6, 9 and 18 months. Amrah&rsquo;s Villas: 40% on subscription, then 30% after 6 and 9 months. Grey Oasis: 50% initial deposit, then 20% after 6 months, 20% after 12 and 10% after 18.</p>
+                <p class="text-body text-sm leading-relaxed mb-3">Terms are confirmed in writing at subscription.</p>
+              </div>
+            </div>
+            <div class="dd">
+              <h3><button type="button" class="dd-head" aria-expanded="false"><span class="h3">What do the homes cost?</span><svg class="dd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="square"/></svg></button></h3>
+              <div class="dd-body">
+                <p class="text-body text-sm leading-relaxed mb-3">Prices are on request for every development. Current figures for each unit type are released on application &mdash; send an enquiry or call, and a sales advisor will respond within one business day.</p>
+              </div>
+            </div>
+            <div class="dd">
+              <h3><button type="button" class="dd-head" aria-expanded="false"><span class="h3">What comes with the estate?</span><svg class="dd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="square"/></svg></button></h3>
+              <div class="dd-body">
+                <p class="text-body text-sm leading-relaxed mb-3">The Katampe developments list a standby generator, CCTV surveillance and security, a central gas system, home automation, intercom and fibre-optic connectivity, with 24/7 security personnel, central power and water, and managed common areas. Eden I and The Eden II add a green area and a gym. Grey Oasis is a private gated estate with landscaped green spaces and ample parking.</p>
+                <p class="text-body text-sm leading-relaxed mb-3">The full list for each development is on its page.</p>
+              </div>
+            </div>
+            <div class="dd">
+              <h3><button type="button" class="dd-head" aria-expanded="false"><span class="h3">Can I see floor plans before I enquire?</span><svg class="dd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="square"/></svg></button></h3>
+              <div class="dd-body">
+                <p class="text-body text-sm leading-relaxed mb-3">Yes. Every development page with a current brochure shows its floor plans and a room-by-room schedule of areas, and the brochure itself can be downloaded from the same page.</p>
+              </div>
+            </div>
+            <div class="dd">
+              <h3><button type="button" class="dd-head" aria-expanded="false"><span class="h3">Are the pictures photographs?</span><svg class="dd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="square"/></svg></button></h3>
+              <div class="dd-body">
+                <p class="text-body text-sm leading-relaxed mb-3">No. The images on this site are artist&rsquo;s impressions from the brochures, provided for illustration. Finishes, furnishings and landscaping shown may differ from what is delivered, and the brochure is not part of a contract of sale.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="on-void relative py-20 sm:py-28 bg-void border-t border-line">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20 text-center">
+        <h2 class="reveal display text-3xl sm:text-5xl text-offwhite max-w-3xl mx-auto">Ask for the figures.</h2>
+        <p class="reveal text-offwhite/85 mt-6 max-w-xl mx-auto leading-relaxed" data-delay="1">Current pricing, availability and documentation for each development are released on request. We respond within one business day.</p>
+        <div class="reveal flex flex-col sm:flex-row gap-3 justify-center mt-9" data-delay="2">
+          <a href="/?interest=Investment#contact" class="btn btn-invert inline-flex justify-center items-center gap-2 px-8 py-3.5">Request investment details <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/#developments" class="btn btn-invert-secondary inline-flex justify-center items-center gap-2 px-8 py-3.5">View developments</a>
+        </div>
+      </div>
+    </section>

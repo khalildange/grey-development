@@ -43,7 +43,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Developments",
-          "item": "https://greydevelopmentng.com/#projects"
+          "item": "https://greydevelopmentng.com/#developments"
         },
         {
           "@type": "ListItem",
@@ -157,8 +157,7 @@
       #home .display--hero { font-size: clamp(1.75rem, 1rem + 3vw, 2.75rem); line-height: 1.06; }
       #home .hero-body { padding-top: .5rem; padding-bottom: .5rem; }
       #home h2 + p { margin-top: .6rem; font-size: .8125rem; line-height: 1.5; }
-      #heroSearch { margin-top: 1rem; }
-    }
+      }
     /* Two-tone headline — the de-emphasised half takes Grey. On Charcoal that is
        4.9:1; on the cream ground Grey only clears 3:1, so it is used there at 24px+
        only, which every .display size satisfies. */
@@ -206,12 +205,13 @@
     #mobileMenu { background: rgba(24,25,27,.97); border-top-color: var(--ow-14); }
     #mobileMenu a:not(.btn) { color: var(--grey); }
     #mobileMenu a:not(.btn):hover { color: var(--offwhite); }
+    #mobileMenu a.nav-active:not(.btn) { color: var(--offwhite); }
     #mobileMenu .border-line { border-color: var(--ow-14); }
 
 
     /* Rounded geometry (SOLEN reference) */
     .zoomable, .zoomable img, .r-img { border-radius: var(--r-img); overflow:hidden; }
-    #projectGrid article, #projects article, .glass, .glass-strong,
+    #projectGrid article, #developments article, .glass, .glass-strong,
     .modal-panel, .fab-item, .hero-card, .hero-picks { border-radius: var(--r-card); }
     .hero-picks { overflow:hidden; }
     .utab, .filter-chip { border-radius: var(--r-pill); }
@@ -385,16 +385,16 @@
     @keyframes heroIn { from { opacity:0; transform: translateY(18px); } to { opacity:1; transform:none; } }
     .js .hero-in { opacity:0; animation: heroIn 1.1s cubic-bezier(.16,1,.3,1) both; }
 
-    #projects .zoomable { box-shadow: none; }
-    #projects .zoomable::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    #developments .zoomable { box-shadow: none; }
+    #developments .zoomable::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
       background: linear-gradient(to top, rgba(24,25,27,.52) 0%, rgba(24,25,27,.10) 42%, rgba(24,25,27,0) 66%);
       transition: opacity .4s ease; }
-    #projects .zoomable > span { z-index:2; }
-    #projects article { transition: border-color .4s ease, transform .7s cubic-bezier(.16,1,.3,1), opacity .9s cubic-bezier(.16,1,.3,1); }
+    #developments .zoomable > span { z-index:2; }
+    #developments article { transition: border-color .4s ease, transform .7s cubic-bezier(.16,1,.3,1), opacity .9s cubic-bezier(.16,1,.3,1); }
     /* Subtle: the hairline warms to a soft antique gold rather than flashing to full
        Metallic, and the lift is halved. */
-    #projects article:hover { border-color: var(--gold-60); transform: translateY(-2px); }
-    @media (prefers-reduced-motion: reduce){ #projects article:hover { transform:none; } }
+    #developments article:hover { border-color: var(--gold-60); transform: translateY(-2px); }
+    @media (prefers-reduced-motion: reduce){ #developments article:hover { transform:none; } }
 
     /* Reveal */
     .js .reveal { opacity:0; transform: translateY(18px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
@@ -542,8 +542,18 @@
       padding:.45rem .6rem; border-radius:999px; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
     [data-media="impression"]::before { content:"Artist\2019s impression"; }
     [data-media="photo"]::before { content:"Site photograph"; }
+    /* Linked table rows (/invest/ delivery horizons) */
+    tr.row-link { cursor:pointer; }
+    tr.row-link:hover td { background: rgba(252,252,252,.03); }
+    /* Preferred-contact pills (enquiry form): same border and ink as the form inputs */
+    .pref { cursor:pointer; }
+    .pref span { display:inline-flex; align-items:center; min-height:2.5rem; padding:.5rem 1.1rem; border-radius:999px;
+      border:1px solid rgb(135,135,135); font-size:.875rem; color:#18191B; transition: border-color .2s, background .2s, color .2s; }
+    .pref:hover span { border-color:#18191B; }
+    .pref input:checked + span { border-color:#18191B; background:#18191B; color:#FCFCFC; }
+    .pref input:focus-visible + span { outline:2px solid var(--gold); outline-offset:2px; }
   </style>
-  <link rel="stylesheet" href="/assets/tailwind.css?v=870b53a3" />
+  <link rel="stylesheet" href="/assets/tailwind.css?v=fbfa546a" />
 </head>
 
 <body class="bg-ink text-body">
@@ -558,9 +568,9 @@
         </a>
 
         <ul class="nav-reveal hidden lg:flex items-center gap-8 text-[13px] uppercase tracking-[0.16em] font-bold text-stone">
-          <li><a href="/#projects" class="t-micro hover:text-porcelain">Projects</a></li>
-          <li><a href="/#about" class="t-micro hover:text-porcelain">About</a></li>
-          <li><a href="/#invest" class="t-micro hover:text-porcelain">Invest</a></li>
+          <li><a href="/#developments" aria-current="page" class="nav-active t-micro hover:text-porcelain">Projects</a></li>
+          <li><a href="/about/" class="t-micro hover:text-porcelain">About</a></li>
+          <li><a href="/invest/" class="t-micro hover:text-porcelain">Invest</a></li>
         </ul>
 
         <div class="flex items-center gap-3">
@@ -574,9 +584,9 @@
 
     <div id="mobileMenu" class="lg:hidden hidden glass-strong border-t border-line">
       <ul class="px-6 py-4 space-y-1 text-base">
-        <li><a href="/#projects" class="mobile-link block py-3 border-b border-line/60 text-stone hover:text-porcelain uppercase tracking-[0.16em] text-sm">Projects</a></li>
-        <li><a href="/#about" class="mobile-link block py-3 border-b border-line/60 text-stone hover:text-porcelain uppercase tracking-[0.16em] text-sm">About</a></li>
-        <li><a href="/#invest" class="mobile-link block py-3 text-stone hover:text-porcelain uppercase tracking-[0.16em] text-sm">Invest</a></li>
+        <li><a href="/#developments" aria-current="page" class="nav-active mobile-link block py-3 border-b border-line/60 text-stone hover:text-porcelain uppercase tracking-[0.16em] text-sm">Projects</a></li>
+        <li><a href="/about/" class="mobile-link block py-3 border-b border-line/60 text-stone hover:text-porcelain uppercase tracking-[0.16em] text-sm">About</a></li>
+        <li><a href="/invest/" class="mobile-link block py-3 text-stone hover:text-porcelain uppercase tracking-[0.16em] text-sm">Invest</a></li>
       </ul>
       <div class="px-6 pb-6">
         <a href="/#contact" class="mobile-link btn btn-invert inline-flex w-full justify-center items-center px-5 py-3">Enquire</a>
@@ -588,7 +598,7 @@
     <section class="on-void bg-void pt-28 sm:pt-36 pb-16 sm:pb-24">
       <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
         <nav aria-label="Breadcrumb" class="hero-in mono text-[10px] uppercase tracking-[0.18em] text-muted mb-10">
-          <a href="/#projects" class="hover:text-gold t-micro">Developments</a> <span aria-hidden="true">/</span> <span class="text-offwhite">Shafa&#x27;s Residences</span>
+          <a href="/#developments" class="inline-block py-1.5 hover:text-gold t-micro">Developments</a> <span aria-hidden="true">/</span> <span class="text-offwhite">Shafa&#x27;s Residences</span>
         </nav>
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-end">
           <div>
@@ -603,7 +613,7 @@
             </div>
           </div>
           <figure class="hero-in" style="animation-delay:.3s">
-            <div class="gal"><img src="/assets/projects/view-shafas-2000.jpg" width="2000" height="1208" srcset="/assets/projects/view-shafas-1100.jpg 1100w, /assets/projects/view-shafas-2000.jpg 2000w" sizes="(min-width:1024px) 46vw, 92vw" alt="Shafa&#x27;s Residences — the terraces, Katampe, Abuja. Artist&#x27;s impression." fetchpriority="high" decoding="async" class="w-full h-auto block" /></div>
+            <div class="gal"><img src="/assets/projects/view-shafas-2000.jpg" width="2000" height="1131" srcset="/assets/projects/view-shafas-1100.jpg 1100w, /assets/projects/view-shafas-2000.jpg 2000w" sizes="(min-width:1024px) 46vw, 92vw" alt="Shafa&#x27;s Residences — the terraces, Katampe, Abuja. Artist&#x27;s impression." fetchpriority="high" decoding="async" class="w-full h-auto block" /></div>
             <figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-4">Artist&rsquo;s impression</figcaption>
           </figure>
         </div>
@@ -707,16 +717,16 @@
             <img src="/assets/grey-wordmark-white.png" alt="GREY" width="400" height="81" class="h-8 w-auto" />
             <span class="eyebrow text-[10px] mt-2 tracking-[0.26em]">Development Limited</span>
           </div>
-          <p class="text-stone text-sm leading-relaxed">Realty · Construction · Investment. Architecturally serious developments in Abuja — not just built, but crafted.</p>
+          <p class="text-stone text-sm leading-relaxed">Realty · Construction · Investment. Architecturally serious developments in Abuja and Kaduna — not just built, but crafted.</p>
         </div>
 
         <!-- Explore -->
         <nav class="lg:col-span-3" aria-label="Footer">
           <p class="eyebrow text-[11px] mb-4">Explore</p>
           <ul class="space-y-3 text-sm text-stone">
-            <li><a href="/#projects" class="hover:text-porcelain t-micro">Projects</a></li>
-            <li><a href="/#about" class="hover:text-porcelain t-micro">About</a></li>
-            <li><a href="/#invest" class="hover:text-porcelain t-micro">Invest</a></li>
+            <li><a href="/#developments" class="hover:text-porcelain t-micro">Projects</a></li>
+            <li><a href="/about/" class="hover:text-porcelain t-micro">About</a></li>
+            <li><a href="/invest/" class="hover:text-porcelain t-micro">Invest</a></li>
             <li><a href="/#contact" class="hover:text-porcelain t-micro">Contact</a></li>
           </ul>
         </nav>
@@ -776,13 +786,29 @@
 
       // Delivery target: never show a date that has already passed (same rule as the home page)
       const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-      const t = document.getElementById('target');
-      const m = /^([A-Z]{3})\s+(\d{4})$/i.exec((t.dataset.raw || '').trim());
-      if (m && +t.dataset.stage < 5) {
+      document.querySelectorAll('[data-raw]').forEach(t => {
+        const m = /^([A-Z]{3})\s+(\d{4})$/i.exec((t.dataset.raw || '').trim());
+        if (!m || +t.dataset.stage >= 5) return;
         const now = new Date(), mi = MONTHS.indexOf(m[1].toUpperCase());
         const past = mi >= 0 && new Date(+m[2], mi, 1) < new Date(now.getFullYear(), now.getMonth(), 1);
         t.textContent = past ? 'Schedule on request' : m[1].charAt(0) + m[1].slice(1).toLowerCase() + ' ' + m[2];
-      }
+      });
+
+      // Accordions (due diligence, questions)
+      document.querySelectorAll('.dd').forEach(item => {
+        const head = item.querySelector('.dd-head'), body = item.querySelector('.dd-body');
+        if (!head || !body) return;
+        const inner = document.createElement('div');
+        while (body.firstChild) inner.appendChild(body.firstChild);
+        body.appendChild(inner);
+        head.addEventListener('click', () => { head.setAttribute('aria-expanded', String(item.classList.toggle('is-open'))); });
+      });
+
+      // Table rows that link somewhere: the whole row is the target, the name link stays the keyboard path.
+      document.querySelectorAll('tr[data-href]').forEach(tr => tr.addEventListener('click', (ev) => {
+        if (ev.target.closest('a')) return;
+        location.href = tr.dataset.href;
+      }));
 
       // Image viewer: plans, gallery and map open in a dialog with previous / next.
       const lb = document.getElementById('lb'), links = [...document.querySelectorAll('a[data-lb]')];

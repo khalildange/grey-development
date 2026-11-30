@@ -67,6 +67,32 @@ blocks.** The utilities are expected to win ties against the component classes
 above them (`text-offwhite` over `.display`, `text-[9px]` over `.eyebrow`).
 Moving the link earlier turns the hero headline Charcoal on a Charcoal ground.
 
+## Pages
+
+| URL | Source | Built by |
+|---|---|---|
+| `/` | `index.html` (hero, 01 Developments, 02 The GREY standard, 03 Get in touch) | edited by hand |
+| `/about/` | `src/about.html` | `build_pages.py` |
+| `/invest/` | `src/invest.html` | `build_pages.py` |
+| `/developments/<slug>/` | cards and `UNIT_DATA` in `index.html` | `build_pages.py` |
+
+Generated pages share the home page's head, styles, header and footer, so edit those in `index.html`. The menu link for the current page is underlined automatically. On `/invest/` the delivery-horizons table and payment plans are filled from the development cards and `UNIT_DATA`, so they never disagree with the home page. Link to pages with a trailing slash (`/about/`), which GitHub Pages serves without a redirect.
+
+**Credentials and Eden I proof** are empty in `site.json` and stay off the site until filled in:
+
+```json
+"credentials": {
+  "people": [{"name": "Full name", "role": "Managing Director", "credential": "COREN R.12345"}],
+  "affiliations": ["Nigerian Institute of Architects"]
+},
+"eden_i_proof": {
+  "facts": [{"label": "Handover", "value": "2024"}],
+  "quotes": [{"quote": "Exact words, used with permission.", "who": "A. B., Eden I owner"}]
+}
+```
+
+People appear on `/about/` as "03 | Leadership"; the Eden I block appears under the developments grid on the home page. Only list registrations and quotes that are real and approved.
+
 ## Site settings
 
 - **Contact email** lives in `site.json`. Change it there and run `./build.sh`; the build writes it into the contact section, the footer, the form's mail fallback and the search-engine data on every page.
