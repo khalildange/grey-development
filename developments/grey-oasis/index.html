@@ -354,6 +354,7 @@
     #siteHeader.scrolled nav ul a { color: var(--text); }
     #siteHeader.scrolled nav ul a:hover, #siteHeader.scrolled nav ul a.nav-active { color: var(--ink); }
     #siteHeader.scrolled #menuBtn { color: var(--ink); border-color: var(--edge); }
+    #siteHeader.scrolled .eyebrow { color: var(--label); }
     #siteHeader.scrolled .btn-invert { background: var(--ink); color: var(--surface); border-color: var(--ink); }
     #siteHeader.scrolled .btn-invert:hover { background:#34322E; border-color:#34322E; }
     .nav-logo--dark { display:none; }
@@ -602,6 +603,23 @@
     .page-about .ab-btn--line { background:transparent; color:var(--ab-ink); }
     .page-about .ab-btn--line:hover { background:var(--ab-ink); color:var(--ab-bg); border-color:var(--ab-ink); }
     .page-about .ab-btn:focus-visible { outline:2px solid var(--ab-ink); outline-offset:3px; }
+    /* Long-form text (privacy notice) and link lists (404) on editorial pages */
+    .page-about .ab-prose { font-size:.9375rem; line-height:1.75; color:var(--ab-text); max-width:44rem; }
+    .page-about .ab-prose h2 { margin-top:2.25rem; margin-bottom:.6rem; }
+    .page-about .ab-prose h2:first-child { margin-top:0; }
+    .page-about .ab-prose p + p { margin-top:.9rem; }
+    .page-about .ab-prose a { color:var(--ab-ink); text-decoration:underline; text-decoration-color:var(--edge); text-underline-offset:4px; }
+    .page-about .ab-prose a:hover { text-decoration-color:var(--accent); }
+    .page-about .ab-links li { border-top:1px solid var(--ab-line); }
+    .page-about .ab-links li:last-child { border-bottom:1px solid var(--ab-line); }
+    .page-about .ab-links a { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.25rem 1.5rem; padding:1.1rem 0;
+      font-size: clamp(1.25rem, 2vw, 1.625rem); color:var(--ab-ink); transition: color .2s ease; }
+    .page-about .ab-links a:hover { color:var(--accent); }
+    .page-about .ab-links .ab-cap { margin-top:0; }
+    /* Share row on development pages */
+    .share a, .share button { display:inline-block; padding:.4rem 0; color:var(--offwhite); background:none; border:0; cursor:pointer;
+      font:inherit; letter-spacing:inherit; text-transform:inherit; text-decoration:underline; text-decoration-color:rgba(247,245,240,.3); text-underline-offset:4px; }
+    .share a:hover, .share button:hover { color:var(--gold); text-decoration-color:currentColor; }
     /* Footer stays charcoal; gold accents become warm bone */
     .page-about footer .eyebrow { color:#A8A39A; }
     .page-about footer a:hover { color:#EAE6DF; border-color:#EAE6DF; }
@@ -616,7 +634,7 @@
     .pref input:checked + span { border-color:var(--ink); background:var(--ink); color:var(--surface); }
     .pref input:focus-visible + span { outline:2px solid var(--gold); outline-offset:2px; }
   </style>
-  <link rel="stylesheet" href="/assets/tailwind.css?v=c427f7b9" />
+  <link rel="stylesheet" href="/assets/tailwind.css?v=34067766" />
 </head>
 
 <body class="bg-ink text-body">
@@ -675,9 +693,15 @@
               <a href="https://wa.me/2348078963703?text=Hello%20GREY%20Development%2C%20I%27d%20like%20to%20enquire%20about%20Grey%20Oasis." target="_blank" rel="noopener" class="btn btn-invert-secondary inline-flex items-center gap-2 px-6 py-3 text-sm">WhatsApp</a>
               <a href="/assets/brochures/grey-oasis-brochure.pdf" target="_blank" rel="noopener" class="btn btn-invert-secondary inline-flex items-center gap-2 px-6 py-3 text-sm">Brochure (PDF) <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
+            <div class="hero-in share flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 mono text-[11px] uppercase tracking-[0.16em]" style="animation-delay:.46s">
+              <span class="text-muted">Share</span>
+              <a href="https://wa.me/?text=Grey%20Oasis%2C%20Kaduna%2C%20Nigeria%3A%20https%3A//greydevelopmentng.com/developments/grey-oasis/" target="_blank" rel="noopener">WhatsApp</a>
+              <a href="mailto:?subject=Grey%20Oasis%20by%20GREY%20Development&amp;body=Grey%20Oasis%2C%20Kaduna%2C%20Nigeria.%20https%3A//greydevelopmentng.com/developments/grey-oasis/">Email</a>
+              <button type="button" data-copy="https://greydevelopmentng.com/developments/grey-oasis/">Copy link</button>
+            </div>
           </div>
           <figure class="hero-in" style="animation-delay:.3s">
-            <div class="gal"><img src="/assets/projects/hero-grey-oasis-2000.jpg" width="2000" height="1040" srcset="/assets/projects/hero-grey-oasis-1100.jpg 1100w, /assets/projects/hero-grey-oasis-2000.jpg 2000w" sizes="(min-width:1024px) 46vw, 92vw" alt="Grey Oasis — luxury townhouses at night, Unguwan Rimi GRA, Kaduna. Artist&#x27;s impression." fetchpriority="high" decoding="async" class="w-full h-auto block" /></div>
+            <div class="gal"><img src="/assets/projects/hero-grey-oasis-2000.webp" width="2000" height="1040" srcset="/assets/projects/hero-grey-oasis-1100.webp 1100w, /assets/projects/hero-grey-oasis-2000.webp 2000w" sizes="(min-width:1024px) 46vw, 92vw" alt="Grey Oasis — luxury townhouses at night, Unguwan Rimi GRA, Kaduna. Artist&#x27;s impression." fetchpriority="high" decoding="async" class="w-full h-auto block" /></div>
             <figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-4">Artist&rsquo;s impression</figcaption>
           </figure>
         </div>
@@ -721,7 +745,7 @@
       <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
         <p class="reveal eyebrow text-[11px] mb-4">03 | Floor plans</p>
         <h2 class="reveal display text-3xl sm:text-5xl text-porcelain mb-12">Drawn before <span class="gradword">it is built.</span></h2>
-        <div class="grid md:grid-cols-2 gap-x-8 gap-y-10"><figure class="reveal"><a href="/assets/projects/grey-oasis/plan-p07.jpg" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Ground floor" aria-label="Ground floor — view larger"><img src="/assets/projects/grey-oasis/plan-p07.jpg" width="1600" height="1600" alt="Grey Oasis — Ground floor, floor plan" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Ground floor</figcaption></figure><figure class="reveal" data-delay=1><a href="/assets/projects/grey-oasis/plan-p08.jpg" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="First floor" aria-label="First floor — view larger"><img src="/assets/projects/grey-oasis/plan-p08.jpg" width="1600" height="1600" alt="Grey Oasis — First floor, floor plan" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">First floor</figcaption></figure></div>
+        <div class="grid md:grid-cols-2 gap-x-8 gap-y-10"><figure class="reveal"><a href="/assets/projects/grey-oasis/plan-p07.webp" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Ground floor" aria-label="Ground floor — view larger"><img src="/assets/projects/grey-oasis/plan-p07.webp" width="1600" height="1600" alt="Grey Oasis — Ground floor, floor plan" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Ground floor</figcaption></figure><figure class="reveal" data-delay=1><a href="/assets/projects/grey-oasis/plan-p08.webp" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="First floor" aria-label="First floor — view larger"><img src="/assets/projects/grey-oasis/plan-p08.webp" width="1600" height="1600" alt="Grey Oasis — First floor, floor plan" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">First floor</figcaption></figure></div>
         <p class="reveal text-muted text-xs mt-8 max-w-2xl">Room areas as stated on the architect’s drawings. Plans are for illustration and are not to scale. Select a plan to view it larger.</p>
       </div>
     </section>
@@ -729,7 +753,7 @@
       <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
         <p class="reveal eyebrow text-[11px] mb-4">04 | Gallery</p>
         <h2 class="reveal display text-3xl sm:text-5xl mb-12">Inside <span class="gradword">and out.</span></h2>
-        <div class="grid md:grid-cols-2 gap-x-8 gap-y-10"><figure class="reveal"><a href="/assets/projects/grey-oasis/gall-p05.jpg" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Exterior" aria-label="Exterior — view larger"><img src="/assets/projects/grey-oasis/gall-p05.jpg" width="1600" height="1600" alt="Grey Oasis — Exterior, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Exterior</figcaption></figure><figure class="reveal" data-delay=1><a href="/assets/projects/grey-oasis/gall-p06.jpg" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Exterior" aria-label="Exterior — view larger"><img src="/assets/projects/grey-oasis/gall-p06.jpg" width="1600" height="1600" alt="Grey Oasis — Exterior, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Exterior</figcaption></figure><figure class="reveal"><a href="/assets/projects/grey-oasis/gall-p09.jpg" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Living room" aria-label="Living room — view larger"><img src="/assets/projects/grey-oasis/gall-p09.jpg" width="1600" height="1600" alt="Grey Oasis — Living room, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Living room</figcaption></figure><figure class="reveal" data-delay=1><a href="/assets/projects/grey-oasis/gall-p10.jpg" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Family living room" aria-label="Family living room — view larger"><img src="/assets/projects/grey-oasis/gall-p10.jpg" width="1600" height="1600" alt="Grey Oasis — Family living room, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Family living room</figcaption></figure><figure class="reveal"><a href="/assets/projects/grey-oasis/gall-p11.jpg" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Kitchen" aria-label="Kitchen — view larger"><img src="/assets/projects/grey-oasis/gall-p11.jpg" width="1600" height="1600" alt="Grey Oasis — Kitchen, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Kitchen</figcaption></figure><figure class="reveal" data-delay=1><a href="/assets/projects/grey-oasis/gall-p12.jpg" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Master bedroom" aria-label="Master bedroom — view larger"><img src="/assets/projects/grey-oasis/gall-p12.jpg" width="1600" height="1600" alt="Grey Oasis — Master bedroom, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Master bedroom</figcaption></figure><figure class="reveal"><a href="/assets/projects/grey-oasis/gall-p13.jpg" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Master bathroom" aria-label="Master bathroom — view larger"><img src="/assets/projects/grey-oasis/gall-p13.jpg" width="1600" height="1600" alt="Grey Oasis — Master bathroom, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Master bathroom</figcaption></figure></div>
+        <div class="grid md:grid-cols-2 gap-x-8 gap-y-10"><figure class="reveal"><a href="/assets/projects/grey-oasis/gall-p05.webp" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Exterior" aria-label="Exterior — view larger"><img src="/assets/projects/grey-oasis/gall-p05.webp" width="1600" height="1600" alt="Grey Oasis — Exterior, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Exterior</figcaption></figure><figure class="reveal" data-delay=1><a href="/assets/projects/grey-oasis/gall-p06.webp" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Exterior" aria-label="Exterior — view larger"><img src="/assets/projects/grey-oasis/gall-p06.webp" width="1600" height="1600" alt="Grey Oasis — Exterior, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Exterior</figcaption></figure><figure class="reveal"><a href="/assets/projects/grey-oasis/gall-p09.webp" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Living room" aria-label="Living room — view larger"><img src="/assets/projects/grey-oasis/gall-p09.webp" width="1600" height="1600" alt="Grey Oasis — Living room, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Living room</figcaption></figure><figure class="reveal" data-delay=1><a href="/assets/projects/grey-oasis/gall-p10.webp" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Family living room" aria-label="Family living room — view larger"><img src="/assets/projects/grey-oasis/gall-p10.webp" width="1600" height="1600" alt="Grey Oasis — Family living room, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Family living room</figcaption></figure><figure class="reveal"><a href="/assets/projects/grey-oasis/gall-p11.webp" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Kitchen" aria-label="Kitchen — view larger"><img src="/assets/projects/grey-oasis/gall-p11.webp" width="1600" height="1600" alt="Grey Oasis — Kitchen, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Kitchen</figcaption></figure><figure class="reveal" data-delay=1><a href="/assets/projects/grey-oasis/gall-p12.webp" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Master bedroom" aria-label="Master bedroom — view larger"><img src="/assets/projects/grey-oasis/gall-p12.webp" width="1600" height="1600" alt="Grey Oasis — Master bedroom, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Master bedroom</figcaption></figure><figure class="reveal"><a href="/assets/projects/grey-oasis/gall-p13.webp" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Master bathroom" aria-label="Master bathroom — view larger"><img src="/assets/projects/grey-oasis/gall-p13.webp" width="1600" height="1600" alt="Grey Oasis — Master bathroom, artist’s impression" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Master bathroom</figcaption></figure></div>
         <p class="reveal text-muted text-xs mt-8 max-w-2xl">All images are artist’s impressions from the brochure.</p>
       </div>
     </section>
@@ -738,7 +762,7 @@
         <p class="reveal eyebrow text-[11px] mb-4">05 | The estate</p>
         <h2 class="reveal display text-3xl sm:text-5xl text-porcelain mb-12">What comes <span class="gradword">with the address.</span></h2>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-12"><div class="reveal"><h3 class="h3 mb-4">Estate features</h3><ul><li class="flex gap-3 text-sm text-body py-2.5 border-b border-line"><span class="mt-[11px] w-3 h-px bg-gold shrink-0"></span>Private, secure gated estate</li><li class="flex gap-3 text-sm text-body py-2.5 border-b border-line"><span class="mt-[11px] w-3 h-px bg-gold shrink-0"></span>Landscaped green spaces</li><li class="flex gap-3 text-sm text-body py-2.5 border-b border-line"><span class="mt-[11px] w-3 h-px bg-gold shrink-0"></span>Ample parking</li><li class="flex gap-3 text-sm text-body py-2.5 border-b border-line"><span class="mt-[11px] w-3 h-px bg-gold shrink-0"></span>Wide internal driveways</li></ul></div><div class="reveal" data-delay="1"><h3 class="h3 mb-4">Getting around</h3><dl><div class="uspec text-sm"><dt>Kaduna Polo Club</dt><dd>8 min · 3.1 km</dd></div><div class="uspec text-sm"><dt>Ahmadu Bello Way</dt><dd>6 min · 6.5 km</dd></div><div class="uspec text-sm"><dt>Murtala Square</dt><dd>10 min · 5.3 km</dd></div><div class="uspec text-sm"><dt>Train station</dt><dd>12 min · 7.6 km</dd></div><div class="uspec text-sm"><dt>Kaduna Airport</dt><dd>20 min · 23.8 km</dd></div></dl><p class="text-muted text-xs mt-4">Drive times by car, as given in the brochure.</p></div><div class="reveal" data-delay="2"><h3 class="h3 mb-4">Staged payment plan</h3><dl><div class="uspec text-sm"><dt>Initial deposit</dt><dd>50%</dd></div><div class="uspec text-sm"><dt>After 6 months</dt><dd>20%</dd></div><div class="uspec text-sm"><dt>After 12 months</dt><dd>20%</dd></div><div class="uspec text-sm"><dt>After 18 months</dt><dd>10%</dd></div></dl><p class="text-muted text-xs mt-4">As published in the brochure. Terms are confirmed in writing at subscription.</p></div></div>
-        <div class="max-w-4xl mt-14"><figure class="reveal"><a href="/assets/projects/grey-oasis/map-p03.jpg" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Location" aria-label="Location — view larger"><img src="/assets/projects/grey-oasis/map-p03.jpg" width="1600" height="1600" alt="Grey Oasis — Location, location map from the brochure" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Location</figcaption></figure></div>
+        <div class="max-w-4xl mt-14"><figure class="reveal"><a href="/assets/projects/grey-oasis/map-p03.webp" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="Location" aria-label="Location — view larger"><img src="/assets/projects/grey-oasis/map-p03.webp" width="1600" height="1600" alt="Grey Oasis — Location, location map from the brochure" loading="lazy" decoding="async" class="w-full h-auto block" /></a><figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">Location</figcaption></figure></div>
       </div>
     </section>
 
@@ -814,7 +838,7 @@
 
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mono text-[11px] tracking-wide text-slate">
         <p>&copy; <span id="year">2026</span> GREY DEVELOPMENT LIMITED</p>
-        <p class="hidden md:block text-slate">Abuja · Nigeria</p>
+        <p class="hidden md:block text-slate">Abuja · Nigeria &middot; <a href="/privacy/" class="hover:text-porcelain t-micro underline underline-offset-4 decoration-1 inline-block py-1">Privacy</a></p>
         <p class="eyebrow text-[10px]">Realty · Construction · Investment</p>
       </div>
     </div>
@@ -858,6 +882,14 @@
         body.appendChild(inner);
         head.addEventListener('click', () => { head.setAttribute('aria-expanded', String(item.classList.toggle('is-open'))); });
       });
+
+      // Share: copy the page link
+      document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+        const label = btn.textContent;
+        try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Link copied'; }
+        catch (_) { window.prompt('Copy this link', btn.dataset.copy); }
+        setTimeout(() => { btn.textContent = label; }, 2000);
+      }));
 
       // Table rows that link somewhere: the whole row is the target, the name link stays the keyboard path.
       document.querySelectorAll('tr[data-href]').forEach(tr => tr.addEventListener('click', (ev) => {

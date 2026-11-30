@@ -32,7 +32,7 @@ FORM_OPTION = {}   # card name -> enquiry form option, only where the two differ
 # re-exports them from the PDFs into assets/projects/<slug>/; a normal build only reads them.
 MEDIA = {
     'shafas-residences': {
-        'views': [(13, 'view-shafas'), (12, 'hero-shafas'), (14, 'interior-shafas')],
+        'views': [(13, 'view-shafas'), (12, 'hero-shafas')],
         'map': [(4, 'Location')],
         'pdf': 'shafas-residences-brochure.pdf',
         'plans': [(6, 'Site plan'), (8, 'Terrace \u2014 ground floor'), (9, 'Terrace \u2014 first floor'),
@@ -46,7 +46,7 @@ MEDIA = {
         'plans': [(7, 'Ground floor'), (8, 'First floor'), (9, 'Pent floor')],
         'gallery': [(10, 'Front elevation'), (11, 'The villas'), (12, 'Corner view'), (13, 'The balconies')]},
     'eden-ii': {
-        'views': [(12, 'view-eden-ii'), (13, 'hero-eden-ii'), (15, 'interior-eden-ii')],
+        'views': [(12, 'view-eden-ii'), (13, 'hero-eden-ii')],
         'map': [(4, 'Location')],
         'pdf': 'eden-ii-brochure.pdf',
         'plans': [(8, 'Terrace \u2014 ground floor'), (9, 'Terrace \u2014 first floor'),
@@ -105,6 +105,14 @@ PAGE_SCRIPT = r'''  <script>
         body.appendChild(inner);
         head.addEventListener('click', () => { head.setAttribute('aria-expanded', String(item.classList.toggle('is-open'))); });
       });
+
+      // Share: copy the page link
+      document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+        const label = btn.textContent;
+        try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Link copied'; }
+        catch (_) { window.prompt('Copy this link', btn.dataset.copy); }
+        setTimeout(() => { btn.textContent = label; }, 2000);
+      }));
 
       // Table rows that link somewhere: the whole row is the target, the name link stays the keyboard path.
       document.querySelectorAll('tr[data-href]').forEach(tr => tr.addEventListener('click', (ev) => {
@@ -167,6 +175,20 @@ def jpeg_size(path):
             f.read(size - 2)
 
 
+def img_size(path):
+    """Width and height of a site image. WebP files are encoded from a JPEG of the same
+    size kept beside them, so the JPEG header answers for both."""
+    path = Path(path)
+    return jpeg_size(path.with_suffix('.jpg') if path.suffix == '.webp' else path)
+
+
+def webp(jpg):
+    """Encode a WebP beside a JPEG. Pages use the WebP; the JPEG stays as the source
+    and for link previews (og:image), which some apps still expect as JPEG."""
+    subprocess.run(['cwebp', '-quiet', '-q', '78', '-m', '6', '-metadata', 'none', str(jpg), '-o',
+                    str(Path(jpg).with_suffix('.webp'))], check=True)
+
+
 def render():
     """Re-export clean renders, floor plans, gallery pages and maps from the brochure PDFs."""
     import tempfile
@@ -188,25 +210,27 @@ def render():
             subprocess.run(['sips', '-c', str(round(ph * (bottom - top))), '2400', '--cropOffset',
                             str(max(1, round(ph * top))), '0', str(tmp)], check=True, capture_output=True)
             for w, q in ((2000, '78'), (1100, '76')):
+                out_jpg = ROOT / 'assets/projects' / f'{name}-{w}.jpg'
                 subprocess.run(['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', q, '--resampleWidth', str(w),
-                                str(tmp), '--out', str(ROOT / 'assets/projects' / f'{name}-{w}.jpg')],
-                               check=True, capture_output=True)
+                                str(tmp), '--out', str(out_jpg)], check=True, capture_output=True)
+                webp(out_jpg)
         out = ROOT / 'assets/projects' / slug
         out.mkdir(exist_ok=True)
         for kind in ('plans', 'gallery', 'map'):
             for page_no, _ in m[kind]:
-                subprocess.run([str(tool), str(pdf), str(page_no), '1600',
-                                str(out / f'{kind[:4]}-p{page_no:02d}.jpg'), '0.8'], check=True)
+                jpg = out / f'{kind[:4]}-p{page_no:02d}.jpg'
+                subprocess.run([str(tool), str(pdf), str(page_no), '1600', str(jpg), '0.8'], check=True)
+                webp(jpg)
         print('rendered', slug)
 
 
 def media_figs(slug, kind, name):
     figs = ''
     for n, (page_no, cap) in enumerate(MEDIA.get(slug, {}).get(kind, [])):
-        rel = f'assets/projects/{slug}/{kind[:4]}-p{page_no:02d}.jpg'
+        rel = f'assets/projects/{slug}/{kind[:4]}-p{page_no:02d}.webp'
         if not (ROOT / rel).exists():
             continue
-        w, h = jpeg_size(ROOT / rel)
+        w, h = img_size(ROOT / rel)
         what = {'plans': 'floor plan', 'map': 'location map from the brochure'}.get(kind, 'artist\u2019s impression')
         figs += (f'<figure class="reveal"{" data-delay=1" if n % 2 else ""}>'
                  f'<a href="/{rel}" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="{e(cap)}" aria-label="{e(cap)} \u2014 view larger">'
@@ -307,10 +331,10 @@ def page(card, cards, units, head, header, footer):
     address = data.get('meta') or data.get('address') or card['loc']
     url = f'{SITE}/developments/{slug}/'
     cover = '/' + card['cover']
-    lg = card['cover'].replace('-1100.jpg', '-2000.jpg') if card['cover'].endswith('-1100.jpg') else ''
-    cw, ch = jpeg_size(ROOT / card['cover'])
+    lg = re.sub(r'-1100\.(jpg|webp)$', r'-2000.\1', card['cover']) if re.search(r'-1100\.(jpg|webp)$', card['cover']) else ''
+    cw, ch = img_size(ROOT / card['cover'])
     if lg and (ROOT / lg).exists():
-        lw, lh = jpeg_size(ROOT / lg)
+        lw, lh = img_size(ROOT / lg)
         img = (f'<img src="/{lg}" width="{lw}" height="{lh}" srcset="{cover} {cw}w, /{lg} {lw}w" '
                f'sizes="(min-width:1024px) 46vw, 92vw" alt="{e(card["alt"])}" fetchpriority="high" decoding="async" class="w-full h-auto block" />')
     else:
@@ -402,7 +426,7 @@ def page(card, cards, units, head, header, footer):
         '@context': 'https://schema.org',
         '@graph': [
             {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': desc,
-             'primaryImageOfPage': SITE + cover, 'isPartOf': {'@id': SITE + '/#org'}},
+             'primaryImageOfPage': SITE + re.sub(r'\.webp$', '.jpg', cover), 'isPartOf': {'@id': SITE + '/#org'}},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
                 {'@type': 'ListItem', 'position': 2, 'name': 'Developments', 'item': SITE + '/#developments'},
@@ -419,7 +443,7 @@ def page(card, cards, units, head, header, footer):
   <meta name="description" content="{e(desc)}" />
   <meta property="og:title" content="{e(name)} — {e(card['loc'])}" />
   <meta property="og:description" content="{e(desc)}" />
-  <meta property="og:image" content="{SITE}{cover}" />
+  <meta property="og:image" content="{SITE}{re.sub(r'\.webp$', '.jpg', cover)}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="GREY Development Limited" />
@@ -453,6 +477,12 @@ def page(card, cards, units, head, header, footer):
               <a href="{enquire}" class="btn btn-invert inline-flex items-center gap-2 px-6 py-3 text-sm">Enquire {ARROW}</a>
               <a href="{wa}" target="_blank" rel="noopener" class="btn btn-invert-secondary inline-flex items-center gap-2 px-6 py-3 text-sm">WhatsApp</a>
               {brochure_btn}
+            </div>
+            <div class="hero-in share flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 mono text-[11px] uppercase tracking-[0.16em]" style="animation-delay:.46s">
+              <span class="text-muted">Share</span>
+              <a href="https://wa.me/?text={quote(f'{name}, {card["loc"]}: {url}')}" target="_blank" rel="noopener">WhatsApp</a>
+              <a href="mailto:?subject={quote(f'{name} by GREY Development')}&amp;body={quote(f'{name}, {card["loc"]}. {url}')}">Email</a>
+              <button type="button" data-copy="{url}">Copy link</button>
             </div>
           </div>
           <figure class="hero-in" style="animation-delay:.3s">
@@ -521,7 +551,7 @@ def mark_active(header, href):
     return re.sub(r'<a href="' + re.escape(href) + r'" class="', f'<a href="{href}" aria-current="page" class="nav-active ', header)
 
 
-def shell(title, desc, url, body, head, header, footer, ld, body_class=''):
+def shell(title, desc, url, body, head, header, footer, ld, body_class='', noindex=False):
     return f"""<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -538,7 +568,7 @@ def shell(title, desc, url, body, head, header, footer, ld, body_class=''):
   <meta property="og:site_name" content="GREY Development Limited" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#18191B" />
-  <link rel="canonical" href="{url}" />
+  {'<meta name="robots" content="noindex" />' if noindex else f'<link rel="canonical" href="{url}" />'}
   <script type="application/ld+json">
 {ld}
   </script>
@@ -575,48 +605,13 @@ def about_photo(cards):
     The caption follows the card's data-media flag, so a real photograph reads 'Site photograph'."""
     c = next(x for x in cards if x['slug'] == 'eden-i')
     src = c['cover']
-    lg = src.replace('-1100.jpg', '-2000.jpg')
-    w, h = jpeg_size(ROOT / lg)
+    lg = re.sub(r'-1100\.(jpg|webp)$', r'-2000.\1', src)
+    w, h = img_size(ROOT / lg)
     kind = {'photo': 'Site photograph', 'impression': 'Artist’s impression'}.get(c['media'], '')
     cap = ' · '.join(x for x in (c['name'], c['loc'], STATUS[c['status']], kind) if x)
     return (f'<figure><img src="/{lg}" srcset="/{src} 1100w, /{lg} 2000w" sizes="(min-width:1024px) 52vw, 92vw" '
             f'width="{w}" height="{h}" alt="{e(c["alt"])}" fetchpriority="high" decoding="async" class="ab-photo" />'
             f'<figcaption class="ab-cap">{e(cap)}</figcaption></figure>')
-
-
-def track_record(cards):
-    """Completed / under construction / in planning, straight from the cards."""
-    done = [c for c in cards if c['stage'] >= 5]
-    build = [c for c in cards if 0 < c['stage'] < 5]
-    plan = [c for c in cards if c['stage'] <= 0]
-    def rows(cs, detail):
-        return ''.join(f'<li><a href="/developments/{c["slug"]}/">{e(c["name"])}</a> <span>{e(detail(c))}</span></li>' for c in cs)
-    words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
-    count = words[len(cards)] if len(cards) < len(words) else str(len(cards))
-    out = f'<p class="ab-body mt-5">{count} developments.</p><dl class="ab-dl ab-dl--stack mt-4">'
-    if done:
-        out += f'<div><dt>Completed</dt><dd><ul>{rows(done, lambda c: c["loc"])}</ul></dd></div>'
-    if build:
-        out += f'<div><dt>Under construction</dt><dd><ul>{rows(build, lambda c: STAGES[c["stage"]].lower())}</ul></dd></div>'
-    if plan:
-        out += ('<div><dt>In planning</dt><dd><ul>'
-                + rows(plan, lambda c: c['loc'] + (', ' + c['stage_label'].lower() if c['stage_label'] else '')) + '</ul></dd></div>')
-    return out + '</dl>'
-
-
-def leadership(cfg):
-    """Principals and affiliations from site.json, as a column of Practice and credentials.
-    Nothing is rendered until real entries exist."""
-    people = [p for p in cfg.get('credentials', {}).get('people', []) if p.get('name')]
-    bodies = [x for x in cfg.get('credentials', {}).get('affiliations', []) if x]
-    if not people and not bodies:
-        return ''
-    rows = ''.join(f'<div><dt>{e(p.get("role", ""))}</dt><dd>{e(p["name"])}'
-                   + (f'<span class="ab-cred">{e(p["credential"])}</span>' if p.get('credential') else '') + '</dd></div>'
-                   for p in people)
-    if bodies:
-        rows += '<div><dt>Affiliations</dt><dd>' + ', '.join(e(x) for x in bodies) + '</dd></div>'
-    return f'            <div>\n              <h3 class="ab-h3">Leadership</h3>\n              <dl class="ab-dl mt-5">{rows}</dl>\n            </div>\n'
 
 
 def proof_block(cfg):
@@ -635,43 +630,14 @@ def proof_block(cfg):
             + '<a href="developments/eden-i/" class="inline-flex items-center gap-2 text-sm text-offwhite mt-8 hover:text-gold t-micro">See Eden I ' + ARROW + '</a></div>')
 
 
-def invest_rows(cards):
-    rows = ''
-    for c in cards:
-        st = max(0, min(5, c['stage']))
-        target = c['updated'].capitalize() if st in (0, 5) else c['updated']
-        rows += (f'<tr class="row-link border-b border-line align-top" data-href="/developments/{c["slug"]}/">'
-                 f'<td class="py-4 pr-4"><a href="/developments/{c["slug"]}/" class="text-porcelain font-medium hover:text-gold t-micro">{e(c["name"])}</a></td>'
-                 f'<td class="py-4 pr-4 text-muted text-sm hidden sm:table-cell">{e(c["loc"])}</td>'
-                 f'<td class="py-4 pr-4 text-body text-sm">{e(stage_label(st, c["stage_label"]))}</td>'
-                 f'<td class="py-4 text-right mono text-sm tnum text-porcelain" data-raw="{e(c["updated"])}" data-stage="{st}">{e(target)}</td></tr>')
-    return rows
-
-
-def payment_plans(cards, units):
-    out = ''
-    for c in cards:
-        plan = (units.get(c['unit']) or {}).get('plan')
-        if not plan or c['status'] == 'completed':
-            continue
-        rows = ''.join(f'<div class="uspec text-sm"><dt>{e(a)}</dt><dd>{e(v)}</dd></div>' for a, v in plan[1])
-        out += (f'<div><h3 class="h3"><a href="/developments/{c["slug"]}/" class="inline-block py-1 hover:text-gold t-micro">{e(c["name"])}</a></h3>'
-                f'<p class="mono text-[10px] uppercase tracking-[0.16em] text-muted mt-1 mb-4">{e(plan[0])}</p><dl>{rows}</dl></div>')
-    missing = [c['name'] for c in cards if c['status'] != 'completed' and not (units.get(c['unit']) or {}).get('plan')]
-    if missing:
-        out += ('<div><h3 class="h3">' + ' &middot; '.join(e(m) for m in missing) + '</h3>'
-                '<p class="text-body text-sm leading-relaxed mt-3">No plan is published in the brochure yet. Terms are available on request.</p></div>')
-    return out
-
-
 def fix_img_sizes(src):
     """Keep width/height on home-page images in step with the files (renders get re-cropped)."""
     def fix(m):
         tag = m.group(0)
-        f = re.search(r'\s(?:data-)?src="(assets/[^"]+\.jpe?g)"', tag)
+        f = re.search(r'\s(?:data-)?src="(assets/[^"]+\.(?:jpe?g|webp))"', tag)
         if not f or not (ROOT / f.group(1)).exists():
             return tag
-        w, h = jpeg_size(ROOT / f.group(1))
+        w, h = img_size(ROOT / f.group(1))
         tag = re.sub(r'\swidth="\d+"', f' width="{w}"', tag, count=1)
         return re.sub(r'\sheight="\d+"', f' height="{h}"', tag, count=1)
     return re.sub(r'<img\s[^>]*>', fix, src)
@@ -716,13 +682,17 @@ def main():
         out.write_text(page(c, cards, units, head, mark_active(header, '/#developments'), footer))
         print('wrote', out.relative_to(ROOT))
 
-    fill = {'{{PHOTO}}': about_photo(cards), '{{TRACK_RECORD}}': track_record(cards), '{{LEADERSHIP}}': leadership(cfg),
-            '{{INVEST_ROWS}}': invest_rows(cards),
-            '{{PAYMENT_PLANS}}': payment_plans(cards, units)}
+    fill = {'{{PHOTO}}': about_photo(cards)}
     pages = {
         'about': ('About GREY | GREY Development Limited',
                   'GREY Development Limited: one accountable team for real estate, construction, project and facility management in Abuja and Kaduna.',
                   'About us'),
+        'privacy': ('Privacy notice | GREY Development Limited',
+                    'How GREY Development Limited handles the personal information you send through this website.',
+                    'Privacy'),
+        '404': ('Page not found | GREY Development Limited',
+                'The page you were looking for is not here. Find GREY developments, About, Invest or Enquire.',
+                'Page not found'),
         'invest': ('Invest with GREY | GREY Development Limited',
                    'Investing with GREY: how we hold an interest in what we build, the due diligence to do before you commit, and common questions on pricing and payment.',
                    'Invest'),
@@ -733,15 +703,23 @@ def main():
         for k, v in fill.items():
             body = body.replace(k, v)
         assert '{{' not in body, f'unfilled placeholder in src/{slug}.html'
-        url = f'{SITE}/{slug}/'
-        out = ROOT / slug / 'index.html'
-        out.parent.mkdir(exist_ok=True)
+        # contact email from site.json, as on the home page
+        body = re.sub(r'(<a data-site-email href="mailto:)[^"]*("[^>]*>)[^<]*(</a>)',
+                      lambda m: m[1] + cfg['email'] + m[2] + cfg['email'] + m[3], body)
+        if slug == '404':      # served by GitHub Pages for any missing path
+            url, out = f'{SITE}/404.html', ROOT / '404.html'
+        else:
+            url, out = f'{SITE}/{slug}/', ROOT / slug / 'index.html'
+            out.parent.mkdir(exist_ok=True)
         hdr = mark_active(header, f'/{slug}/')
+        editorial = slug in ('about', 'privacy', '404')     # limestone editorial layout (ab-* styles)
         out.write_text(shell(title, desc, url, rebase(body), head, hdr, footer,
-                             page_ld(url, title, desc, crumb), body_class=f'page-{slug}'))
+                             page_ld(url, title, desc, crumb),
+                             body_class=f'page-{slug}' + (' page-about' if editorial and slug != 'about' else ''),
+                             noindex=(slug == '404')))
         print('wrote', out.relative_to(ROOT))
 
-    urls = [(SITE + '/', '1.0'), (SITE + '/about/', '0.7'), (SITE + '/invest/', '0.8')] + [(f'{SITE}/developments/{c["slug"]}/', '0.8') for c in cards]
+    urls = [(SITE + '/', '1.0'), (SITE + '/about/', '0.7'), (SITE + '/invest/', '0.8'), (SITE + '/privacy/', '0.3')] + [(f'{SITE}/developments/{c["slug"]}/', '0.8') for c in cards]
     from datetime import date
     today = date.today().isoformat()
     (ROOT / 'sitemap.xml').write_text(

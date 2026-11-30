@@ -73,7 +73,7 @@
               "@type": "ApartmentComplex", "name": "The Eden II",
               "description": "Four-bedroom terrace residences and serviced apartments behind a private gated entrance in Katampe, Abuja.",
               "url": "https://greydevelopmentng.com/#developments",
-              "image": "https://greydevelopmentng.com/assets/projects/eden-ii-cover.jpg",
+              "image": "https://greydevelopmentng.com/assets/projects/view-eden-ii-2000.jpg",
               "numberOfBedrooms": 4,
               "floorSize": { "@type": "QuantitativeValue", "value": 280, "unitCode": "MTK" },
               "address": { "@type": "PostalAddress", "addressLocality": "Katampe", "addressRegion": "FCT", "addressCountry": "NG" },
@@ -89,7 +89,7 @@
               "@type": "ApartmentComplex", "name": "Shafa's Residences",
               "description": "Terrace and flat residences in Katampe, Abuja — five minutes to Maitama, ten to the CBD.",
               "url": "https://greydevelopmentng.com/#developments",
-              "image": "https://greydevelopmentng.com/assets/projects/shafas-cover.jpg",
+              "image": "https://greydevelopmentng.com/assets/projects/view-shafas-2000.jpg",
               "numberOfBedrooms": 4,
               "floorSize": { "@type": "QuantitativeValue", "value": 267, "unitCode": "MTK" },
               "address": { "@type": "PostalAddress", "streetAddress": "Paradise Boulevard, Katampe District", "addressLocality": "Katampe", "addressRegion": "FCT", "addressCountry": "NG" },
@@ -98,7 +98,7 @@
               "@type": "ApartmentComplex", "name": "Amrah's Villas",
               "description": "Semi-detached duplex residences in Katampe, Abuja — fully serviced with power, water, gas and home automation.",
               "url": "https://greydevelopmentng.com/#developments",
-              "image": "https://greydevelopmentng.com/assets/projects/amrahs-villas-cover.jpg",
+              "image": "https://greydevelopmentng.com/assets/projects/view-amrahs-villas-2000.jpg",
               "address": { "@type": "PostalAddress", "addressLocality": "Katampe", "addressRegion": "FCT", "addressCountry": "NG" },
               "provider": { "@id": "https://greydevelopmentng.com/#org" } } },
           { "@type": "ListItem", "position": 4, "item": {
@@ -112,14 +112,14 @@
               "@type": "ApartmentComplex", "name": "Grey Oasis",
               "description": "A collection of townhouses in Kaduna, Nigeria.",
               "url": "https://greydevelopmentng.com/#developments",
-              "image": "https://greydevelopmentng.com/assets/projects/grey-oasis-cover.jpg",
+              "image": "https://greydevelopmentng.com/assets/projects/hero-grey-oasis-2000.jpg",
               "address": { "@type": "PostalAddress", "addressLocality": "Kaduna", "addressCountry": "NG" },
               "provider": { "@id": "https://greydevelopmentng.com/#org" } } },
           { "@type": "ListItem", "position": 6, "item": {
               "@type": "ApartmentComplex", "name": "Eden I",
               "description": "The first in the EDEN line — four-bedroom townhomes in Abuja, delivered.",
               "url": "https://greydevelopmentng.com/#developments",
-              "image": "https://greydevelopmentng.com/assets/projects/eden-i-cover.jpg",
+              "image": "https://greydevelopmentng.com/assets/projects/view-eden-i-2000.jpg",
               "address": { "@type": "PostalAddress", "addressLocality": "Abuja", "addressRegion": "FCT", "addressCountry": "NG" },
               "provider": { "@id": "https://greydevelopmentng.com/#org" } } }
         ]
@@ -301,7 +301,7 @@
        Oswald stand-in for Anton. Both are system faces, so no webfont is fetched. -->
 
   <!-- Preload the LCP hero render so it starts downloading before CSS/JS parse -->
-  <link rel="preload" as="image" href="assets/projects/hero-eden-ii-2000.jpg" imagesrcset="assets/projects/hero-eden-ii-1100.jpg 1100w, assets/projects/hero-eden-ii-2000.jpg 2000w" imagesizes="100vw" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/projects/hero-eden-ii-2000.webp" imagesrcset="assets/projects/hero-eden-ii-1100.webp 1100w, assets/projects/hero-eden-ii-2000.webp 2000w" imagesizes="100vw" fetchpriority="high" />
 
   <!-- Enable JS-only scroll animations (kept out of no-JS render) -->
   <script>document.documentElement.classList.add('js');</script>
@@ -609,6 +609,7 @@
     #siteHeader.scrolled nav ul a { color: var(--text); }
     #siteHeader.scrolled nav ul a:hover, #siteHeader.scrolled nav ul a.nav-active { color: var(--ink); }
     #siteHeader.scrolled #menuBtn { color: var(--ink); border-color: var(--edge); }
+    #siteHeader.scrolled .eyebrow { color: var(--label); }
     #siteHeader.scrolled .btn-invert { background: var(--ink); color: var(--surface); border-color: var(--ink); }
     #siteHeader.scrolled .btn-invert:hover { background:#34322E; border-color:#34322E; }
     .nav-logo--dark { display:none; }
@@ -857,6 +858,23 @@
     .page-about .ab-btn--line { background:transparent; color:var(--ab-ink); }
     .page-about .ab-btn--line:hover { background:var(--ab-ink); color:var(--ab-bg); border-color:var(--ab-ink); }
     .page-about .ab-btn:focus-visible { outline:2px solid var(--ab-ink); outline-offset:3px; }
+    /* Long-form text (privacy notice) and link lists (404) on editorial pages */
+    .page-about .ab-prose { font-size:.9375rem; line-height:1.75; color:var(--ab-text); max-width:44rem; }
+    .page-about .ab-prose h2 { margin-top:2.25rem; margin-bottom:.6rem; }
+    .page-about .ab-prose h2:first-child { margin-top:0; }
+    .page-about .ab-prose p + p { margin-top:.9rem; }
+    .page-about .ab-prose a { color:var(--ab-ink); text-decoration:underline; text-decoration-color:var(--edge); text-underline-offset:4px; }
+    .page-about .ab-prose a:hover { text-decoration-color:var(--accent); }
+    .page-about .ab-links li { border-top:1px solid var(--ab-line); }
+    .page-about .ab-links li:last-child { border-bottom:1px solid var(--ab-line); }
+    .page-about .ab-links a { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.25rem 1.5rem; padding:1.1rem 0;
+      font-size: clamp(1.25rem, 2vw, 1.625rem); color:var(--ab-ink); transition: color .2s ease; }
+    .page-about .ab-links a:hover { color:var(--accent); }
+    .page-about .ab-links .ab-cap { margin-top:0; }
+    /* Share row on development pages */
+    .share a, .share button { display:inline-block; padding:.4rem 0; color:var(--offwhite); background:none; border:0; cursor:pointer;
+      font:inherit; letter-spacing:inherit; text-transform:inherit; text-decoration:underline; text-decoration-color:rgba(247,245,240,.3); text-underline-offset:4px; }
+    .share a:hover, .share button:hover { color:var(--gold); text-decoration-color:currentColor; }
     /* Footer stays charcoal; gold accents become warm bone */
     .page-about footer .eyebrow { color:#A8A39A; }
     .page-about footer a:hover { color:#EAE6DF; border-color:#EAE6DF; }
@@ -877,7 +895,7 @@
        winning ties against the component classes above (e.g. text-offwhite over
        .display, text-[9px] over .eyebrow) or the hero headline turns Charcoal on a
        Charcoal ground. Verified by diffing computed styles against the CDN build. -->
-  <link rel="stylesheet" href="assets/tailwind.css?v=c427f7b9" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=34067766" />
 </head>
 
 <body class="bg-ink text-body">
@@ -930,9 +948,9 @@
            on the right names whichever is showing. Only the first image loads with the
            page; the script fetches the others just before they are needed. -->
       <div class="hero-slides absolute inset-0" aria-hidden="true">
-        <img class="hero-slide is-active" src="assets/projects/hero-eden-ii-2000.jpg" srcset="assets/projects/hero-eden-ii-1100.jpg 1100w, assets/projects/hero-eden-ii-2000.jpg 2000w" sizes="100vw" width="2000" height="1131" alt="" fetchpriority="high" decoding="async" />
-        <img class="hero-slide" data-src="assets/projects/hero-shafas-2000.jpg" data-srcset="assets/projects/hero-shafas-1100.jpg 1100w, assets/projects/hero-shafas-2000.jpg 2000w" sizes="100vw" width="2000" height="1131" alt="" decoding="async" />
-        <img class="hero-slide" data-src="assets/projects/hero-grey-oasis-2000.jpg" data-srcset="assets/projects/hero-grey-oasis-1100.jpg 1100w, assets/projects/hero-grey-oasis-2000.jpg 2000w" sizes="100vw" width="2000" height="1040" alt="" decoding="async" />
+        <img class="hero-slide is-active" src="assets/projects/hero-eden-ii-2000.webp" srcset="assets/projects/hero-eden-ii-1100.webp 1100w, assets/projects/hero-eden-ii-2000.webp 2000w" sizes="100vw" width="2000" height="1131" alt="" fetchpriority="high" decoding="async" />
+        <img class="hero-slide" data-src="assets/projects/hero-shafas-2000.webp" data-srcset="assets/projects/hero-shafas-1100.webp 1100w, assets/projects/hero-shafas-2000.webp 2000w" sizes="100vw" width="2000" height="1131" alt="" decoding="async" />
+        <img class="hero-slide" data-src="assets/projects/hero-grey-oasis-2000.webp" data-srcset="assets/projects/hero-grey-oasis-1100.webp 1100w, assets/projects/hero-grey-oasis-2000.webp 2000w" sizes="100vw" width="2000" height="1040" alt="" decoding="async" />
       </div>
       <!-- Layered scrim: bottom-anchored text stays legible on every slide -->
       <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -1032,7 +1050,7 @@
           <!-- Shafa's Residences -->
           <article class="reveal group overflow-hidden bg-panel border border-line flex flex-col" data-status="selling" data-location="katampe" data-stage="3" data-updated="FEB 2027">
             <div class="zoomable relative aspect-[4/3] overflow-hidden" data-media="impression">
-              <img src="assets/projects/view-shafas-1100.jpg" srcset="assets/projects/view-shafas-1100.jpg 1100w, assets/projects/view-shafas-2000.jpg 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="622" alt="Shafa's Residences — the terraces, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              <img src="assets/projects/view-shafas-1100.webp" srcset="assets/projects/view-shafas-1100.webp 1100w, assets/projects/view-shafas-2000.webp 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="622" alt="Shafa's Residences — the terraces, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <span class="absolute top-4 left-4 eyebrow text-[10px] px-3 py-1.5 rounded-sm bg-[#18191B]/85 border border-gold/40 text-gold backdrop-blur-sm">Now Selling</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
@@ -1058,7 +1076,7 @@
           <!-- Amrah's Villas -->
           <article class="reveal group overflow-hidden bg-panel border border-line flex flex-col" data-status="selling" data-location="katampe" data-stage="2" data-updated="OCT 2026" data-delay="1">
             <div class="zoomable relative aspect-[4/3] overflow-hidden" data-media="impression">
-              <img src="assets/projects/view-amrahs-villas-1100.jpg" srcset="assets/projects/view-amrahs-villas-1100.jpg 1100w, assets/projects/view-amrahs-villas-2000.jpg 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="622" alt="Amrah's Villas — front elevation of the semi-detached duplexes, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              <img src="assets/projects/view-amrahs-villas-1100.webp" srcset="assets/projects/view-amrahs-villas-1100.webp 1100w, assets/projects/view-amrahs-villas-2000.webp 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="622" alt="Amrah's Villas — front elevation of the semi-detached duplexes, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <span class="absolute top-4 left-4 eyebrow text-[10px] px-3 py-1.5 rounded-sm bg-[#18191B]/85 border border-gold/40 text-gold backdrop-blur-sm">Now Selling</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
@@ -1084,7 +1102,7 @@
           <!-- Eden I -->
           <article class="reveal group overflow-hidden bg-panel border border-line flex flex-col" data-status="completed" data-location="katampe" data-stage="5" data-updated="COMPLETE">
             <div class="zoomable relative aspect-[4/3] overflow-hidden" data-media="impression">
-              <img src="assets/projects/view-eden-i-1100.jpg" srcset="assets/projects/view-eden-i-1100.jpg 1100w, assets/projects/view-eden-i-2000.jpg 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="622" alt="Eden I — the terrace homes seen from the estate road, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              <img src="assets/projects/view-eden-i-1100.webp" srcset="assets/projects/view-eden-i-1100.webp 1100w, assets/projects/view-eden-i-2000.webp 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="622" alt="Eden I — the terrace homes seen from the estate road, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <span class="absolute top-4 left-4 eyebrow text-[10px] px-3 py-1.5 rounded-sm bg-[#18191B]/85 border border-gold/40 text-gold backdrop-blur-sm">Completed</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
@@ -1110,7 +1128,7 @@
           <!-- The Eden II -->
           <article class="reveal group overflow-hidden bg-panel border border-line flex flex-col" data-status="selling" data-location="katampe" data-stage="2" data-updated="APR 2027" data-delay="1">
             <div class="zoomable relative aspect-[4/3] overflow-hidden" data-media="impression">
-              <img src="assets/projects/view-eden-ii-1100.jpg" srcset="assets/projects/view-eden-ii-1100.jpg 1100w, assets/projects/view-eden-ii-2000.jpg 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="622" alt="The Eden II — front elevation of the terrace homes, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              <img src="assets/projects/view-eden-ii-1100.webp" srcset="assets/projects/view-eden-ii-1100.webp 1100w, assets/projects/view-eden-ii-2000.webp 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="622" alt="The Eden II — front elevation of the terrace homes, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <span class="absolute top-4 left-4 eyebrow text-[10px] px-3 py-1.5 rounded-sm bg-[#18191B]/85 border border-gold/40 text-gold backdrop-blur-sm">Now Selling</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
@@ -1136,7 +1154,7 @@
           <!-- Grey Oasis -->
           <article class="reveal group overflow-hidden bg-panel border border-line flex flex-col" data-status="coming" data-location="kaduna" data-stage="0" data-updated="PLANNING" data-delay="1">
             <div class="zoomable relative aspect-[4/3] overflow-hidden" data-media="impression">
-              <img src="assets/projects/hero-grey-oasis-1100.jpg" srcset="assets/projects/hero-grey-oasis-1100.jpg 1100w, assets/projects/hero-grey-oasis-2000.jpg 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="572" alt="Grey Oasis — luxury townhouses at night, Unguwan Rimi GRA, Kaduna. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              <img src="assets/projects/hero-grey-oasis-1100.webp" srcset="assets/projects/hero-grey-oasis-1100.webp 1100w, assets/projects/hero-grey-oasis-2000.webp 2000w" sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" width="1100" height="572" alt="Grey Oasis — luxury townhouses at night, Unguwan Rimi GRA, Kaduna. Artist's impression." loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <span class="absolute top-4 left-4 eyebrow text-[10px] px-3 py-1.5 rounded-sm bg-[#18191B]/85 border border-gold/40 text-gold backdrop-blur-sm">Coming Soon</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
@@ -1162,7 +1180,7 @@
           <!-- Grey Altura -->
           <article class="reveal group overflow-hidden bg-panel border border-line flex flex-col" data-status="selling" data-location="mabushi" data-stage="0" data-stage-label="Off-plan" data-updated="ON REQUEST">
             <div class="zoomable relative aspect-[4/3] overflow-hidden">
-              <img src="assets/projects/grey-altura-cover.jpg" width="1000" height="707" alt="Grey Altura brochure cover — Mabushi, Abuja" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              <img src="assets/projects/grey-altura-cover.webp" width="1000" height="707" alt="Grey Altura brochure cover — Mabushi, Abuja" loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <span class="absolute top-4 left-4 eyebrow text-[10px] px-3 py-1.5 rounded-sm bg-[#18191B]/85 border border-gold/40 text-gold backdrop-blur-sm">Now Selling</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
@@ -1357,6 +1375,7 @@
               </span>
               <span id="formSubmitSpin" class="hidden items-center gap-2"><span class="spinner" aria-hidden="true"></span> Preparing…</span>
             </button>
+            <p class="text-muted text-xs mt-4 leading-relaxed">We use your details only to answer your enquiry. See our <a href="/privacy/" class="underline underline-offset-4 decoration-1 inline-block py-1">privacy notice</a>.</p>
             <div id="formSuccess" class="hidden mt-5 flex items-start gap-3 border border-gold/40 bg-gold/5 rounded-sm p-4" role="status">
               <svg class="w-5 h-5 text-muted shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
               <div><p class="text-porcelain text-sm font-semibold">Enquiry ready to send.</p><p class="text-body text-sm mt-1">Your email app is opening with the details filled in. Prefer to chat? <a href="https://wa.me/2348078963703" target="_blank" rel="noopener" class="text-muted hover:text-gold t-micro">Message us on WhatsApp</a>. We respond within one business day.</p></div>
@@ -1421,7 +1440,7 @@
 
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mono text-[11px] tracking-wide text-slate">
         <p>&copy; <span id="year">2026</span> GREY DEVELOPMENT LIMITED</p>
-        <p class="hidden md:block text-slate">Abuja · Nigeria</p>
+        <p class="hidden md:block text-slate">Abuja · Nigeria &middot; <a href="/privacy/" class="hover:text-porcelain t-micro underline underline-offset-4 decoration-1 inline-block py-1">Privacy</a></p>
         <p class="eyebrow text-[10px]">Realty · Construction · Investment</p>
       </div>
     </div>
@@ -1578,6 +1597,12 @@
       document.addEventListener('visibilitychange', run);
       window.addEventListener('load', () => load(slides[1]), { once: true });
       sync(); run();
+    })();
+
+    // Sections that moved to their own pages: send old shared links there.
+    (() => {
+      const moved = { '#about': '/about/', '#services': '/about/#services', '#invest': '/invest/', '#faq': '/invest/#faq', '#gallery': '/#developments' };
+      if (moved[location.hash]) location.replace(moved[location.hash]);
     })();
 
     // Other pages link here as /?interest=<option>#contact, and in-page links carry

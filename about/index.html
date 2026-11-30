@@ -347,6 +347,7 @@
     #siteHeader.scrolled nav ul a { color: var(--text); }
     #siteHeader.scrolled nav ul a:hover, #siteHeader.scrolled nav ul a.nav-active { color: var(--ink); }
     #siteHeader.scrolled #menuBtn { color: var(--ink); border-color: var(--edge); }
+    #siteHeader.scrolled .eyebrow { color: var(--label); }
     #siteHeader.scrolled .btn-invert { background: var(--ink); color: var(--surface); border-color: var(--ink); }
     #siteHeader.scrolled .btn-invert:hover { background:#34322E; border-color:#34322E; }
     .nav-logo--dark { display:none; }
@@ -595,6 +596,23 @@
     .page-about .ab-btn--line { background:transparent; color:var(--ab-ink); }
     .page-about .ab-btn--line:hover { background:var(--ab-ink); color:var(--ab-bg); border-color:var(--ab-ink); }
     .page-about .ab-btn:focus-visible { outline:2px solid var(--ab-ink); outline-offset:3px; }
+    /* Long-form text (privacy notice) and link lists (404) on editorial pages */
+    .page-about .ab-prose { font-size:.9375rem; line-height:1.75; color:var(--ab-text); max-width:44rem; }
+    .page-about .ab-prose h2 { margin-top:2.25rem; margin-bottom:.6rem; }
+    .page-about .ab-prose h2:first-child { margin-top:0; }
+    .page-about .ab-prose p + p { margin-top:.9rem; }
+    .page-about .ab-prose a { color:var(--ab-ink); text-decoration:underline; text-decoration-color:var(--edge); text-underline-offset:4px; }
+    .page-about .ab-prose a:hover { text-decoration-color:var(--accent); }
+    .page-about .ab-links li { border-top:1px solid var(--ab-line); }
+    .page-about .ab-links li:last-child { border-bottom:1px solid var(--ab-line); }
+    .page-about .ab-links a { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.25rem 1.5rem; padding:1.1rem 0;
+      font-size: clamp(1.25rem, 2vw, 1.625rem); color:var(--ab-ink); transition: color .2s ease; }
+    .page-about .ab-links a:hover { color:var(--accent); }
+    .page-about .ab-links .ab-cap { margin-top:0; }
+    /* Share row on development pages */
+    .share a, .share button { display:inline-block; padding:.4rem 0; color:var(--offwhite); background:none; border:0; cursor:pointer;
+      font:inherit; letter-spacing:inherit; text-transform:inherit; text-decoration:underline; text-decoration-color:rgba(247,245,240,.3); text-underline-offset:4px; }
+    .share a:hover, .share button:hover { color:var(--gold); text-decoration-color:currentColor; }
     /* Footer stays charcoal; gold accents become warm bone */
     .page-about footer .eyebrow { color:#A8A39A; }
     .page-about footer a:hover { color:#EAE6DF; border-color:#EAE6DF; }
@@ -609,7 +627,7 @@
     .pref input:checked + span { border-color:var(--ink); background:var(--ink); color:var(--surface); }
     .pref input:focus-visible + span { outline:2px solid var(--gold); outline-offset:2px; }
   </style>
-  <link rel="stylesheet" href="/assets/tailwind.css?v=c427f7b9" />
+  <link rel="stylesheet" href="/assets/tailwind.css?v=34067766" />
 </head>
 
 <body class="bg-ink text-body page-about">
@@ -658,7 +676,7 @@
         <h1 class="hero-in ab-h1 max-w-4xl" style="animation-delay:.08s">We design, build and manage homes in Abuja and Kaduna.</h1>
 
         <div class="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-10 lg:gap-16 mt-14 sm:mt-16 items-start">
-          <div class="hero-in" style="animation-delay:.16s"><figure><img src="/assets/projects/view-eden-i-2000.jpg" srcset="/assets/projects/view-eden-i-1100.jpg 1100w, /assets/projects/view-eden-i-2000.jpg 2000w" sizes="(min-width:1024px) 52vw, 92vw" width="2000" height="1131" alt="Eden I — the terrace homes seen from the estate road, Katampe, Abuja. Artist&#x27;s impression." fetchpriority="high" decoding="async" class="ab-photo" /><figcaption class="ab-cap">Eden I · Katampe, Abuja · Completed · Artist’s impression</figcaption></figure></div>
+          <div class="hero-in" style="animation-delay:.16s"><figure><img src="/assets/projects/view-eden-i-2000.webp" srcset="/assets/projects/view-eden-i-1100.webp 1100w, /assets/projects/view-eden-i-2000.webp 2000w" sizes="(min-width:1024px) 52vw, 92vw" width="2000" height="1131" alt="Eden I — the terrace homes seen from the estate road, Katampe, Abuja. Artist&#x27;s impression." fetchpriority="high" decoding="async" class="ab-photo" /><figcaption class="ab-cap">Eden I · Katampe, Abuja · Completed · Artist’s impression</figcaption></figure></div>
           <div class="hero-in lg:pt-2" style="animation-delay:.24s">
             <p class="ab-lead">GREY Development Limited is a property developer and building contractor, part of Phantom Grey.</p>
             <p class="ab-body mt-5">Our office is at No. 2 William F. Kumuyi Street, Kado, Abuja. One in-house team plans, designs, builds and sells each development, then manages the estate after handover.</p>
@@ -780,7 +798,7 @@
 
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mono text-[11px] tracking-wide text-slate">
         <p>&copy; <span id="year">2026</span> GREY DEVELOPMENT LIMITED</p>
-        <p class="hidden md:block text-slate">Abuja · Nigeria</p>
+        <p class="hidden md:block text-slate">Abuja · Nigeria &middot; <a href="/privacy/" class="hover:text-porcelain t-micro underline underline-offset-4 decoration-1 inline-block py-1">Privacy</a></p>
         <p class="eyebrow text-[10px]">Realty · Construction · Investment</p>
       </div>
     </div>
@@ -817,6 +835,14 @@
         body.appendChild(inner);
         head.addEventListener('click', () => { head.setAttribute('aria-expanded', String(item.classList.toggle('is-open'))); });
       });
+
+      // Share: copy the page link
+      document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+        const label = btn.textContent;
+        try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Link copied'; }
+        catch (_) { window.prompt('Copy this link', btn.dataset.copy); }
+        setTimeout(() => { btn.textContent = label; }, 2000);
+      }));
 
       // Table rows that link somewhere: the whole row is the target, the name link stays the keyboard path.
       document.querySelectorAll('tr[data-href]').forEach(tr => tr.addEventListener('click', (ev) => {

@@ -74,24 +74,26 @@ Moving the link earlier turns the hero headline Charcoal on a Charcoal ground.
 | `/` | `index.html` (hero, 01 Developments, 02 The GREY standard, 03 Get in touch) | edited by hand |
 | `/about/` | `src/about.html` | `build_pages.py` |
 | `/invest/` | `src/invest.html` | `build_pages.py` |
+| `/privacy/` | `src/privacy.html` | `build_pages.py` |
+| `/404.html` | `src/404.html` | `build_pages.py` |
 | `/developments/<slug>/` | cards and `UNIT_DATA` in `index.html` | `build_pages.py` |
 
 Generated pages share the home page's head, styles, header and footer, so edit those in `index.html`. The menu link for the current page is underlined automatically. On `/invest/` the delivery-horizons table and payment plans are filled from the development cards and `UNIT_DATA`, so they never disagree with the home page. Link to pages with a trailing slash (`/about/`), which GitHub Pages serves without a redirect.
 
-**Credentials and Eden I proof** are empty in `site.json` and stay off the site until filled in:
+**Eden I proof** is empty in `site.json` and stays off the site until filled in:
 
 ```json
-"credentials": {
-  "people": [{"name": "Full name", "role": "Managing Director", "credential": "COREN R.12345"}],
-  "affiliations": ["Nigerian Institute of Architects"]
-},
 "eden_i_proof": {
   "facts": [{"label": "Handover", "value": "2024"}],
   "quotes": [{"quote": "Exact words, used with permission.", "who": "A. B., Eden I owner"}]
 }
 ```
 
-People appear on `/about/` as a Leadership column under Practice and credentials; the Eden I block appears under the developments grid on the home page. Only list registrations and quotes that are real and approved.
+It appears under the developments grid on the home page. Only use quotes that are real and approved.
+
+**Other generated pages:** `/privacy/` (from `src/privacy.html`; update it if the site ever adds a form service, analytics or chat) and `/404.html` (from `src/404.html`; GitHub Pages serves it for any missing URL). Old links to `/#about`, `/#invest` and `/#faq` are forwarded to the new pages by a script on the home page.
+
+**Images:** pages use WebP; each WebP sits beside a JPEG of the same size, which stays as the source and as the link-preview image. `./build.sh render` writes both.
 
 ### Colour palette
 
