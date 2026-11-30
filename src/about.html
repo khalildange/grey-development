@@ -2,8 +2,6 @@
      <body class="page-about">, which switches this page to the limestone palette (see the
      ABOUT PAGE block in index.html's <style>). Placeholders filled at build time:
        {{PHOTO}}         lead image with its caption, from the Eden I card (photo or render flag)
-       {{TRACK_RECORD}}  completed / under construction / in planning, from the development cards
-       {{LEADERSHIP}}    principals and affiliations from site.json; empty until real entries exist
      Copy rule for this page: plain declarative sentences, only facts the site or brochures
      already state. No antithesis lines, no em dashes, no slogans. -->
     <section class="ab-head pt-32 sm:pt-40 pb-16 sm:pb-20">
@@ -17,31 +15,6 @@
             <p class="ab-lead">GREY Development Limited is a property developer and building contractor, part of Phantom Grey.</p>
             <p class="ab-body mt-5">Our office is at No. 2 William F. Kumuyi Street, Kado, Abuja. One in-house team plans, designs, builds and sells each development, then manages the estate after handover.</p>
             <a href="/#developments" class="ab-btn mt-9">See the developments</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pb-20 sm:pb-28">
-      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
-        <div class="ab-rule pt-10">
-          <h2 class="reveal ab-h2 mb-12">Practice and credentials</h2>
-          <div class="reveal grid sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-x-12 gap-y-12" data-delay="1">
-            <div>
-              <h3 class="ab-h3">The company</h3>
-              <dl class="ab-dl mt-5">
-                <div><dt>Registered name</dt><dd>GREY Development Limited</dd></div>
-                <div><dt>Parent company</dt><dd>Phantom Grey</dd></div>
-                <div><dt>Office</dt><dd>Kado, Abuja</dd></div>
-                <div><dt>Operating in</dt><dd>Abuja and Kaduna</dd></div>
-                <div><dt>Scope</dt><dd>Development, design, construction, sales and estate management</dd></div>
-              </dl>
-            </div>
-            <div>
-              <h3 class="ab-h3">Track record</h3>
-              {{TRACK_RECORD}}
-            </div>
-{{LEADERSHIP}}
           </div>
         </div>
       </div>

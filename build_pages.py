@@ -724,7 +724,7 @@ def main():
                   'GREY Development Limited: one accountable team for real estate, construction, project and facility management in Abuja and Kaduna.',
                   'About us'),
         'invest': ('Invest with GREY | GREY Development Limited',
-                   'Delivery stage and target for every GREY development, staged payment plans, due diligence and common questions.',
+                   'Investing with GREY: how we hold an interest in what we build, the due diligence to do before you commit, and common questions on pricing and payment.',
                    'Invest'),
     }
     for slug, (title, desc, crumb) in pages.items():
