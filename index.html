@@ -278,8 +278,9 @@
          The hero cross-fades between three featured developments - The Eden II, Shafa's
          Residences, Grey Oasis - using clean renders exported from the brochures, and the
          two cards became a three-row list that names the render showing and links to its
-         page. It auto-advances every 7s, so there is a pause button (WCAG 2.2.2); hover
-         or focus on a row holds that slide; prefers-reduced-motion starts it paused with
+         page. It auto-advances every 7s for one pass and stops back on the first slide (the
+         pause button was removed at the owner's request, Nov 2026); hover or focus on a
+         row holds that slide; prefers-reduced-motion starts it paused with
          no drift. Only the first image loads with the page. Measured over all three
          slides at twelve sizes from 320x568 to 1920x1080: headline 3.74:1 at worst
          (3:1 floor), sub-line 6.03:1 at worst (4.5:1 floor). Below 1024px the hero
@@ -561,9 +562,6 @@
     .hero-pick.is-active .hero-pick-bar i { width:100%; }
     #home.is-playing .hero-pick.is-active .hero-pick-bar i { animation: pickFill var(--hero-dur, 7s) linear both; }
     @keyframes pickFill { from { width:0; } to { width:100%; } }
-    #heroPause .ico-play { display:none; }
-    #heroPause[aria-pressed="true"] .ico-play { display:block; }
-    #heroPause[aria-pressed="true"] .ico-pause { display:none; }
     @media (prefers-reduced-motion: reduce) {
       .hero-slide { transition:none; }
       #home.is-playing .hero-slide.is-active { transform:none; }
@@ -894,7 +892,7 @@
        winning ties against the component classes above (e.g. text-offwhite over
        .display, text-[9px] over .eyebrow) or the hero headline turns Charcoal on a
        Charcoal ground. Verified by diffing computed styles against the CDN build. -->
-  <link rel="stylesheet" href="assets/tailwind.css?v=34067766" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=cfbef191" />
 </head>
 
 <body class="bg-ink text-body">
@@ -973,10 +971,6 @@
           <div class="hero-in hero-picks w-full lg:w-[19.5rem] shrink-0 border border-offwhite/20 bg-[#18191B]/90 backdrop-blur-md" style="animation-delay:.54s">
             <div class="flex items-center justify-between pl-5 pr-3 py-2.5 border-b border-offwhite/15">
               <span class="mono text-[9px] uppercase tracking-[0.24em] text-offwhite/70">Featured developments</span>
-              <button type="button" id="heroPause" class="w-8 h-8 grid place-items-center rounded-sm border border-offwhite/25 text-offwhite hover:border-gold hover:text-gold t-std" aria-label="Pause slideshow">
-                <svg class="ico-pause w-3 h-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9"/><rect x="7.4" y="1.5" width="2.6" height="9"/></svg>
-                <svg class="ico-play w-3 h-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>
-              </button>
             </div>
             <a href="developments/eden-ii/" class="hero-pick group is-active" data-slide="0">
               <span class="mono text-[10px] text-offwhite/60 tnum pt-1.5">01</span>
@@ -1556,13 +1550,13 @@
       const home = document.getElementById('home');
       const slides = [...document.querySelectorAll('.hero-slide')];
       const picks = [...document.querySelectorAll('.hero-pick')];
-      const btn = document.getElementById('heroPause');
-      if (!home || slides.length < 2 || !btn) return;
+      if (!home || slides.length < 2) return;
       const DUR = 7000;
       home.style.setProperty('--hero-dur', DUR + 'ms');
-      // Anyone who asks for reduced motion gets a still image until they press play.
+      // No pause button: the show plays one pass and stops back on the first slide.
+      // Anyone who asks for reduced motion gets a still image.
       let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let held = false, i = 0, timer = null;
+      let held = false, i = 0, timer = null, steps = 0;
       const load = (el) => { if (el.dataset.src) { el.srcset = el.dataset.srcset; el.src = el.dataset.src; delete el.dataset.src; } };
       const show = (n) => {
         i = (n + slides.length) % slides.length; load(slides[i]);
@@ -1577,16 +1571,11 @@
         const next = slides[(i + 1) % slides.length];
         timer = setTimeout(() => {
           load(next);
-          const go = () => { show(i + 1); run(); };
+          const go = () => { show(i + 1); if (++steps >= slides.length) paused = true; run(); };
           // Never fade to an image that has not arrived yet.
           (next.complete && next.naturalWidth) ? go() : next.addEventListener('load', go, { once: true });
         }, DUR);
       };
-      const sync = () => {
-        btn.setAttribute('aria-pressed', String(paused));
-        btn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
-      };
-      btn.addEventListener('click', () => { paused = !paused; sync(); run(); });
       picks.forEach((el, k) => {
         const hold = () => { held = true; show(k); run(); };
         el.addEventListener('mouseenter', hold); el.addEventListener('focus', hold);
@@ -1595,7 +1584,7 @@
       });
       document.addEventListener('visibilitychange', run);
       window.addEventListener('load', () => load(slides[1]), { once: true });
-      sync(); run();
+      run();
     })();
 
     // Sections that moved to their own pages: send old shared links there.

@@ -300,9 +300,6 @@
     .hero-pick.is-active .hero-pick-bar i { width:100%; }
     #home.is-playing .hero-pick.is-active .hero-pick-bar i { animation: pickFill var(--hero-dur, 7s) linear both; }
     @keyframes pickFill { from { width:0; } to { width:100%; } }
-    #heroPause .ico-play { display:none; }
-    #heroPause[aria-pressed="true"] .ico-play { display:block; }
-    #heroPause[aria-pressed="true"] .ico-pause { display:none; }
     @media (prefers-reduced-motion: reduce) {
       .hero-slide { transition:none; }
       #home.is-playing .hero-slide.is-active { transform:none; }
@@ -627,7 +624,7 @@
     .pref input:checked + span { border-color:var(--ink); background:var(--ink); color:var(--surface); }
     .pref input:focus-visible + span { outline:2px solid var(--gold); outline-offset:2px; }
   </style>
-  <link rel="stylesheet" href="/assets/tailwind.css?v=34067766" />
+  <link rel="stylesheet" href="/assets/tailwind.css?v=cfbef191" />
 </head>
 
 <body class="bg-ink text-body page-about">
