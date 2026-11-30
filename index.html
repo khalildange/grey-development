@@ -797,6 +797,55 @@
       padding:.45rem .6rem; border-radius:999px; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
     [data-media="impression"]::before { content:"Artist\2019s impression"; }
     [data-media="photo"]::before { content:"Site photograph"; }
+    /* ============ ABOUT PAGE (pilot palette) ============
+       /about/ is set on warm limestone with charcoal ink, stone secondary text and 1px
+       dividers: no gold, no pills, single-colour headings. Scoped to body.page-about so
+       the rest of the site is unchanged until the palette is rolled out further.
+       Contrast on #F5F3EE: #181715 16.9:1, #3B3833 10.4:1, #6B665E 5.3:1. */
+    .page-about { --ab-bg:#F5F3EE; --ab-ink:#181715; --ab-text:#3B3833; --ab-stone:#6B665E; --ab-line:#DCD7CE; }
+    body.page-about { background: var(--ab-bg); color: var(--ab-text); }
+    .page-about .ab-label { font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--ab-stone); }
+    .page-about .ab-h1 { font-size: clamp(2.25rem, 5.2vw, 4.5rem); line-height:1.06; font-weight:500; letter-spacing:-.015em; color:var(--ab-ink); text-wrap:balance; }
+    .page-about .ab-h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height:1.12; font-weight:500; letter-spacing:-.01em; color:var(--ab-ink); }
+    .page-about .ab-h3 { font-size:1.0625rem; line-height:1.35; font-weight:600; color:var(--ab-ink); }
+    .page-about .ab-lead { font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height:1.5; color:var(--ab-ink); }
+    .page-about .ab-body { font-size:.9375rem; line-height:1.7; color:var(--ab-text); }
+    .page-about .ab-num { font-size:11px; letter-spacing:.18em; color:var(--ab-stone); font-variant-numeric: tabular-nums; }
+    .page-about .ab-rule { border-top:1px solid var(--ab-line); }
+    .page-about .ab-photo { display:block; width:100%; height:auto; border-radius:0; }
+    .page-about .ab-cap { margin-top:.85rem; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ab-stone); }
+    .page-about .ab-dl > div { display:grid; grid-template-columns: minmax(7.5rem, 38%) 1fr; gap:1rem; padding:.8rem 0; border-top:1px solid var(--ab-line); font-size:.9375rem; }
+    .page-about .ab-dl > div:last-child { border-bottom:1px solid var(--ab-line); }
+    .page-about .ab-dl dt { color:var(--ab-stone); }
+    .page-about .ab-dl dd { color:var(--ab-ink); }
+    .page-about .ab-dl--stack > div { grid-template-columns: 1fr; gap:.35rem; }
+    .page-about .ab-dl ul li { padding:.15rem 0; }
+    .page-about .ab-dl ul a { color:var(--ab-ink); text-decoration:underline; text-decoration-color:var(--ab-line); text-underline-offset:4px; display:inline-block; padding:.2rem 0; }
+    .page-about .ab-dl ul a:hover { text-decoration-color:var(--ab-ink); }
+    .page-about .ab-dl ul span { color:var(--ab-stone); }
+    .page-about .ab-cred { display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ab-stone); margin-top:.25rem; }
+    .page-about .ab-btn { display:inline-flex; align-items:center; justify-content:center; min-height:3rem; padding:.85rem 1.75rem;
+      border:1px solid var(--ab-ink); border-radius:0; background:var(--ab-ink); color:var(--ab-bg); font-size:.875rem; font-weight:600; letter-spacing:.04em;
+      transition: background .2s ease, color .2s ease; }
+    .page-about .ab-btn:hover { background:#3B3833; border-color:#3B3833; }
+    .page-about .ab-btn--line { background:transparent; color:var(--ab-ink); }
+    .page-about .ab-btn--line:hover { background:var(--ab-ink); color:var(--ab-bg); border-color:var(--ab-ink); }
+    .page-about .ab-btn:focus-visible { outline:2px solid var(--ab-ink); outline-offset:3px; }
+    /* Header on the light page: limestone bar, charcoal links, square Enquire, no gold */
+    .page-about #siteHeader.scrolled { background: rgba(245,243,238,.92); border-bottom:1px solid var(--ab-line); box-shadow:none; }
+    .page-about #siteHeader nav ul a { color:var(--ab-stone); }
+    .page-about #siteHeader nav ul a:hover, .page-about #siteHeader nav ul a.nav-active { color:var(--ab-ink); }
+    .page-about .nav-active::after { background: var(--ab-ink); }
+    .page-about #siteHeader .eyebrow { color:var(--ab-stone); }
+    .page-about #siteHeader .btn { border-radius:0; background:var(--ab-ink); color:var(--ab-bg); border-color:var(--ab-ink); }
+    .page-about #siteHeader .btn:hover { background:#3B3833; }
+    .page-about #siteHeader #menuBtn { color:var(--ab-ink); border-color:var(--ab-line); background:transparent; border-radius:0; }
+    .page-about #mobileMenu { background: var(--ab-bg); border-top-color: var(--ab-line); }
+    .page-about #mobileMenu a:not(.btn), .page-about #mobileMenu a.nav-active:not(.btn) { color:var(--ab-ink); }
+    .page-about #mobileMenu .border-line { border-color: var(--ab-line); }
+    /* Footer stays charcoal; gold accents become warm bone */
+    .page-about footer .eyebrow { color:#A8A39A; }
+    .page-about footer a:hover { color:#EAE6DF; border-color:#EAE6DF; }
     /* Linked table rows (/invest/ delivery horizons) */
     tr.row-link { cursor:pointer; }
     tr.row-link:hover td { background: rgba(252,252,252,.03); }
@@ -814,7 +863,7 @@
        winning ties against the component classes above (e.g. text-offwhite over
        .display, text-[9px] over .eyebrow) or the hero headline turns Charcoal on a
        Charcoal ground. Verified by diffing computed styles against the CDN build. -->
-  <link rel="stylesheet" href="assets/tailwind.css?v=fbfa546a" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=9d76bc1e" />
 </head>
 
 <body class="bg-ink text-body">

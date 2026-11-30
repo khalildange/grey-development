@@ -91,7 +91,11 @@ Generated pages share the home page's head, styles, header and footer, so edit t
 }
 ```
 
-People appear on `/about/` as "03 | Leadership"; the Eden I block appears under the developments grid on the home page. Only list registrations and quotes that are real and approved.
+People appear on `/about/` as a Leadership column under Practice and credentials; the Eden I block appears under the developments grid on the home page. Only list registrations and quotes that are real and approved.
+
+### `/about/` palette (pilot)
+
+`/about/` uses a limestone palette (background `#F5F3EE`, ink `#181715`, secondary `#6B665E`, dividers `#DCD7CE`), square buttons and single-colour headings, with no gold. The styles are the ABOUT PAGE block in `index.html` and apply only under `body.page-about`, so the rest of the site is unchanged. The lead image is the Eden I card's image; its caption follows that card's `data-media` flag.
 
 ## Site settings
 

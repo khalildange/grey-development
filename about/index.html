@@ -535,6 +535,55 @@
       padding:.45rem .6rem; border-radius:999px; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
     [data-media="impression"]::before { content:"Artist\2019s impression"; }
     [data-media="photo"]::before { content:"Site photograph"; }
+    /* ============ ABOUT PAGE (pilot palette) ============
+       /about/ is set on warm limestone with charcoal ink, stone secondary text and 1px
+       dividers: no gold, no pills, single-colour headings. Scoped to body.page-about so
+       the rest of the site is unchanged until the palette is rolled out further.
+       Contrast on #F5F3EE: #181715 16.9:1, #3B3833 10.4:1, #6B665E 5.3:1. */
+    .page-about { --ab-bg:#F5F3EE; --ab-ink:#181715; --ab-text:#3B3833; --ab-stone:#6B665E; --ab-line:#DCD7CE; }
+    body.page-about { background: var(--ab-bg); color: var(--ab-text); }
+    .page-about .ab-label { font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--ab-stone); }
+    .page-about .ab-h1 { font-size: clamp(2.25rem, 5.2vw, 4.5rem); line-height:1.06; font-weight:500; letter-spacing:-.015em; color:var(--ab-ink); text-wrap:balance; }
+    .page-about .ab-h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height:1.12; font-weight:500; letter-spacing:-.01em; color:var(--ab-ink); }
+    .page-about .ab-h3 { font-size:1.0625rem; line-height:1.35; font-weight:600; color:var(--ab-ink); }
+    .page-about .ab-lead { font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height:1.5; color:var(--ab-ink); }
+    .page-about .ab-body { font-size:.9375rem; line-height:1.7; color:var(--ab-text); }
+    .page-about .ab-num { font-size:11px; letter-spacing:.18em; color:var(--ab-stone); font-variant-numeric: tabular-nums; }
+    .page-about .ab-rule { border-top:1px solid var(--ab-line); }
+    .page-about .ab-photo { display:block; width:100%; height:auto; border-radius:0; }
+    .page-about .ab-cap { margin-top:.85rem; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ab-stone); }
+    .page-about .ab-dl > div { display:grid; grid-template-columns: minmax(7.5rem, 38%) 1fr; gap:1rem; padding:.8rem 0; border-top:1px solid var(--ab-line); font-size:.9375rem; }
+    .page-about .ab-dl > div:last-child { border-bottom:1px solid var(--ab-line); }
+    .page-about .ab-dl dt { color:var(--ab-stone); }
+    .page-about .ab-dl dd { color:var(--ab-ink); }
+    .page-about .ab-dl--stack > div { grid-template-columns: 1fr; gap:.35rem; }
+    .page-about .ab-dl ul li { padding:.15rem 0; }
+    .page-about .ab-dl ul a { color:var(--ab-ink); text-decoration:underline; text-decoration-color:var(--ab-line); text-underline-offset:4px; display:inline-block; padding:.2rem 0; }
+    .page-about .ab-dl ul a:hover { text-decoration-color:var(--ab-ink); }
+    .page-about .ab-dl ul span { color:var(--ab-stone); }
+    .page-about .ab-cred { display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ab-stone); margin-top:.25rem; }
+    .page-about .ab-btn { display:inline-flex; align-items:center; justify-content:center; min-height:3rem; padding:.85rem 1.75rem;
+      border:1px solid var(--ab-ink); border-radius:0; background:var(--ab-ink); color:var(--ab-bg); font-size:.875rem; font-weight:600; letter-spacing:.04em;
+      transition: background .2s ease, color .2s ease; }
+    .page-about .ab-btn:hover { background:#3B3833; border-color:#3B3833; }
+    .page-about .ab-btn--line { background:transparent; color:var(--ab-ink); }
+    .page-about .ab-btn--line:hover { background:var(--ab-ink); color:var(--ab-bg); border-color:var(--ab-ink); }
+    .page-about .ab-btn:focus-visible { outline:2px solid var(--ab-ink); outline-offset:3px; }
+    /* Header on the light page: limestone bar, charcoal links, square Enquire, no gold */
+    .page-about #siteHeader.scrolled { background: rgba(245,243,238,.92); border-bottom:1px solid var(--ab-line); box-shadow:none; }
+    .page-about #siteHeader nav ul a { color:var(--ab-stone); }
+    .page-about #siteHeader nav ul a:hover, .page-about #siteHeader nav ul a.nav-active { color:var(--ab-ink); }
+    .page-about .nav-active::after { background: var(--ab-ink); }
+    .page-about #siteHeader .eyebrow { color:var(--ab-stone); }
+    .page-about #siteHeader .btn { border-radius:0; background:var(--ab-ink); color:var(--ab-bg); border-color:var(--ab-ink); }
+    .page-about #siteHeader .btn:hover { background:#3B3833; }
+    .page-about #siteHeader #menuBtn { color:var(--ab-ink); border-color:var(--ab-line); background:transparent; border-radius:0; }
+    .page-about #mobileMenu { background: var(--ab-bg); border-top-color: var(--ab-line); }
+    .page-about #mobileMenu a:not(.btn), .page-about #mobileMenu a.nav-active:not(.btn) { color:var(--ab-ink); }
+    .page-about #mobileMenu .border-line { border-color: var(--ab-line); }
+    /* Footer stays charcoal; gold accents become warm bone */
+    .page-about footer .eyebrow { color:#A8A39A; }
+    .page-about footer a:hover { color:#EAE6DF; border-color:#EAE6DF; }
     /* Linked table rows (/invest/ delivery horizons) */
     tr.row-link { cursor:pointer; }
     tr.row-link:hover td { background: rgba(252,252,252,.03); }
@@ -546,17 +595,17 @@
     .pref input:checked + span { border-color:#18191B; background:#18191B; color:#FCFCFC; }
     .pref input:focus-visible + span { outline:2px solid var(--gold); outline-offset:2px; }
   </style>
-  <link rel="stylesheet" href="/assets/tailwind.css?v=fbfa546a" />
+  <link rel="stylesheet" href="/assets/tailwind.css?v=9d76bc1e" />
 </head>
 
-<body class="bg-ink text-body">
+<body class="bg-ink text-body page-about">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:top-4 focus:left-4 focus:bg-void focus:text-offwhite focus:px-4 focus:py-2 focus:rounded-full">Skip to content</a>
 
   <header id="siteHeader" class="scrolled fixed top-0 inset-x-0 z-50 t-std">
     <nav class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
       <div class="navbar-inner flex items-center justify-between h-20">
         <a href="/" class="flex flex-col items-start justify-center leading-none min-h-[1.75rem]" aria-label="GREY Development Limited — home">
-          <img src="/assets/grey-wordmark-white.png" alt="GREY" width="400" height="81" class="nav-logo h-6 sm:h-7 w-auto" />
+          <img src="/assets/grey-wordmark-black.png" alt="GREY" width="400" height="81" class="nav-logo h-6 sm:h-7 w-auto" />
           <span class="nav-desc eyebrow text-[9px] sm:text-[10px] mt-1.5 tracking-[0.26em]">Development Limited</span>
         </a>
 
@@ -588,148 +637,102 @@
   </header>
 
   <main id="main">
-    <section class="on-void bg-void pt-32 sm:pt-40 pb-20 sm:pb-28">
+    <section class="ab-head pt-32 sm:pt-40 pb-16 sm:pb-20">
       <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
-        <p class="hero-in eyebrow text-[11px] mb-8">About us</p>
-        <div class="grid lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] gap-8 lg:gap-20 items-start">
-            <div class="hero-in order-2 lg:order-1 max-w-xl" style="animation-delay:.2s">
-              <p class="text-body leading-relaxed">GREY builds in a market that has learned to distrust promises — where projects are sold on a rendering and delivered on a compromise.</p>
-              <a href="/#developments" class="btn btn-primary inline-flex items-center gap-2 mt-7 px-6 py-3 text-sm">See the developments <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            </div>
-            <h1 class="hero-in order-1 lg:order-2 display text-4xl sm:text-5xl lg:text-6xl text-offwhite" style="animation-delay:.1s">The gap between the rendering and the <span class="gradword">reality.</span></h1>
+        <p class="hero-in ab-label mb-6">About</p>
+        <h1 class="hero-in ab-h1 max-w-4xl" style="animation-delay:.08s">We design, build and manage homes in Abuja and Kaduna.</h1>
+
+        <div class="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-10 lg:gap-16 mt-14 sm:mt-16 items-start">
+          <div class="hero-in" style="animation-delay:.16s"><figure><img src="/assets/projects/view-eden-i-2000.jpg" srcset="/assets/projects/view-eden-i-1100.jpg 1100w, /assets/projects/view-eden-i-2000.jpg 2000w" sizes="(min-width:1024px) 52vw, 92vw" width="2000" height="1131" alt="Eden I — the terrace homes seen from the estate road, Katampe, Abuja. Artist&#x27;s impression." fetchpriority="high" decoding="async" class="ab-photo" /><figcaption class="ab-cap">Eden I · Katampe, Abuja · Completed · Artist’s impression</figcaption></figure></div>
+          <div class="hero-in lg:pt-2" style="animation-delay:.24s">
+            <p class="ab-lead">GREY Development Limited is a property developer and building contractor, part of Phantom Grey.</p>
+            <p class="ab-body mt-5">Our office is at No. 2 William F. Kumuyi Street, Kado, Abuja. One in-house team plans, designs, builds and sells each development, then manages the estate after handover.</p>
+            <a href="/#developments" class="ab-btn mt-9">See the developments</a>
           </div>
-          <div class="reveal max-w-2xl mt-12 text-body leading-relaxed" data-delay="1">
-            <p>What we offer is not square metres, but the confidence that the specification survives contact with the site: the finish schedule signed in the sales office is the one installed on handover, on the date given.</p>
-          </div>
-
-          <!-- Vision and mission, as printed on "The developer" page of each brochure -->
-          <div class="reveal grid sm:grid-cols-2 gap-x-12 gap-y-8 max-w-4xl mt-12 pt-10 border-t border-line" data-delay="1">
-            <div><p class="eyebrow text-[10px] mb-3">Vision</p><p class="display text-xl text-porcelain">The benchmark developer in Nigeria for delivering what was promised.</p></div>
-            <div><p class="eyebrow text-[10px] mb-3">Mission</p><p class="display text-xl text-porcelain">Premium homes and commercial assets, built to last and handed over on the date given.</p></div>
-          </div>
-
-          <figure class="reveal border-l-2 border-gold pl-6 my-10 max-w-2xl" data-delay="1">
-            <blockquote class="quote text-2xl sm:text-3xl text-porcelain leading-snug">Precision is the only luxury that cannot be counterfeited.</blockquote>
-          </figure>
-
-
+        </div>
       </div>
     </section>
 
-    <section class="relative py-20 sm:py-28 bg-ink2">
+    <section class="pb-20 sm:pb-28">
       <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
-          <p class="reveal eyebrow text-[11px] mb-4">01 | Our delivery model</p>
-          <p class="reveal text-body leading-relaxed max-w-2xl mb-8" data-delay="1">One in-house team carries a development through three stages. Each is an obligation, not a phase we hand off &mdash; the measure of whether a project was built to the standard, or merely sold at it.</p>
+        <div class="ab-rule pt-10">
+          <h2 class="reveal ab-h2 mb-12">Practice and credentials</h2>
+          <div class="reveal grid sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] gap-x-12 gap-y-12" data-delay="1">
+            <div>
+              <h3 class="ab-h3">The company</h3>
+              <dl class="ab-dl mt-5">
+                <div><dt>Registered name</dt><dd>GREY Development Limited</dd></div>
+                <div><dt>Parent company</dt><dd>Phantom Grey</dd></div>
+                <div><dt>Office</dt><dd>Kado, Abuja</dd></div>
+                <div><dt>Operating in</dt><dd>Abuja and Kaduna</dd></div>
+                <div><dt>Scope</dt><dd>Development, design, construction, sales and estate management</dd></div>
+              </dl>
+            </div>
+            <div>
+              <h3 class="ab-h3">Track record</h3>
+              <p class="ab-body mt-5">Six developments.</p><dl class="ab-dl ab-dl--stack mt-4"><div><dt>Completed</dt><dd><ul><li><a href="/developments/eden-i/">Eden I</a> <span>Katampe, Abuja</span></li></ul></dd></div><div><dt>Under construction</dt><dd><ul><li><a href="/developments/shafas-residences/">Shafa&#x27;s Residences</a> <span>finishing</span></li><li><a href="/developments/amrahs-villas/">Amrah&#x27;s Villas</a> <span>roofing</span></li><li><a href="/developments/eden-ii/">The Eden II</a> <span>roofing</span></li></ul></dd></div><div><dt>In planning</dt><dd><ul><li><a href="/developments/grey-oasis/">Grey Oasis</a> <span>Kaduna, Nigeria</span></li><li><a href="/developments/grey-altura/">Grey Altura</a> <span>Mabushi, Abuja, off-plan</span></li></ul></dd></div></dl>
+            </div>
 
-          <!-- Interactive process flow — hover or focus a step; gold marks the active one only (§05) -->
-          <ol class="reveal pflow border-t border-line pt-10" data-delay="1">
-            <li class="pstep group relative" tabindex="0" aria-label="Step 1: Engineered">
-              <span class="pstep-node" aria-hidden="true"></span>
-              <div class="pstep-inner">
-                <div class="flex items-center gap-3 mb-4">
-                  <svg class="pstep-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"
-                       stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 34V14l12-6 12 6v20" /><path d="M6 34h28" /><path d="M14 34V22h8v12" /></svg>
-                  <span class="mono text-[11px] tracking-[0.2em] text-muted tnum">01</span>
-                </div>
-                <h3 class="h3 mb-3">Engineered</h3>
-                <p class="text-body text-sm leading-relaxed">Specified for the second owner. Materials are chosen for how they age, not how they photograph — built to outlast the financing behind them.</p>
-              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-20 sm:pb-28">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
+        <div class="ab-rule pt-10">
+          <h2 class="reveal ab-h2 mb-12">How we work</h2>
+          <ol class="reveal grid md:grid-cols-3 gap-x-12 gap-y-10" data-delay="1">
+            <li class="ab-rule pt-6">
+              <span class="ab-num">01</span>
+              <h3 class="ab-h3 mt-3">Specification</h3>
+              <p class="ab-body mt-3">Materials and finishes are fixed in a finish schedule before a development goes on sale. The schedule a buyer signs is the one installed at handover.</p>
             </li>
-            <li class="pstep group relative" tabindex="0" aria-label="Step 2: Documented">
-              <span class="pstep-node" aria-hidden="true"></span>
-              <div class="pstep-inner">
-                <div class="flex items-center gap-3 mb-4">
-                  <svg class="pstep-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"
-                       stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M10 6h14l8 8v24H10z" /><path d="M24 6v8h8" /><path d="M15 22h14" /><path d="M15 28h14" /></svg>
-                  <span class="mono text-[11px] tracking-[0.2em] text-muted tnum">02</span>
-                </div>
-                <h3 class="h3 mb-3">Documented</h3>
-                <p class="text-body text-sm leading-relaxed">Every figure is calculated before it is published, and every variation is raised early — in writing, with the cost attached.</p>
-              </div>
+            <li class="ab-rule pt-6">
+              <span class="ab-num">02</span>
+              <h3 class="ab-h3 mt-3">Cost and changes</h3>
+              <p class="ab-body mt-3">Prices and figures are calculated before they are published. Any change to the work is raised in writing, with its cost, before it goes ahead.</p>
             </li>
-            <li class="pstep group relative" tabindex="0" aria-label="Step 3: Delivered">
-              <span class="pstep-node" aria-hidden="true"></span>
-              <div class="pstep-inner">
-                <div class="flex items-center gap-3 mb-4">
-                  <svg class="pstep-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"
-                       stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="20" cy="20" r="14" /><path d="M20 11v9l6 4" /></svg>
-                  <span class="mono text-[11px] tracking-[0.2em] text-muted tnum">03</span>
-                </div>
-                <h3 class="h3 mb-3">Delivered</h3>
-                <p class="text-body text-sm leading-relaxed">A programme measured, not hoped for. The handover date is a calculation the whole team is accountable to — not a marketing promise.</p>
-              </div>
+            <li class="ab-rule pt-6">
+              <span class="ab-num">03</span>
+              <h3 class="ab-h3 mt-3">Programme</h3>
+              <p class="ab-body mt-3">Each development&rsquo;s stage and target date are published on this site and kept up to date. Targets are programme estimates. The confirmed handover date is issued in writing at subscription.</p>
             </li>
           </ol>
+        </div>
       </div>
     </section>
 
-    <section id="services" class="relative py-20 sm:py-28 bg-ink border-t border-line">
+    <section id="services" class="pb-20 sm:pb-28">
       <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
-        <div class="max-w-2xl">
-          <p class="reveal eyebrow text-[11px] mb-4">02 | What we do</p>
-          <h2 class="reveal display text-3xl sm:text-5xl text-porcelain">One discipline,<br/><span class="gradword">not three handoffs.</span></h2>
-          <p class="reveal text-body mt-5 leading-relaxed" data-delay="1">From land to legacy, GREY covers the full development lifecycle — so you work with one accountable team held to a single, higher standard. For discerning homeowners, institutional investors and public- and private-sector partners.</p>
-        </div>
-
-        <div class="reveal mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-12 border-t border-line pt-12" data-delay="1">
-          <article class="group">
-            <div class="flex items-baseline gap-3 mb-3">
-              <span class="mono text-[10px] text-muted tnum">01</span>
-              <h3 class="h3">Real Estate</h3>
-            </div>
-            <p class="text-body text-sm leading-relaxed">Considered residential and mixed-use developments in Abuja's most deliberate locations — conceived, financed and delivered end to end.</p>
-          </article>
-
-          <article class="group">
-            <div class="flex items-baseline gap-3 mb-3">
-              <span class="mono text-[10px] text-muted tnum">02</span>
-              <h3 class="h3">Construction</h3>
-            </div>
-            <p class="text-body text-sm leading-relaxed">Design-build executed to specification — concrete before cladding, discipline before design — with rigorous QA/QC at every stage.</p>
-          </article>
-
-          <article class="group">
-            <div class="flex items-baseline gap-3 mb-3">
-              <span class="mono text-[10px] text-muted tnum">03</span>
-              <h3 class="h3">Investment</h3>
-            </div>
-            <p class="text-body text-sm leading-relaxed">Structured, return-focused opportunities in developments engineered to still perform — and still impress — twenty years after handover.</p>
-          </article>
-
-          <article class="group">
-            <div class="flex items-baseline gap-3 mb-3">
-              <span class="mono text-[10px] text-muted tnum">04</span>
-              <h3 class="h3">Project &amp; Development Management</h3>
-            </div>
-            <p class="text-body text-sm leading-relaxed">Transparent budgeting, scheduling and delivery — every tolerance a promise, every milestone on schedule and on specification.</p>
-          </article>
-
-          <article class="group">
-            <div class="flex items-baseline gap-3 mb-3">
-              <span class="mono text-[10px] text-muted tnum">05</span>
-              <h3 class="h3">Architecture &amp; Design</h3>
-            </div>
-            <p class="text-body text-sm leading-relaxed">Architecturally serious spaces engineered to a higher tolerance — built the way engineers would build for themselves.</p>
-          </article>
-
-          <article class="group">
-            <div class="flex items-baseline gap-3 mb-3">
-              <span class="mono text-[10px] text-muted tnum">06</span>
-              <h3 class="h3">Facility Management</h3>
-            </div>
-            <p class="text-body text-sm leading-relaxed">Enduring performance long after handover — estate and facility management that protects the value we build.</p>
-          </article>
+        <div class="ab-rule pt-10">
+          <div class="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 lg:gap-16 mb-12">
+            <h2 class="reveal ab-h2">Services</h2>
+            <p class="reveal ab-body max-w-xl" data-delay="1">We cover a development from land to estate management. Our clients are homeowners and investors.</p>
+          </div>
+          <div class="reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10" data-delay="1">
+            <article class="ab-rule pt-6"><h3 class="ab-h3">Real estate</h3><p class="ab-body mt-3">Residential and mixed-use developments in Abuja and Kaduna, planned, financed and sold by GREY.</p></article>
+            <article class="ab-rule pt-6"><h3 class="ab-h3">Construction</h3><p class="ab-body mt-3">Design and build by our own site team, to the published specification, with quality checks at each stage.</p></article>
+            <article class="ab-rule pt-6"><h3 class="ab-h3">Investment</h3><p class="ab-body mt-3">Off-plan purchase with staged payment plans of up to 18 months.</p></article>
+            <article class="ab-rule pt-6"><h3 class="ab-h3">Project and development management</h3><p class="ab-body mt-3">Budgets, programmes and site supervision from start to handover.</p></article>
+            <article class="ab-rule pt-6"><h3 class="ab-h3">Architecture and design</h3><p class="ab-body mt-3">Design of the buildings and interiors we develop, coordinated with structure and services from the start.</p></article>
+            <article class="ab-rule pt-6"><h3 class="ab-h3">Facility management</h3><p class="ab-body mt-3">Estate and building management after handover: maintenance, security and shared services.</p></article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="on-void relative py-20 sm:py-28 bg-void border-t border-line">
-      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20 text-center">
-        <h2 class="reveal display text-3xl sm:text-5xl text-offwhite max-w-3xl mx-auto">See what the standard looks like on site.</h2>
-        <p class="reveal text-offwhite/85 mt-6 max-w-xl mx-auto leading-relaxed" data-delay="1">Six developments across Abuja and Kaduna, each with its plans, specification and programme published.</p>
-        <div class="reveal flex flex-col sm:flex-row gap-3 justify-center mt-9" data-delay="2">
-          <a href="/#developments" class="btn btn-invert inline-flex justify-center items-center gap-2 px-8 py-3.5">View developments <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="/#contact" class="btn btn-invert-secondary inline-flex justify-center items-center gap-2 px-8 py-3.5">Enquire</a>
+    <section class="pb-24 sm:pb-32">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
+        <div class="ab-rule pt-10 grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 lg:gap-16 items-end">
+          <h2 class="reveal ab-h2">Visit a development</h2>
+          <div class="reveal" data-delay="1">
+            <p class="ab-body max-w-xl">Six developments across Abuja and Kaduna. Each one has its plans, specification and programme published.</p>
+            <div class="flex flex-col sm:flex-row gap-3 mt-8">
+              <a href="/#developments" class="ab-btn">View developments</a>
+              <a href="/#contact" class="ab-btn ab-btn--line">Enquire</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

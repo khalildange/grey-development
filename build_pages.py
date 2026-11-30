@@ -521,7 +521,7 @@ def mark_active(header, href):
     return re.sub(r'<a href="' + re.escape(href) + r'" class="', f'<a href="{href}" aria-current="page" class="nav-active ', header)
 
 
-def shell(title, desc, url, body, head, header, footer, ld):
+def shell(title, desc, url, body, head, header, footer, ld, body_class=''):
     return f"""<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -545,7 +545,7 @@ def shell(title, desc, url, body, head, header, footer, ld):
 {head}
 </head>
 
-<body class="bg-ink text-body">
+<body class="bg-ink text-body {body_class}">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:top-4 focus:left-4 focus:bg-void focus:text-offwhite focus:px-4 focus:py-2 focus:rounded-full">Skip to content</a>
 
 {header}
@@ -570,29 +570,53 @@ def page_ld(url, title, desc, crumb):
             {'@type': 'ListItem', 'position': 2, 'name': crumb, 'item': url}]}]}, ensure_ascii=False, indent=2)
 
 
-def credentials_block(cfg):
-    """Leadership and affiliations from site.json. Nothing is shown until real entries exist."""
+def about_photo(cards):
+    """Lead image for /about/: the Eden I card's image, uncropped, captioned like documentation.
+    The caption follows the card's data-media flag, so a real photograph reads 'Site photograph'."""
+    c = next(x for x in cards if x['slug'] == 'eden-i')
+    src = c['cover']
+    lg = src.replace('-1100.jpg', '-2000.jpg')
+    w, h = jpeg_size(ROOT / lg)
+    kind = {'photo': 'Site photograph', 'impression': 'Artist’s impression'}.get(c['media'], '')
+    cap = ' · '.join(x for x in (c['name'], c['loc'], STATUS[c['status']], kind) if x)
+    return (f'<figure><img src="/{lg}" srcset="/{src} 1100w, /{lg} 2000w" sizes="(min-width:1024px) 52vw, 92vw" '
+            f'width="{w}" height="{h}" alt="{e(c["alt"])}" fetchpriority="high" decoding="async" class="ab-photo" />'
+            f'<figcaption class="ab-cap">{e(cap)}</figcaption></figure>')
+
+
+def track_record(cards):
+    """Completed / under construction / in planning, straight from the cards."""
+    done = [c for c in cards if c['stage'] >= 5]
+    build = [c for c in cards if 0 < c['stage'] < 5]
+    plan = [c for c in cards if c['stage'] <= 0]
+    def rows(cs, detail):
+        return ''.join(f'<li><a href="/developments/{c["slug"]}/">{e(c["name"])}</a> <span>{e(detail(c))}</span></li>' for c in cs)
+    words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
+    count = words[len(cards)] if len(cards) < len(words) else str(len(cards))
+    out = f'<p class="ab-body mt-5">{count} developments.</p><dl class="ab-dl ab-dl--stack mt-4">'
+    if done:
+        out += f'<div><dt>Completed</dt><dd><ul>{rows(done, lambda c: c["loc"])}</ul></dd></div>'
+    if build:
+        out += f'<div><dt>Under construction</dt><dd><ul>{rows(build, lambda c: STAGES[c["stage"]].lower())}</ul></dd></div>'
+    if plan:
+        out += ('<div><dt>In planning</dt><dd><ul>'
+                + rows(plan, lambda c: c['loc'] + (', ' + c['stage_label'].lower() if c['stage_label'] else '')) + '</ul></dd></div>')
+    return out + '</dl>'
+
+
+def leadership(cfg):
+    """Principals and affiliations from site.json, as a column of Practice and credentials.
+    Nothing is rendered until real entries exist."""
     people = [p for p in cfg.get('credentials', {}).get('people', []) if p.get('name')]
     bodies = [x for x in cfg.get('credentials', {}).get('affiliations', []) if x]
     if not people and not bodies:
         return ''
-    cards = ''.join(
-        f'<div class="border-t border-line pt-5"><p class="display text-xl text-porcelain">{e(p["name"])}</p>'
-        f'<p class="text-body text-sm mt-1">{e(p.get("role", ""))}</p>'
-        + (f'<p class="mono text-[10px] uppercase tracking-[0.16em] text-muted mt-3">{e(p["credential"])}</p>' if p.get('credential') else '')
-        + '</div>' for p in people)
-    aff = (f'<p class="mono text-[11px] uppercase tracking-[0.18em] text-muted mt-12">Professional affiliations &middot; '
-           + ' &middot; '.join(e(x) for x in bodies) + '</p>') if bodies else ''
-    return f"""
-    <section class="relative py-20 sm:py-28 bg-ink2 border-t border-line">
-      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
-        <p class="reveal eyebrow text-[11px] mb-4">03 | Leadership</p>
-        <h2 class="reveal display text-3xl sm:text-5xl text-porcelain mb-12">The people <span class="gradword">accountable.</span></h2>
-        <div class="reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10" data-delay="1">{cards}</div>
-        {aff}
-      </div>
-    </section>
-"""
+    rows = ''.join(f'<div><dt>{e(p.get("role", ""))}</dt><dd>{e(p["name"])}'
+                   + (f'<span class="ab-cred">{e(p["credential"])}</span>' if p.get('credential') else '') + '</dd></div>'
+                   for p in people)
+    if bodies:
+        rows += '<div><dt>Affiliations</dt><dd>' + ', '.join(e(x) for x in bodies) + '</dd></div>'
+    return f'            <div>\n              <h3 class="ab-h3">Leadership</h3>\n              <dl class="ab-dl mt-5">{rows}</dl>\n            </div>\n'
 
 
 def proof_block(cfg):
@@ -692,7 +716,8 @@ def main():
         out.write_text(page(c, cards, units, head, mark_active(header, '/#developments'), footer))
         print('wrote', out.relative_to(ROOT))
 
-    fill = {'{{CREDENTIALS}}': credentials_block(cfg), '{{INVEST_ROWS}}': invest_rows(cards),
+    fill = {'{{PHOTO}}': about_photo(cards), '{{TRACK_RECORD}}': track_record(cards), '{{LEADERSHIP}}': leadership(cfg),
+            '{{INVEST_ROWS}}': invest_rows(cards),
             '{{PAYMENT_PLANS}}': payment_plans(cards, units)}
     pages = {
         'about': ('About GREY | GREY Development Limited',
@@ -711,8 +736,11 @@ def main():
         url = f'{SITE}/{slug}/'
         out = ROOT / slug / 'index.html'
         out.parent.mkdir(exist_ok=True)
-        out.write_text(shell(title, desc, url, rebase(body), head, mark_active(header, f'/{slug}/'), footer,
-                             page_ld(url, title, desc, crumb)))
+        hdr = mark_active(header, f'/{slug}/')
+        if slug == 'about':   # limestone page: the black wordmark reads on the light bar
+            hdr = hdr.replace('/assets/grey-wordmark-white.png', '/assets/grey-wordmark-black.png')
+        out.write_text(shell(title, desc, url, rebase(body), head, hdr, footer,
+                             page_ld(url, title, desc, crumb), body_class=f'page-{slug}'))
         print('wrote', out.relative_to(ROOT))
 
     urls = [(SITE + '/', '1.0'), (SITE + '/about/', '0.7'), (SITE + '/invest/', '0.8')] + [(f'{SITE}/developments/{c["slug"]}/', '0.8') for c in cards]
