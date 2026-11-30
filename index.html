@@ -1007,13 +1007,6 @@
               <button type="button" class="filter-chip text-[11px] px-3.5 py-1.5" data-filter="status" data-value="completed" aria-pressed="false">Completed</button>
               <button type="button" class="filter-chip text-[11px] px-3.5 py-1.5" data-filter="status" data-value="coming" aria-pressed="false">Coming Soon</button>
             </div>
-            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter developments by location">
-              <span class="eyebrow text-[10px] w-[4.5rem] shrink-0">Location</span>
-              <button type="button" class="filter-chip text-[11px] px-3.5 py-1.5" data-filter="location" data-value="all" aria-pressed="true">All</button>
-              <button type="button" class="filter-chip text-[11px] px-3.5 py-1.5" data-filter="location" data-value="katampe" aria-pressed="false">Katampe</button>
-              <button type="button" class="filter-chip text-[11px] px-3.5 py-1.5" data-filter="location" data-value="mabushi" aria-pressed="false">Mabushi</button>
-              <button type="button" class="filter-chip text-[11px] px-3.5 py-1.5" data-filter="location" data-value="kaduna" aria-pressed="false">Kaduna</button>
-            </div>
           </div>
           <p class="mono text-[11px] text-slate mt-4" id="projCount" aria-live="polite"></p>
         </div>
@@ -1179,7 +1172,7 @@
 
         <div id="projEmpty" class="proj-empty border border-line rounded-[14px] p-10 text-center mt-2">
           <p class="display text-xl text-porcelain">No developments match that filter.</p>
-          <p class="text-body text-sm mt-2">Try a different status or location — or <a href="#contact" class="text-muted hover:text-gold t-micro">talk to our team</a>.</p>
+          <p class="text-body text-sm mt-2">Try a different status — or <a href="#contact" class="text-muted hover:text-gold t-micro">talk to our team</a>.</p>
         </div>
 
         <p class="reveal text-slate text-xs mt-8 max-w-2xl">Images shown are artist's impressions for illustration. Refer to each brochure for full floor plans and specifications. Prices are on request.</p>
@@ -1239,18 +1232,12 @@
             </li>
           </ol>
 
-        <div class="reveal grid md:grid-cols-2 gap-5 mt-16" data-delay="1">
+        <div class="reveal grid gap-5 mt-16 max-w-3xl" data-delay="1">
           <a href="/about/" class="teaser group border border-line rounded-[14px] p-8 sm:p-10 flex flex-col t-std hover:border-gold/50">
             <span class="eyebrow text-[10px]">About GREY</span>
             <p class="display text-2xl text-porcelain mt-4">One accountable team, from land to handover.</p>
             <p class="text-body text-sm leading-relaxed mt-3 flex-1">Real estate, construction, project management and facility management under one standard &mdash; specified for the second owner, documented before it is published.</p>
             <span class="inline-flex items-center gap-2 text-sm text-porcelain mt-7 font-medium">About us <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a href="/invest/" class="teaser group border border-line rounded-[14px] p-8 sm:p-10 flex flex-col t-std hover:border-gold/50">
-            <span class="eyebrow text-[10px]">Invest with GREY</span>
-            <p class="display text-2xl text-porcelain mt-4">Off-plan, with the programme published.</p>
-            <p class="text-body text-sm leading-relaxed mt-3 flex-1">Staged payment plans of up to 18 months, the stage and target of every development in one table, and a completed estate in Katampe.</p>
-            <span class="inline-flex items-center gap-2 text-sm text-porcelain mt-7 font-medium">Explore investment <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         </div>
       </div>
