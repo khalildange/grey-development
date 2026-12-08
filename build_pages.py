@@ -28,6 +28,18 @@ SLUGS = {
 # The enquiry form's <option> text, where it differs from the card name.
 FORM_OPTION = {}   # card name -> enquiry form option, only where the two differ
 
+# Search and link-preview descriptions for the development pages: plain facts from the
+# cards' spec lines (index.html), under 160 characters with the status appended. The
+# card blurb is still the visible intro on each page.
+SEARCH_DESC = {
+    'shafas-residences': "Shafa's Residences: four-bedroom terraces of about 267 m\u00b2 and three-bedroom flats of about 169 m\u00b2 in Katampe, Abuja, by GREY Development Limited.",
+    'amrahs-villas': "Amrah's Villas: four-bedroom semi-detached duplexes in Katampe, Abuja, with power, water, gas and home automation, by GREY Development Limited.",
+    'eden-i': 'Eden I: four-bedroom townhomes of 360 m\u00b2 in Katampe, Abuja, built by GREY Development Limited.',
+    'eden-ii': 'The Eden II: four-bedroom terraces of 280 m\u00b2 and flats in Katampe, Abuja, by GREY Development Limited.',
+    'grey-oasis': 'Grey Oasis: four-bedroom townhouses in Kaduna by GREY Development Limited.',
+    'grey-altura': 'Grey Altura: a residential development in Mabushi, Abuja, by GREY Development Limited.',
+}
+
 # Brochure pages shown on each development page, as (page, caption). `./build.sh render`
 # re-exports them from the PDFs into assets/projects/<slug>/; a normal build only reads them.
 MEDIA = {
@@ -348,7 +360,11 @@ def page(card, cards, units, head, header, footer):
     wa = 'https://wa.me/2348078963703?text=' + quote(f"Hello GREY Development, I'd like to enquire about {name}.")
     brochure = '/' + card['brochure'] if card['brochure'] else ''
     title = f'{name} — {card["loc"]} | GREY Development Limited'
-    desc = card['desc']
+    desc = card['desc']                                   # visible intro
+    status = STATUS[card['status']] + (f', {card["stage_label"].lower()}' if card['stage_label'] else '')
+    sdesc = f'{SEARCH_DESC[slug]} {status}.'               # search and link previews
+    assert len(sdesc) <= 160, (slug, len(sdesc))
+    og_w, og_h = img_size(ROOT / re.sub(r'\.webp$', '.jpg', cover).lstrip('/'))
     n = [0]
     def num(label):
         n[0] += 1
@@ -425,7 +441,7 @@ def page(card, cards, units, head, header, footer):
     ld = json.dumps({
         '@context': 'https://schema.org',
         '@graph': [
-            {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': desc,
+            {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': sdesc,
              'primaryImageOfPage': SITE + re.sub(r'\.webp$', '.jpg', cover), 'isPartOf': {'@id': SITE + '/#org'}},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
@@ -440,15 +456,18 @@ def page(card, cards, units, head, header, footer):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{e(title)}</title>
-  <meta name="description" content="{e(desc)}" />
+  <meta name="description" content="{e(sdesc)}" />
   <meta property="og:title" content="{e(name)} — {e(card['loc'])}" />
-  <meta property="og:description" content="{e(desc)}" />
+  <meta property="og:description" content="{e(sdesc)}" />
   <meta property="og:image" content="{SITE}{re.sub(r'\.webp$', '.jpg', cover)}" />
+  <meta property="og:image:width" content="{og_w}" />
+  <meta property="og:image:height" content="{og_h}" />
   <meta property="og:url" content="{url}" />
+  <meta property="og:locale" content="en_NG" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="GREY Development Limited" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#18191B" />
+  <meta name="theme-color" content="#1B1A18" />
   <link rel="canonical" href="{url}" />
   <script type="application/ld+json">
 {ld}
@@ -563,11 +582,14 @@ def shell(title, desc, url, body, head, header, footer, ld, body_class='', noind
   <meta property="og:title" content="{e(title)}" />
   <meta property="og:description" content="{e(desc)}" />
   <meta property="og:image" content="{SITE}/assets/og-home.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:url" content="{url}" />
+  <meta property="og:locale" content="en_NG" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="GREY Development Limited" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#18191B" />
+  <meta name="theme-color" content="#1B1A18" />
   {'<meta name="robots" content="noindex" />' if noindex else f'<link rel="canonical" href="{url}" />'}
   <script type="application/ld+json">
 {ld}
@@ -664,7 +686,7 @@ def main():
     src = new
     cards, units = parse_cards(src), parse_units(src)
 
-    icon = re.search(r'  <link rel="icon"[^\n]*\n', src).group(0)
+    icon = re.search(r'(?:  <link rel="(?:icon|apple-touch-icon)"[^\n]*\n)+', src).group(0)
     style = between(src, '  <style>', '</style>')
     assert 'url(assets' not in style
     css = re.search(r'<link rel="stylesheet" href="assets/tailwind\.css[^"]*" />', src).group(0)
@@ -685,8 +707,8 @@ def main():
     fill = {'{{PHOTO}}': about_photo(cards)}
     pages = {
         'about': ('About GREY | GREY Development Limited',
-                  'GREY Development Limited: one accountable team for real estate, construction, project and facility management in Abuja and Kaduna.',
-                  'About us'),
+                  'GREY Development Limited is a property developer and building contractor in Abuja and Kaduna. One team designs, builds, sells and manages each development.',
+                  'About'),
         'privacy': ('Privacy notice | GREY Development Limited',
                     'How GREY Development Limited handles the personal information you send through this website.',
                     'Privacy'),
@@ -694,7 +716,7 @@ def main():
                 'The page you were looking for is not here. Find GREY developments, About, Invest or Enquire.',
                 'Page not found'),
         'invest': ('Invest with GREY | GREY Development Limited',
-                   'Investing with GREY: how we hold an interest in what we build, the due diligence to do before you commit, and common questions on pricing and payment.',
+                   'Investing with GREY Development Limited: why we keep an interest in what we build, the checks to make before you commit, and answers on pricing and payment.',
                    'Invest'),
     }
     for slug, (title, desc, crumb) in pages.items():
