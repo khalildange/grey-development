@@ -139,3 +139,15 @@ sips -s format jpeg -s formatOptions 82 --resampleWidth 1400 \
 ## Deploy (GitHub Pages)
 Publishes from `main`, root folder. `.nojekyll` is included so files are served
 as-is. A push is live in roughly a minute.
+
+## Copyright and licences
+
+The website's content — text, photographs, renders, floor plans, brochures, the
+GREY logo and wordmark — is © GREY Development Limited. All rights reserved.
+This repository is public only so GitHub Pages can publish the site. Being
+public does not license anyone to copy or reuse the content or the code.
+
+Third-party software used by the site, with the notices its licences require,
+is listed in [`assets/third-party-licenses.txt`](assets/third-party-licenses.txt)
+(Tailwind CSS, its Preflight base styles, Heroicons). `build.sh` keeps Tailwind's
+licence line at the top of the minified stylesheet.
