@@ -163,8 +163,16 @@ PAGE_SCRIPT = r'''  <script>
       const els = document.querySelectorAll('.reveal');
       if (!reduce && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries) => {
-          entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
-        }, { threshold: 0.12 });
+          let k = 0;
+          entries.forEach(en => {
+            if (!en.isIntersecting) return;
+            const el = en.target;
+            if (!el.dataset.delay) el.style.transitionDelay = (Math.min(k++, 5) * 70) + 'ms';
+            el.classList.add('is-visible'); io.unobserve(el);
+            // once it has arrived, hover and state changes run without the reveal delay
+            setTimeout(() => { el.style.transitionDelay = '0ms'; }, 1500);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
         els.forEach(el => io.observe(el));
       } else {
         els.forEach(el => el.classList.add('is-visible'));
