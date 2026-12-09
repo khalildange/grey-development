@@ -82,8 +82,12 @@ MEDIA = {
 }
 
 e = html.escape
-ARROW = ('<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-         'stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
+# One icon system with the home page: thin stroke, round joins; internal links get a
+# right arrow that nudges 4px, external files and maps the diagonal arrow.
+_ICO = ('<svg class="ico ico-14 {cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>')
+ARROW = _ICO.format(cls='nudge-r', d='<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>')
+ARROW_UR = _ICO.format(cls='nudge-ur', d='<path d="M7 7h10v10"/><path d="M7 17 17 7"/>')
 
 
 PAGE_SCRIPT = r'''  <script>
@@ -285,7 +289,8 @@ def parse_cards(src):
             'stage_label': html.unescape(g(r'data-stage-label="([^"]*)"')),
             'media': g(r'data-media="([^"]*)"'),
             'cover': g(r'<img src="([^"]*)"'), 'alt': html.unescape(g(r'alt="([^"]*)"')),
-            'loc': html.unescape(g(r'text-slate mt-2">(.*?)</p>')),
+            # The location line carries an icon; keep only its text.
+            'loc': html.unescape(re.sub(r'<[^>]+>', '', g(r'text-slate mt-2">(.*?)</p>'))).strip(),
             'desc': html.unescape(g(r'<p class="text-body text-sm mt-3[^>]*>(.*?)</p>')),
             'brochure': g(r'href="(assets/brochures/[^"]*)"'),
             'unit': html.unescape(g(r'data-unit="([^"]*)"')),
@@ -444,7 +449,7 @@ def page(card, cards, units, head, header, footer):
         f'<span class="mono text-[10px] uppercase tracking-[0.18em] text-muted sm:shrink-0">{e(c["loc"])} &middot; {e(STATUS[c["status"]])}</span></a>'
         for c in cards if c['slug'] != slug)
 
-    brochure_btn = (f'<a href="{brochure}" target="_blank" rel="noopener" class="btn btn-invert-secondary inline-flex items-center gap-2 px-6 py-3 text-sm">Brochure (PDF) {ARROW}</a>'
+    brochure_btn = (f'<a href="{brochure}" target="_blank" rel="noopener" class="btn btn-invert-secondary inline-flex items-center gap-2 px-6 py-3 text-sm">Brochure (PDF) {ARROW_UR}</a>'
                     if brochure else '')
     ld = json.dumps({
         '@context': 'https://schema.org',
@@ -561,9 +566,9 @@ def page(card, cards, units, head, header, footer):
 {footer}
 
   <dialog id="lb" class="lb" aria-label="Image viewer">
-    <button type="button" class="x" data-lb-close aria-label="Close viewer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    <button type="button" class="prev" data-lb-step="-1" aria-label="Previous image"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-    <button type="button" class="next" data-lb-step="1" aria-label="Next image"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button type="button" class="x" data-lb-close aria-label="Close viewer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button type="button" class="prev" data-lb-step="-1" aria-label="Previous image"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="next" data-lb-step="1" aria-label="Next image"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <figure><img id="lbImg" alt="" /><figcaption><span id="lbCap"></span><span class="n" id="lbN"></span></figcaption></figure>
   </dialog>
 
