@@ -13,4 +13,9 @@ H=$(shasum -a 256 assets/tailwind.css | cut -c1-8)
 for f in index.html developments/*/index.html about/index.html invest/index.html privacy/index.html 404.html; do
   sed -i '' -E "s#(assets/tailwind\.css)(\?v=[0-9a-f]+)?\"#\1?v=$H\"#" "$f"
 done
+# The same for the development pages' own stylesheet and script.
+for a in project.css project.js; do
+  V=$(shasum -a 256 "assets/$a" | cut -c1-8)
+  sed -i '' -E "s#(assets/$a)(\?v=[0-9a-f]+)?\"#\1?v=$V\"#" developments/*/index.html
+done
 echo "css -> $H"

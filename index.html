@@ -146,7 +146,7 @@
        Voice: lead with the fact, British spelling, GREY in capitals, renders captioned.
   -->
 
-  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});</script>
+  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});v.updateCallbackDone.catch(function(){});}});</script>
   <!-- FONTS:start -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -503,47 +503,29 @@
     /* ============ 10. DIALOGS ============ */
     dialog { color:var(--fg); }
     .sheet { border:0; padding:0; margin:0; max-width:none; max-height:none; background:var(--bg); overflow:hidden; }
-    .sheet::backdrop, .lb::backdrop { background:rgba(17,18,17,.72); animation:fadeIn var(--d-base) var(--ease-std) both; }
-    .lb::backdrop { background:rgba(17,18,17,.96); }
+    .sheet::backdrop { background:rgba(17,18,17,.72); animation:fadeIn var(--d-base) var(--ease-std) both; }
     .sheet[open] { display:flex; flex-direction:column; }
-    .sheet--right { position:fixed; inset:0 0 0 auto; width:min(60rem, 100vw); height:100dvh; }
-    .sheet--right[open] { animation:sheetIn 560ms var(--ease-out) both; }
     .sheet--center { position:fixed; inset:0; margin:auto; width:min(68rem, calc(100vw - 2rem)); height:min(90dvh, calc(100dvh - 2rem)); border-radius:var(--r); }
     .sheet--center[open] { animation:riseIn 480ms var(--ease-out) both; }
     @media (max-width:767px) { .sheet--center { width:100vw; height:100dvh; } }
     .sheet.is-closing { animation:sheetOut 200ms var(--ease-std) both; }
     .sheet.is-closing::backdrop { opacity:0; transition:opacity 200ms; }
-    @keyframes sheetIn { from { transform:translateX(3rem); opacity:0; } }
     @keyframes sheetOut { to { opacity:0; } }
     @keyframes riseIn { from { opacity:0; transform:translateY(12px); } }
     @keyframes fadeIn { from { opacity:0; } }
     .sheet-head { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:1.25rem clamp(1.25rem, 3vw, 2.5rem); border-bottom:1px solid var(--line); }
     .sheet-body { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem); }
     .sheet-foot { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding:1rem clamp(1.25rem, 3vw, 2.5rem); border-top:1px solid var(--line); }
-    .sheet-tabs { padding:0 clamp(1.25rem, 3vw, 2.5rem); border-bottom:1px solid var(--line); }
     @media (max-width:479px) { .sheet-foot .btn { flex:1 1 40%; padding-inline:.75rem; } .sheet-foot .btn-primary { flex-basis:100%; } }
     .ticks li { display:flex; gap:.9rem; font-size:.9375rem; line-height:1.6; color:var(--fg-2); }
     .ticks li::before { content:""; flex:none; width:.75rem; height:1px; margin-top:.8em; background:var(--accent); }
     .uspec { display:flex; justify-content:space-between; gap:1rem; padding:.65rem 0; border-bottom:1px solid var(--line); font-size:.875rem; line-height:1.5; }
     .uspec dt { color:var(--fg-2); } .uspec dd { font-family:var(--f-mono); font-size:.8125rem; color:var(--fg); text-align:right; white-space:nowrap; }
-    .floor-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; padding-bottom:.6rem; border-bottom:1px solid var(--line-2); }
     .note { font-size:.8125rem; line-height:1.65; color:var(--fg-3); }
-
-    /* Image viewer (development pages) */
-    .lb { border:0; padding:0; margin:0; width:100vw; height:100dvh; max-width:none; max-height:none; background:transparent; overflow:hidden; }
-    .lb[open] { animation:fadeIn var(--d-base) var(--ease-std) both; }
-    .lb figure { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.25rem; padding:4.5rem 5.5rem 1.5rem; }
-    .lb img { max-width:100%; max-height:calc(100dvh - 9rem); width:auto; height:auto; object-fit:contain; }
-    .lb figcaption { display:flex; gap:1.5rem; font-family:var(--f-mono); font-size:.75rem; color:var(--ink-light); } .lb .n { color:var(--ink-light-2); }
-    .lb button { position:absolute; display:grid; place-items:center; width:2.75rem; height:2.75rem; border:1px solid var(--line-2); border-radius:var(--r); background:rgba(17,18,17,.7); color:var(--ink-light); cursor:pointer; transition:border-color var(--d-fast), color var(--d-fast); }
-    .lb button:hover { border-color:var(--bronze-lt); color:var(--bronze-lt); }
-    .lb .x { top:1rem; right:1rem; } .lb .prev { left:1rem; top:calc(50% - 1.375rem); } .lb .next { right:1rem; top:calc(50% - 1.375rem); }
-    @media (max-width:640px) { .lb figure { padding:4.5rem 1rem 5rem; } .lb .prev, .lb .next { top:auto; bottom:1rem; } }
 
     /* ============ 11. SUBPAGES ============ */
     .gal { display:block; overflow:hidden; border-radius:var(--r); }
     .gal img { transition:transform 700ms ease-out; }
-    .crumb a:hover { color:var(--accent-text); }
     .share a, .share button { display:inline-flex; align-items:center; min-height:2.75rem; padding:0; background:none; border:0; cursor:pointer; font:inherit; letter-spacing:inherit; text-transform:inherit; color:var(--fg);
       text-decoration:underline; text-decoration-color:var(--line-2); text-underline-offset:.35em; }
     .share a:hover, .share button:hover { text-decoration-color:var(--accent); }
@@ -603,7 +585,7 @@
   </style>
 
   <!-- After the styles above on purpose: utilities win ties against the component classes. -->
-  <link rel="stylesheet" href="assets/tailwind.css?v=9e6640c5" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=5c866c7f" />
 </head>
 
 <body>
@@ -718,9 +700,9 @@
         </div>
 
         <div id="projectGrid" class="grid-cards">
-
+          <!-- CARDS:start (written by build_pages.py from src/data/developments.ts) -->
           <!-- The Eden II -->
-          <article class="card reveal is-wide" data-status="selling" data-location="katampe" data-stage="2" data-updated="APR 2027" data-unit="The Eden II">
+          <article class="card reveal is-wide" data-status="selling" data-location="katampe" data-stage="2" data-updated="APR 2027">
             <div class="card-media" data-media="impression">
               <img src="assets/projects/view-eden-ii-1100.webp" srcset="assets/projects/view-eden-ii-1100.webp 1100w, assets/projects/view-eden-ii-2000.webp 2000w" sizes="(min-width:768px) 58vw, 92vw" width="1100" height="622" alt="The Eden II — front elevation of the terrace homes, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" />
               <span class="badge"><i aria-hidden="true"></i>Now Selling</span>
@@ -728,7 +710,7 @@
             <div class="card-body">
               <div>
                 <h3 class="card-title display h-item">The Eden II</h3>
-                <p class="card-spec"><span class="card-loc">Katampe, Abuja</span> &middot; 4-bed terrace &middot; 280&nbsp;m&sup2; &middot; flats</p>
+                <p class="card-spec"><span class="card-loc">Katampe, Abuja</span> &middot; 4-bed terrace &middot; 280 m² &middot; flats</p>
               </div>
               <p class="card-desc">A contemporary residential development continuing the EDEN line — refined living, built to the GREY standard.</p>
               <div class="tl">
@@ -743,7 +725,7 @@
           </article>
 
           <!-- Shafa's Residences -->
-          <article class="card reveal" data-status="selling" data-location="katampe" data-stage="3" data-updated="FEB 2027" data-unit="Shafa's Residences">
+          <article class="card reveal" data-status="selling" data-location="katampe" data-stage="3" data-updated="FEB 2027">
             <div class="card-media" data-media="impression">
               <img src="assets/projects/view-shafas-1100.webp" srcset="assets/projects/view-shafas-1100.webp 1100w, assets/projects/view-shafas-2000.webp 2000w" sizes="(min-width:768px) 46vw, 92vw" width="1100" height="622" alt="Shafa's Residences — the terraces, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" />
               <span class="badge"><i aria-hidden="true"></i>Now Selling</span>
@@ -751,7 +733,7 @@
             <div class="card-body">
               <div>
                 <h3 class="card-title display h-item">Shafa's Residences</h3>
-                <p class="card-spec"><span class="card-loc">Katampe, Abuja</span> &middot; 4-bed terrace &asymp;267&nbsp;m&sup2; &middot; 3-bed flat &asymp;169&nbsp;m&sup2;</p>
+                <p class="card-spec"><span class="card-loc">Katampe, Abuja</span> &middot; 4-bed terrace ≈267 m² &middot; 3-bed flat ≈169 m²</p>
               </div>
               <p class="card-desc">An exclusive residential development of considered terraces and flats, minutes from Maitama.</p>
               <div class="tl">
@@ -766,7 +748,7 @@
           </article>
 
           <!-- Amrah's Villas -->
-          <article class="card reveal" data-status="selling" data-location="katampe" data-stage="2" data-updated="OCT 2026" data-unit="Amrah's Villas">
+          <article class="card reveal" data-status="selling" data-location="katampe" data-stage="2" data-updated="OCT 2026">
             <div class="card-media" data-media="impression">
               <img src="assets/projects/view-amrahs-villas-1100.webp" srcset="assets/projects/view-amrahs-villas-1100.webp 1100w, assets/projects/view-amrahs-villas-2000.webp 2000w" sizes="(min-width:768px) 46vw, 92vw" width="1100" height="622" alt="Amrah's Villas — front elevation of the semi-detached duplexes, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" />
               <span class="badge"><i aria-hidden="true"></i>Now Selling</span>
@@ -789,7 +771,7 @@
           </article>
 
           <!-- Grey Oasis -->
-          <article class="card reveal" data-status="coming" data-location="kaduna" data-stage="0" data-updated="PLANNING" data-unit="Grey Oasis">
+          <article class="card reveal" data-status="coming" data-location="kaduna" data-stage="0" data-updated="PLANNING">
             <div class="card-media" data-media="impression">
               <img src="assets/projects/hero-grey-oasis-1100.webp" srcset="assets/projects/hero-grey-oasis-1100.webp 1100w, assets/projects/hero-grey-oasis-2000.webp 2000w" sizes="(min-width:768px) 46vw, 92vw" width="1100" height="572" alt="Grey Oasis — luxury townhouses at night, Unguwan Rimi GRA, Kaduna. Artist's impression." loading="lazy" decoding="async" />
               <span class="badge badge--quiet"><i aria-hidden="true"></i>Coming Soon</span>
@@ -835,7 +817,7 @@
           </article>
 
           <!-- Eden I -->
-          <article class="card reveal is-wide" data-status="completed" data-location="katampe" data-stage="5" data-updated="COMPLETE" data-unit="Eden I">
+          <article class="card reveal is-wide" data-status="completed" data-location="katampe" data-stage="5" data-updated="COMPLETE">
             <div class="card-media" data-media="impression">
               <img src="assets/projects/view-eden-i-1100.webp" srcset="assets/projects/view-eden-i-1100.webp 1100w, assets/projects/view-eden-i-2000.webp 2000w" sizes="(min-width:768px) 58vw, 92vw" width="1100" height="622" alt="Eden I — the terrace homes seen from the estate road, Katampe, Abuja. Artist's impression." loading="lazy" decoding="async" />
               <span class="badge badge--quiet"><i aria-hidden="true"></i>Completed</span>
@@ -843,7 +825,7 @@
             <div class="card-body">
               <div>
                 <h3 class="card-title display h-item">Eden I</h3>
-                <p class="card-spec"><span class="card-loc">Katampe, Abuja</span> &middot; 4-bed townhome &middot; 360&nbsp;m&sup2;</p>
+                <p class="card-spec"><span class="card-loc">Katampe, Abuja</span> &middot; 4-bed townhome &middot; 360 m²</p>
               </div>
               <p class="card-desc">The first in the EDEN line — a collection of four-bedroom townhomes delivered to the GREY standard.</p>
               <div class="tl">
@@ -856,7 +838,7 @@
               </div>
             </div>
           </article>
-
+          <!-- CARDS:end -->
         </div>
 
         <div id="projEmpty" class="proj-empty">
@@ -1053,24 +1035,6 @@
     </div>
   </footer>
 
-  <!-- ============ UNITS & PLANS DRAWER ============ -->
-  <dialog id="unitModal" class="sheet sheet--right" aria-labelledby="unitTitle">
-    <div class="sheet-head">
-      <div class="min-w-0">
-        <p class="eyebrow">Units &amp; plans</p>
-        <h2 id="unitTitle" class="display h-sub truncate" tabindex="-1">&mdash;</h2>
-      </div>
-      <button type="button" data-close class="iconbtn" aria-label="Close units and plans"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-    </div>
-    <div id="unitTabs" class="sheet-tabs tabs" role="tablist" aria-label="Unit types"></div>
-    <div id="unitBody" class="sheet-body" role="tabpanel" aria-labelledby="unitTitle" tabindex="0"></div>
-    <div class="sheet-foot">
-      <a id="unitEnquire" href="#contact" class="btn btn-primary">Enquire</a>
-      <a id="unitPage" href="#" class="btn btn-secondary">View full page <svg class="ico nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <a id="unitBrochure" href="#" class="brochure-trigger btn">Brochure <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
-    </div>
-  </dialog>
-
   <!-- ============ BROCHURE PREVIEW ============ -->
   <dialog id="brochureModal" class="sheet sheet--center" aria-labelledby="brochureTitle">
     <div class="sheet-head">
@@ -1219,8 +1183,8 @@
     };
     form.querySelectorAll('input[name=intent]').forEach(r => r.addEventListener('change', syncProject));
 
-    // Other pages link here as /?interest=<topic or development>#contact, and the drawer and
-    // brochure pass a development name: either way, select the matching intent and project.
+    // Other pages link here as /?interest=<topic or development>#contact, and the brochure
+    // preview passes a development name: either way, select the matching intent and project.
     const preselect = (want) => {
       const w = (want || '').trim().toLowerCase();
       if (!w) return;
@@ -1373,520 +1337,8 @@
       set(50);
     })();
 
-    // ---------- Units & plans ----------
-    // Specs transcribed from the development brochures in /assets/brochures.
-    // Eden II room areas are the published sheet schedules (A-01..A-04);
-    // Shafa's areas are the brochure's own summed room-schedule figures.
-    const UNIT_DATA = {
-      "The Eden II": {
-        brochure: 'assets/brochures/eden-ii-brochure.pdf',
-        meta: 'Katampe District, Abuja — Iduriaseobo Igba Ave',
-        price: 'Price available on request',
-        features: ['Standby generator','CCTV surveillance & security','Central gas system','Home automation','Intercom','Fibre-optic connectivity','24/7 security personnel','Central power & water','Managed common areas','Green area for relaxation','Gym'],
-        travel: [['Minister’s Hill','3 min'],['Maitama District','5 min']],
-        plan: ['18-month payment plan', [['Upon subscription','40%'],['After 6 months','20%'],['After 9 months','20%'],['After 18 months','20%']]],
-        types: [
-          { name: '4-Bed Terrace', size: '280 m² total area',
-            summary: 'Four spacious bedrooms, all en-suite, over three floors, with two living rooms, a lounge and a servant’s quarters.',
-            highlights: ['4 bedrooms, all en-suite','2 living rooms and a lounge','Servant’s quarters','Gym and green relaxation area on the estate'],
-            floors: [
-              { name: 'Ground Floor', note: 'Brochure p. 8', rooms: [['Living & Dining','42 m²'],['Kitchen','14 m²'],['BQ','7 m²'],['Visitor’s Toilet','3 m²'],['Bath / WC','2 m²'],['Store','2 m²']] },
-              { name: 'First Floor', note: 'Brochure p. 9', rooms: [['Mini Lounge','32 m²'],['Bedroom','19 m²'],['Bedroom','16 m²'],['Bath / WC','9 m²'],['Closet','8 m²'],['Bath / WC','6 m²'],['Balcony','4 m²']] },
-              { name: 'Second Floor', note: 'Brochure p. 10', rooms: [['Master’s Suite','30 m²'],['Bedroom','21 m²'],['Stairhall','13 m²'],['Closet','11 m²'],['Bath / WC','8 m²'],['Balcony','4 m²'],['Safe','1 m²']] }
-            ] },
-          { name: 'Block of Flats', size: 'Flats within the estate',
-            summary: 'A block of flats within the estate, sharing the same amenities, security and management.',
-            highlights: ['Own living & dining area, kitchen and balcony','Shared lobby and stairhall'],
-            floors: [ { name: 'Per flat', note: 'Brochure p. 11', rooms: [['Living & Dining','47–65 m²'],['Bedrooms','17–26 m²'],['Kitchen','12 m²'],['Shared Stairhall','20 m²']] } ] }
-        ]
-      },
-      "Shafa's Residences": {
-        brochure: 'assets/brochures/shafas-residences-brochure.pdf',
-        meta: 'Katampe District, Abuja — 5 min Maitama, 10 min CBD',
-        price: 'Price on request',
-        features: ['Standby generator','CCTV surveillance & security','Central gas system','Home automation','Intercom','Fibre-optic connectivity','Round-the-clock professional security','Centralised power & water supply','Managed shared spaces'],
-        travel: [['Maitama District','5 min'],['Central Business District','10 min']],
-        types: [
-          { name: '4-Bed Terrace', size: '≈267 m² / ≈2,874 sq ft',
-            summary: 'Four bedrooms plus BQ and ante room, arranged over ground, first and second floors.',
-            highlights: ['4 bedrooms, each with its own bath','Private balconies','Lounge on each upper floor','BQ & visitor’s toilet'],
-            floors: [
-              { name: 'Ground Floor', note: 'Brochure p. 8', rooms: [['Living & Dining','37 m²'],['BQ','11 m²'],['Kitchen','11 m²'],['Ante Room','11 m²'],['Stairhall','8 m²'],['WC','2 m²'],['Visitor’s Toilet','2 m²']] },
-              { name: 'First Floor', note: 'Brochure p. 9', rooms: [['Bedroom','37 m²'],['Bedroom','23 m²'],['Stairhall / Lounge','20 m²'],['Bath / WC','5 m²'],['Bath / WC','5 m²'],['Balcony','3 m²']] },
-              { name: 'Second Floor', note: 'Brochure p. 10', rooms: [['Master Bedroom','37 m²'],['Bedroom','23 m²'],['Stairhall','11 m²'],['Lounge','8 m²'],['Bath / WC','5 m²'],['Bath / WC','5 m²'],['Balcony','3 m²']] }
-            ] },
-          { name: '3-Bed Flat', size: '≈169 m² / ≈1,819 sq ft',
-            summary: 'Three-bedroom single-level flat, repeated from ground to second floor, with a lounge and a visitor’s toilet off the entrance.',
-            highlights: ['3 bedrooms, each with its own bath','42 m² living & dining area','Separate lounge','Store, entrance lobby & visitor’s toilet'],
-            floors: [ { name: 'Per flat', note: 'Brochure p. 11', rooms: [['Living & Dining','42 m²'],['Bedroom','24 m²'],['Lounge','23 m²'],['Bedroom','22 m²'],['Bedroom','18 m²'],['Kitchen','13 m²'],['Stairhall','13 m²'],['Bath / WC (×3)','3 m² each'],['Entrance','2 m²'],['Visitor’s Toilet','2 m²'],['Store','1 m²']] } ] }
-        ]
-      },
-      "Amrah's Villas": {
-        "brochure": "assets/brochures/amrahs-villas-brochure.pdf",
-        "meta": "Katampe, Abuja — 3 min Maitama, 5 min CBD",
-        "price": "Price on request",
-        "features": [
-          "Standby generator",
-          "CCTV surveillance & security",
-          "Central gas system",
-          "Home automation",
-          "Intercom",
-          "Fibre-optic connectivity",
-          "24/7 security personnel",
-          "Central power & water",
-          "Managed common areas"
-        ],
-        "travel": [
-          [
-            "Maitama District",
-            "3 min"
-          ],
-          [
-            "Central Business District",
-            "5 min"
-          ]
-        ],
-        "plan": [
-          "12-month payment plan",
-          [
-            [
-              "Upon subscription",
-              "40%"
-            ],
-            [
-              "After 6 months",
-              "30%"
-            ],
-            [
-              "After 9 months",
-              "30%"
-            ]
-          ]
-        ],
-        "types": [
-          {
-            "name": "4-Bed Semi-Detached Duplex",
-            "size": "4 bedrooms over two upper floors",
-            "summary": "A semi-detached duplex with a master and a madam’s bedroom on each of the two upper floors.",
-            "highlights": [
-              "Master bedroom with walk-in closet on each upper floor",
-              "Madam’s bedroom on each upper floor",
-              "Living room, ante-room & kitchen",
-              "BQ and store"
-            ],
-            "floors": [
-              {
-                "name": "Ground Floor",
-                "note": "Brochure p. 7",
-                "rooms": [
-                  [
-                    "Living Room",
-                    "44 m²"
-                  ],
-                  [
-                    "Kitchen",
-                    "17 m²"
-                  ],
-                  [
-                    "Ante-room",
-                    "11 m²"
-                  ],
-                  [
-                    "BQ",
-                    "8 m²"
-                  ],
-                  [
-                    "Store",
-                    "2 m²"
-                  ]
-                ]
-              },
-              {
-                "name": "First Floor",
-                "note": "Brochure p. 8",
-                "rooms": [
-                  [
-                    "Master Bedroom",
-                    "34 m²"
-                  ],
-                  [
-                    "Madam’s Bedroom",
-                    "22 m²"
-                  ],
-                  [
-                    "Walk-in Closet",
-                    "19 m²"
-                  ],
-                  [
-                    "Master Balcony",
-                    "16 m²"
-                  ],
-                  [
-                    "W/C (master)",
-                    "10 m²"
-                  ],
-                  [
-                    "W/C",
-                    "6 m²"
-                  ],
-                  [
-                    "Balcony",
-                    "5 m²"
-                  ]
-                ]
-              },
-              {
-                "name": "Pent Floor",
-                "note": "Brochure p. 9",
-                "rooms": [
-                  [
-                    "Master Bedroom",
-                    "34 m²"
-                  ],
-                  [
-                    "Madam’s Bedroom",
-                    "22 m²"
-                  ],
-                  [
-                    "Walk-in Closet",
-                    "19 m²"
-                  ],
-                  [
-                    "Master Balcony",
-                    "16 m²"
-                  ],
-                  [
-                    "W/C (master)",
-                    "10 m²"
-                  ],
-                  [
-                    "W/C",
-                    "6 m²"
-                  ],
-                  [
-                    "Balcony",
-                    "5 m²"
-                  ]
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "Eden I": {
-        "brochure": "assets/brochures/eden-i-brochure.pdf",
-        "meta": "Katampe, Abuja — 3 min Minister’s Hill, 5 min Maitama",
-        "price": "Price on request",
-        "features": [
-          "Standby generator",
-          "CCTV surveillance & security",
-          "Central gas system",
-          "Home automation",
-          "Intercom",
-          "Fibre-optic connectivity",
-          "24/7 security personnel",
-          "Central power & water",
-          "Managed common areas",
-          "Green area for relaxation",
-          "Gym"
-        ],
-        "travel": [
-          [
-            "Minister’s Hill",
-            "3 min"
-          ],
-          [
-            "Maitama District",
-            "5 min"
-          ]
-        ],
-        "plan": [
-          "12-month payment plan",
-          [
-            [
-              "Upon subscription",
-              "50%"
-            ],
-            [
-              "After 6 months",
-              "20%"
-            ],
-            [
-              "After 9 months",
-              "20%"
-            ],
-            [
-              "After 12 months",
-              "10%"
-            ]
-          ]
-        ],
-        "types": [
-          {
-            "name": "4-Bed Townhome",
-            "size": "360 m² total area",
-            "summary": "Four spacious bedrooms, all en-suite, over three floors, with two living rooms, a lounge and a servant’s quarters.",
-            "highlights": [
-              "4 bedrooms, all en-suite",
-              "2 living rooms and a lounge",
-              "Master’s suite with closet",
-              "Servant’s quarters"
-            ],
-            "floors": [
-              {
-                "name": "Ground Floor",
-                "note": "Brochure p. 8",
-                "rooms": [
-                  [
-                    "Living Room",
-                    "47 m²"
-                  ],
-                  [
-                    "Kitchen",
-                    "12 m²"
-                  ],
-                  [
-                    "BQ",
-                    "8 m²"
-                  ],
-                  [
-                    "Courtyard",
-                    "6 m²"
-                  ],
-                  [
-                    "Visitor’s Toilet",
-                    "3 m²"
-                  ],
-                  [
-                    "Store",
-                    "2 m²"
-                  ],
-                  [
-                    "Bath / WC",
-                    "2 m²"
-                  ]
-                ]
-              },
-              {
-                "name": "First Floor",
-                "note": "Brochure p. 9",
-                "rooms": [
-                  [
-                    "Family Living Room",
-                    "24 m²"
-                  ],
-                  [
-                    "Mini Lounge",
-                    "24 m²"
-                  ],
-                  [
-                    "Bedroom",
-                    "20 m²"
-                  ],
-                  [
-                    "Bedroom",
-                    "19 m²"
-                  ],
-                  [
-                    "Courtyard",
-                    "6 m²"
-                  ],
-                  [
-                    "Balcony",
-                    "6 m²"
-                  ],
-                  [
-                    "Bath / WC",
-                    "5 m²"
-                  ],
-                  [
-                    "Bath / WC",
-                    "5 m²"
-                  ]
-                ]
-              },
-              {
-                "name": "Second Floor",
-                "note": "Brochure p. 10",
-                "rooms": [
-                  [
-                    "Master’s Suite",
-                    "37 m²"
-                  ],
-                  [
-                    "Bedroom",
-                    "19 m²"
-                  ],
-                  [
-                    "Stairhall",
-                    "14 m²"
-                  ],
-                  [
-                    "Closet",
-                    "11 m²"
-                  ],
-                  [
-                    "Bath / WC",
-                    "9 m²"
-                  ],
-                  [
-                    "Courtyard",
-                    "6 m²"
-                  ],
-                  [
-                    "Balcony",
-                    "6 m²"
-                  ],
-                  [
-                    "Bath / WC",
-                    "5 m²"
-                  ],
-                  [
-                    "Safe",
-                    "1 m²"
-                  ]
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "Grey Oasis": {
-        "brochure": "assets/brochures/grey-oasis-brochure.pdf",
-        "meta": "Gobir Road, Unguwan Rimi GRA, Kaduna",
-        "price": "Price on request",
-        "features": [
-          "Private, secure gated estate",
-          "Landscaped green spaces",
-          "Ample parking",
-          "Wide internal driveways"
-        ],
-        "travel": [
-          [
-            "Kaduna Polo Club",
-            "8 min · 3.1 km"
-          ],
-          [
-            "Ahmadu Bello Way",
-            "6 min · 6.5 km"
-          ],
-          [
-            "Murtala Square",
-            "10 min · 5.3 km"
-          ],
-          [
-            "Train station",
-            "12 min · 7.6 km"
-          ],
-          [
-            "Kaduna Airport",
-            "20 min · 23.8 km"
-          ]
-        ],
-        "plan": [
-          "Staged payment plan",
-          [
-            [
-              "Initial deposit",
-              "50%"
-            ],
-            [
-              "After 6 months",
-              "20%"
-            ],
-            [
-              "After 12 months",
-              "20%"
-            ],
-            [
-              "After 18 months",
-              "10%"
-            ]
-          ]
-        ],
-        "types": [
-          {
-            "name": "4-Bed Townhouse",
-            "size": "4 bedrooms over two floors",
-            "summary": "A modern townhouse with a ground-floor bedroom, three bedrooms and a family living room upstairs.",
-            "highlights": [
-              "Master bedroom with its own bathroom",
-              "Ground-floor bedroom",
-              "Family living room on the first floor",
-              "Parking for 3 cars"
-            ],
-            "floors": [
-              {
-                "name": "Ground Floor",
-                "note": "Brochure p. 7",
-                "rooms": [
-                  [
-                    "Living Room",
-                    "46 m²"
-                  ],
-                  [
-                    "Kitchen",
-                    "15 m²"
-                  ],
-                  [
-                    "Bedroom 1",
-                    "12 m²"
-                  ],
-                  [
-                    "Visitor Toilet",
-                    "3 m²"
-                  ],
-                  [
-                    "W/C",
-                    "2 m²"
-                  ],
-                  [
-                    "Store",
-                    "2 m²"
-                  ],
-                  [
-                    "Parking",
-                    "3 cars"
-                  ]
-                ]
-              },
-              {
-                "name": "First Floor",
-                "note": "Brochure p. 8",
-                "rooms": [
-                  [
-                    "Master Bedroom",
-                    "27 m²"
-                  ],
-                  [
-                    "Bedroom 2",
-                    "16 m²"
-                  ],
-                  [
-                    "Bedroom 3",
-                    "16 m²"
-                  ],
-                  [
-                    "Family Living Room",
-                    "16 m²"
-                  ],
-                  [
-                    "Master Bathroom",
-                    "7 m²"
-                  ],
-                  [
-                    "W/C (×2)",
-                    "3 m² each"
-                  ]
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    };
-
-    // Both overlays are native <dialog>s: the browser traps focus, makes the page behind inert,
+    // ---------- Dialog ----------
+    // The brochure preview is a native <dialog>: the browser traps focus, makes the page behind inert,
     // closes on Escape and returns focus to whatever opened them.
     const dialogs = {
       open(d) { d.classList.remove('is-closing'); if (!d.open) d.showModal(); },
@@ -1899,80 +1351,6 @@
     document.querySelectorAll('dialog.sheet').forEach(d => {
       d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) dialogs.close(d); });
     });
-
-    (() => {
-      const modal = document.getElementById('unitModal');
-      const titleEl = document.getElementById('unitTitle');
-      const tabsEl = document.getElementById('unitTabs');
-      const bodyEl = document.getElementById('unitBody');
-      let name = '', data = null;
-      const esc = (t) => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-      const render = (idx) => {
-        const d = data, t = d.types[idx];
-        tabsEl.innerHTML = d.types.map((u, i) =>
-          `<button type="button" role="tab" class="tab" aria-selected="${i === idx}" aria-controls="unitBody" tabindex="${i === idx ? 0 : -1}" data-idx="${i}">${esc(u.name)}</button>`).join('') + '<span class="tab-ind" aria-hidden="true"></span>';
-        let h = `<p class="mono text-xs text-muted mb-6">${esc(d.meta)}</p><div class="grid md:grid-cols-2 gap-x-12 gap-y-10">`;
-        h += `<div><h3 class="display h-item">${esc(t.name)}</h3><p class="mono text-sm text-porcelain mt-2">${esc(t.size)}</p>`;
-        h += `<p class="mt-4 text-[.9375rem]">${esc(t.summary)}</p><ul class="ticks space-y-1.5 mt-5">${t.highlights.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-        h += `<p class="eyebrow mt-9 mb-3">Estate features</p><p class="text-[.9375rem]">${d.features.map(esc).join(' · ')}</p>`;
-        if (d.availability) h += `<p class="note mt-4">${esc(d.availability)}</p>`;
-        h += `</div><div>`;
-        if (t.floors.length) {
-          h += `<p class="eyebrow mb-4">Room schedule</p>`;
-          t.floors.forEach(f => {
-            h += `<div class="mb-8"><div class="floor-head"><h4 class="h3">${esc(f.name)}</h4><span class="mono text-xs text-muted">${esc(f.note || '')}</span></div><dl>` +
-              f.rooms.map(r => `<div class="uspec"><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('') + `</dl></div>`;
-          });
-        } else {
-          h += `<p class="eyebrow mb-4">Floor plans</p><p class="text-[.9375rem]">Dimensioned floor plans for this unit type are published in the brochure.</p>`;
-        }
-        h += `<p class="note mt-3">${esc(d.price)}. Areas are from the brochure room schedule; final built-up area is slightly higher once wall thickness and circulation are included.</p></div></div>`;
-        bodyEl.innerHTML = h; bodyEl.scrollTop = 0;
-      };
-      // A development without a published schedule (Grey Altura) shows what its card states.
-      const renderPlain = (card) => {
-        bodyEl.innerHTML = `<p class="mono text-xs uppercase text-muted mb-6">${card.querySelector('.card-spec').textContent.trim()}</p>` +
-          `<img src="${card.querySelector('img').getAttribute('src')}" alt="${esc(card.querySelector('img').alt)}" class="w-full h-auto rounded-sm" />` +
-          `<p class="lede mt-8">${card.querySelector('.card-desc').innerHTML}</p><p class="note mt-3">Specs and price on request.</p>`;
-        bodyEl.scrollTop = 0;
-      };
-      const place = () => {
-        const on = tabsEl.querySelector('[aria-selected="true"]');
-        if (!on) return;
-        tabsEl.querySelector('.tab-ind').style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth})`;
-        tabsEl.classList.add('ind-ready');
-      };
-      const open = (card) => {
-        name = card.querySelector('.card-title').textContent.trim();
-        data = UNIT_DATA[card.dataset.unit] || null;
-        titleEl.textContent = name;
-        document.getElementById('unitPage').href = card.querySelector('.card-go').getAttribute('href');
-        const b = document.getElementById('unitBrochure'), src = card.querySelector('.card-brochure');
-        b.href = src.getAttribute('href'); b.dataset.title = name; b.dataset.cover = card.querySelector('img').getAttribute('src');
-        tabsEl.classList.toggle('hidden', !data);
-        if (data) render(0); else renderPlain(card);
-        dialogs.open(modal); place(); titleEl.focus({ preventScroll: true });
-      };
-      tabsEl.addEventListener('click', (e) => {
-        const b = e.target.closest('.tab'); if (!b) return;
-        render(+b.dataset.idx); place(); tabsEl.querySelector('[aria-selected="true"]').focus();
-      });
-      tabsEl.addEventListener('keydown', (e) => {
-        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!step) return;
-        e.preventDefault();
-        const all = [...tabsEl.querySelectorAll('.tab')], at = all.indexOf(document.activeElement);
-        all[(at + step + all.length) % all.length].click();
-      });
-      // The whole card opens the drawer; a modified click still opens the page in a new tab.
-      document.querySelectorAll('#projectGrid .card-go').forEach(a => a.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault(); open(a.closest('.card'));
-      }));
-      document.getElementById('unitEnquire').addEventListener('click', (e) => {
-        e.preventDefault(); dialogs.close(modal).then(() => goToForm(name));
-      });
-    })();
 
     // ---------- Brochure preview ----------
     (() => {

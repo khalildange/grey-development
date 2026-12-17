@@ -17,36 +17,42 @@ python3 -m http.server 4599
 
 ## Development pages
 
-Each development has its own page at `developments/<slug>/index.html`. These
-are **generated** by `build_pages.py` - do not edit them by hand. The home page
-is the source: the cards in `#projectGrid` supply name, location, status, stage
-and brochure; `UNIT_DATA` supplies unit types and room schedules; the styles,
-header and footer are copied from `index.html`. Facts for developments without
-a `UNIT_DATA` entry live in the `BROCHURE` table in the script, each with the
-brochure page it was read from.
+All six pages at `developments/<slug>/` come from one template. They are **generated**: do not edit them by hand.
 
-After changing `index.html`, run one command to regenerate the pages, the
-stylesheet and the sitemap:
+| File | Holds |
+|---|---|
+| `src/data/developments.ts` | Every fact about the six developments, typed. **Change facts here.** |
+| `project_page.py` | The template, one function per component: `project_hero`, `project_sticky_nav`, `overview`, `floor_plan_explorer`, `finish_schedule`, `payment_calculator` (or `delivery_record` once completed), `project_gallery`, `neighbourhood`, `enquiry_band`, `next_development_bar`, `viewer` |
+| `assets/project.css`, `assets/project.js` | Styles and behaviour of those pages only |
+| `build_pages.py` | Reads the data, writes the pages, the home page cards, About, Invest, Privacy, 404 and the sitemap |
+
+The order in the data file is the order on the home page and of the next-development links. After any change:
 
 ```bash
 ./build.sh
 ```
 
+The build needs Node 22.18 or newer, which reads TypeScript directly, plus Python 3. There is no `package.json`. To type-check the data and the script, run any TypeScript 5 compiler with `tsc -p .`.
+
+### What is missing on purpose
+
+Optional fields that are absent print an honest fallback, never a guess. Search the data file for `TODO: Confirm with GREY sales team`.
+
+- **Price**: set `priceNgn` on a home. Until then the page says "On application", and the estimator is marked as a sample figure. Once set, the calculator locks to the official price.
+- **Finishes**: give a row a `standard`, and a `tier` of `standard` or `upgrade` where GREY offers both. Rows without one say "On application".
+- **Floor plan**: a level without a drawing shows a blueprint placeholder.
+- **Payment plan**: `payment.published` is the brochure's plan. The other plans are always labelled illustrative.
+- **Exchange rate**: `fx` holds a reference rate and its date. Visitors can edit it on the page; refresh it now and then.
+
 ### Replacing a brochure
 
-Copy the new PDF over the old one in `assets/brochures/` (same filename, so
-links keep working), then:
+Copy the new PDF over the old one in `assets/brochures/` (same filename, so links keep working), then:
 
 ```bash
 ./build.sh render
 ```
 
-`render` re-exports the clean renders (hero, cards, galleries), floor plans, gallery pages and maps from the PDFs
-(it needs the Xcode command line tools for `swiftc`). Which pages become plans
-and gallery images is set in the `MEDIA` table in `build_pages.py`; if the page
-order of a brochure changes, update it there. Then re-read the room schedules,
-features, drive times and payment plan against `UNIT_DATA` in `index.html` and
-the `BROCHURE` table in the script - those are typed in, not extracted.
+Add a slug (`./build.sh render eden-ii`) to do one development. `render` re-exports the renders, floor plans, gallery images and maps from the PDFs, and needs the Xcode command line tools for `swiftc`. The page and crop of each image are set in the data file, so update them there if the page order changes. Then re-read the room areas, drive times and payment plan against the data file: those are typed in, not extracted.
 
 ## Rebuilding the CSS
 
@@ -71,14 +77,14 @@ above them.
 
 | URL | Source | Built by |
 |---|---|---|
-| `/` | `index.html` (hero, 01 Developments, 02 The GREY standard, 03 Get in touch) | edited by hand |
+| `/` | `index.html` (hero, 01 Developments, 02 The GREY standard, 03 Get in touch) | edited by hand, except the cards between `CARDS:start` and `CARDS:end` |
 | `/about/` | `src/about.html` | `build_pages.py` |
 | `/invest/` | `src/invest.html` | `build_pages.py` |
 | `/privacy/` | `src/privacy.html` | `build_pages.py` |
 | `/404.html` | `src/404.html` | `build_pages.py` |
-| `/developments/<slug>/` | cards and `UNIT_DATA` in `index.html` | `build_pages.py` |
+| `/developments/<slug>/` | `src/data/developments.ts` and `project_page.py` | `build_pages.py` |
 
-Generated pages share the home page's head, styles, header and footer, so edit those in `index.html`. The menu link for the current page is underlined automatically. On `/invest/` the delivery-horizons table and payment plans are filled from the development cards and `UNIT_DATA`, so they never disagree with the home page. Link to pages with a trailing slash (`/about/`), which GitHub Pages serves without a redirect.
+Generated pages share the home page's head, styles, header and footer, so edit those in `index.html`. The menu link for the current page is underlined automatically. On `/invest/` the delivery-horizons table and payment plans are filled from `src/data/developments.ts`, so they never disagree with the home page. Link to pages with a trailing slash (`/about/`), which GitHub Pages serves without a redirect.
 
 **Eden I proof** is empty in `site.json` and stays off the site until filled in:
 
@@ -115,25 +121,15 @@ Type: Cormorant Garamond for headlines (`.display` with `.h-hero`, `.h-page`, `.
 ## Site settings
 
 - **Contact email** lives in `site.json`. Change it there (to `enquiries@greydevelopment.ng` once that mailbox is active) and run `./build.sh`; the build writes it into `CONTACT_EMAIL` in the page script, the contact section, the privacy notice and the search-engine data.
-- **Eden I comparison slider**: save the handover photograph as `assets/projects/eden-i/delivered.jpg` (landscape, about 2000px wide, taken from the same viewpoint as the rendering) and run `./build.sh`. The image, its WebP copy and the caption follow. Until then the right-hand side says the photograph is to follow; set `show_empty_slot` to `false` in `site.json` to show the rendering alone.
-- **Delivery stage label**: a card's stage comes from `data-stage` (0 = In planning … 5 = Delivered). Add `data-stage-label="Off-plan"` (or any text) to a card's `<article>` to override the label on the card, the Invest table and the development page.
-- **Photo or render**: each card image wrapper carries `data-media="impression"`, which prints an "Artist's impression" tag on the image and caption on the development page. When a real site photograph replaces the image, change it to `data-media="photo"` (shows "Site photograph"), update the alt text, and rebuild. Leave the attribute off for artwork such as a brochure cover.
+- **Eden I comparison slider**: save the handover photograph as `assets/projects/eden-i/delivered.jpg` (landscape, about 2000px wide, taken from the same viewpoint as the rendering) and run `./build.sh`. The photograph fills the home page slider, and the same slider appears on the Eden I page. Until then the home page says the photograph is to follow; set `show_empty_slot` to `false` in `site.json` to show the rendering alone.
+- **Delivery stage**: `stage` in the data file (0 = In planning … 5 = Delivered). `stageLabel` overrides the wording.
+- **Photo or render**: `kind` on each image is `'impression'` or `'photo'`, which sets the label printed beside it. When a real photograph replaces a render, change `kind` and the alt text.
 
 ## Images
 
 Covers are sized for their render box (~410px CSS, 820px at 2x DPR) and carry
 intrinsic `width`/`height` so the browser reserves space before they load.
 Re-export at 1000px wide. The hero slides are 2000px, with 1100px copies for phones.
-
-The gallery band renders two covers at ~615px, so those two also have `-lg`
-variants at 1400px, offered through `srcset` (phones still take the 1000px
-file). Both sizes are rendered from the brochure PDF, which holds the
-full-resolution artwork:
-
-```bash
-sips -s format jpeg -s formatOptions 82 --resampleWidth 1400 \
-  assets/brochures/<name>-brochure.pdf --out assets/projects/<name>-cover-lg.jpg
-```
 
 ## Deploy (GitHub Pages)
 Publishes from `main`, root folder. `.nojekyll` is included so files are served
