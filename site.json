@@ -1,5 +1,10 @@
 {
+  "_email": "The one place to change the contact address. Swap to enquiries@greydevelopment.ng once the domain mailbox is active, then run ./build.sh.",
   "email": "greydevelopment.ng@gmail.com",
+  "_eden_i_compare": "Add assets/projects/eden-i/delivered.jpg and run ./build.sh. Set show_empty_slot to false to hide the empty side until then.",
+  "eden_i_compare": {
+    "show_empty_slot": true
+  },
   "eden_i_proof": {
     "facts": [],
     "quotes": []

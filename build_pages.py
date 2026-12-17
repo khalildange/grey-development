@@ -98,9 +98,10 @@ PAGE_SCRIPT = r'''  <script>
         menu.classList.toggle('hidden', !open);
         menuBtn.setAttribute('aria-expanded', String(open));
         menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menuBtn.querySelector('path').setAttribute('d', open ? 'M6 6l12 12M18 6 6 18' : 'M4 8h16M4 16h16');
       };
       menuBtn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
-      document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') setMenu(false); });
+      document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !menu.classList.contains('hidden')) { setMenu(false); menuBtn.focus(); } });
 
       // Delivery target: never show a date that has already passed (same rule as the home page)
       const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -257,9 +258,9 @@ def media_figs(slug, kind, name):
         w, h = img_size(ROOT / rel)
         what = {'plans': 'floor plan', 'map': 'location map from the brochure'}.get(kind, 'artist\u2019s impression')
         figs += (f'<figure class="reveal"{" data-delay=1" if n % 2 else ""}>'
-                 f'<a href="/{rel}" target="_blank" rel="noopener" class="gal block border border-line" data-lb data-cap="{e(cap)}" aria-label="{e(cap)} \u2014 view larger">'
+                 f'<a href="/{rel}" target="_blank" rel="noopener" class="gal" data-lb data-cap="{e(cap)}" aria-label="{e(cap)} \u2014 view larger">'
                  f'<img src="/{rel}" width="{w}" height="{h}" alt="{e(name)} \u2014 {e(cap)}, {what}" loading="lazy" decoding="async" class="w-full h-auto block" /></a>'
-                 f'<figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-3">{e(cap)}</figcaption></figure>')
+                 f'<figcaption class="mono text-xs uppercase tracking-[.04em] text-muted mt-3">{e(cap)}</figcaption></figure>')
     return figs
 
 
@@ -278,7 +279,7 @@ def rebase(fragment):
 def parse_cards(src):
     grid = src[src.index('id="projectGrid"'):src.index('id="projEmpty"') if 'id="projEmpty"' in src else None]
     cards = []
-    for m in re.finditer(r'<article class="reveal group[^>]*>.*?</article>', grid, re.S):
+    for m in re.finditer(r'<article class="card [^>]*>.*?</article>', grid, re.S):
         a = m.group(0)
         g = lambda pat: (re.search(pat, a, re.S) or [None, ''])[1].strip()
         name = html.unescape(re.sub(r'<[^>]+>', '', g(r'<h3[^>]*>(.*?)</h3>')))
@@ -289,9 +290,9 @@ def parse_cards(src):
             'stage_label': html.unescape(g(r'data-stage-label="([^"]*)"')),
             'media': g(r'data-media="([^"]*)"'),
             'cover': g(r'<img src="([^"]*)"'), 'alt': html.unescape(g(r'alt="([^"]*)"')),
-            # The location line carries an icon; keep only its text.
-            'loc': html.unescape(re.sub(r'<[^>]+>', '', g(r'text-slate mt-2">(.*?)</p>'))).strip(),
-            'desc': html.unescape(g(r'<p class="text-body text-sm mt-3[^>]*>(.*?)</p>')),
+            # Tags stripped, so markup in the card can never reach a page title.
+            'loc': html.unescape(re.sub(r'<[^>]+>', '', g(r'class="card-loc">(.*?)</span>'))).strip(),
+            'desc': html.unescape(g(r'<p class="card-desc">(.*?)</p>')),
             'brochure': g(r'href="(assets/brochures/[^"]*)"'),
             'unit': html.unescape(g(r'data-unit="([^"]*)"')),
         })
@@ -308,8 +309,8 @@ def parse_units(src):
 
 
 MEDIA_CAPTION = {
-    'impression': '<figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-4">Artist&rsquo;s impression</figcaption>',
-    'photo': '<figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-4">Site photograph</figcaption>',
+    'impression': '<figcaption class="mono text-xs uppercase tracking-[.04em] text-muted mt-4">Artist&rsquo;s impression</figcaption>',
+    'photo': '<figcaption class="mono text-xs uppercase tracking-[.04em] text-muted mt-4">Site photograph</figcaption>',
 }
 
 
@@ -320,27 +321,27 @@ def stage_label(st, override=''):
 
 
 def type_block(t):
-    hl = ''.join(f'<li class="flex gap-3 text-sm text-body"><span class="mt-[11px] w-3 h-px bg-gold shrink-0"></span>{e(x)}</li>'
+    hl = ''.join(f'<li>{e(x)}</li>'
                  for x in t['highlights'])
     if t['floors']:
         floors = ''
         for f in t['floors']:
             note = f.get('note', '')
-            rows = ''.join(f'<div class="uspec text-sm"><dt>{e(r[0])}</dt><dd>{e(r[1])}</dd></div>' for r in f['rooms'])
-            floors += (f'<div class="mb-8 last:mb-0"><div class="flex items-baseline justify-between mb-2 border-b border-line pb-2">'
+            rows = ''.join(f'<div class="uspec"><dt>{e(r[0])}</dt><dd>{e(r[1])}</dd></div>' for r in f['rooms'])
+            floors += (f'<div class="mb-8 last:mb-0"><div class="floor-head">'
                        f'<h4 class="h3">{e(f["name"])}</h4>'
-                       f'<span class="mono text-[10px] uppercase text-muted tracking-[0.14em]">{e(note)}</span></div><dl>{rows}</dl></div>')
-        right = f'<p class="eyebrow text-[10px] mb-4">Room schedule</p>{floors}'
+                       f'<span class="mono text-xs text-muted">{e(note)}</span></div><dl>{rows}</dl></div>')
+        right = f'<p class="eyebrow mb-4">Room schedule</p>{floors}'
     else:
-        right = ('<p class="eyebrow text-[10px] mb-4">Floor plans</p>'
-                 '<p class="text-body text-sm leading-relaxed">Dimensioned floor plans for this unit type are published in the brochure.</p>')
+        right = ('<p class="eyebrow mb-4">Floor plans</p>'
+                 '<p class="text-body text-[.9375rem]">Dimensioned floor plans for this unit type are published in the brochure.</p>')
     return f'''
         <div class="reveal grid lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] gap-10 lg:gap-20 py-12 border-t border-line first:border-t-0 first:pt-0">
           <div>
-            <h3 class="display text-2xl sm:text-3xl text-porcelain">{e(t['name'])}</h3>
+            <h3 class="display h-sub">{e(t['name'])}</h3>
             <p class="mono text-sm text-porcelain mt-2">{e(t['size'])}</p>
-            <p class="text-body text-sm leading-relaxed mt-4">{e(t['summary'])}</p>
-            <ul class="space-y-2 mt-5">{hl}</ul>
+            <p class="text-body text-[.9375rem] mt-4">{e(t['summary'])}</p>
+            <ul class="ticks space-y-1.5 mt-5">{hl}</ul>
           </div>
           <div>{right}</div>
         </div>'''
@@ -366,8 +367,8 @@ def page(card, cards, units, head, header, footer):
         img = (f'<img src="{cover}" width="{cw}" height="{ch}" alt="{e(card["alt"])}" fetchpriority="high" '
                f'decoding="async" class="w-full h-auto block" />')
     st = max(0, min(5, card['stage']))
-    # Segment i is STAGES[i]; the stage label is STAGES[st], so st is the active segment.
-    track = ''.join(f'<span class="tl-seg{" is-done" if st >= 5 or 0 < st > i else (" is-active" if 0 < st == i else "")}"></span>'
+    # Cumulative, as on the cards: ink for stages complete, bronze for the stage under way.
+    track = ''.join(f'<span class="tl-seg{" is-done" if st >= 5 or i < st else (" is-current" if i == st else "")}"></span>'
                     for i in range(5))
     enquire = f'/?interest={quote(FORM_OPTION.get(name, name))}#contact'
     wa = 'https://wa.me/2348078963703?text=' + quote(f"Hello GREY Development, I'd like to enquire about {name}.")
@@ -387,57 +388,57 @@ def page(card, cards, units, head, header, footer):
     sections = ''
     if types:
         sections += f'''
-    <section class="relative py-20 sm:py-28 bg-ink2 border-t border-line">
-      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
-        <p class="reveal eyebrow text-[11px] mb-4">{num('The homes')}</p>
-        <h2 class="reveal display text-3xl sm:text-5xl text-porcelain mb-12">Unit types <span class="gradword">and room schedule.</span></h2>
+    <section class="sec border-t border-line">
+      <div class="wrap">
+        <p class="reveal eyebrow mb-4">{num('The homes')}</p>
+        <h2 class="reveal display h-sec mb-12">Unit types <span class="gradword">and room schedule.</span></h2>
         {''.join(type_block(t) for t in types)}
-        <p class="reveal text-muted text-xs mt-8 max-w-2xl">{e(data.get('price', 'Price on request'))}. Areas are from the brochure room schedule; final built-up area is slightly higher once wall thickness and circulation are included.</p>
+        <p class="reveal note mt-8 max-w-2xl">{e(data.get('price', 'Price on request'))}. Areas are from the brochure room schedule; final built-up area is slightly higher once wall thickness and circulation are included.</p>
       </div>
     </section>'''
 
     plans = media_figs(slug, 'plans', name)
     if plans:
         sections += f'''
-    <section class="relative py-20 sm:py-28 bg-panel border-t border-line">
-      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
-        <p class="reveal eyebrow text-[11px] mb-4">{num('Floor plans')}</p>
-        <h2 class="reveal display text-3xl sm:text-5xl text-porcelain mb-12">Drawn before <span class="gradword">it is built.</span></h2>
+    <section class="sec bg-panel">
+      <div class="wrap">
+        <p class="reveal eyebrow mb-4">{num('Floor plans')}</p>
+        <h2 class="reveal display h-sec mb-12">Drawn before <span class="gradword">it is built.</span></h2>
         <div class="grid md:grid-cols-2 gap-x-8 gap-y-10">{plans}</div>
-        <p class="reveal text-muted text-xs mt-8 max-w-2xl">Room areas as stated on the architect\u2019s drawings. Plans are for illustration and are not to scale. Select a plan to view it larger.</p>
+        <p class="reveal note mt-8 max-w-2xl">Room areas as stated on the architect\u2019s drawings. Plans are for illustration and are not to scale. Select a plan to view it larger.</p>
       </div>
     </section>'''
     gallery = media_figs(slug, 'gallery', name)
     if gallery:
         sections += f'''
-    <section class="on-void relative py-20 sm:py-28 bg-void border-t border-line">
-      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
-        <p class="reveal eyebrow text-[11px] mb-4">{num('Gallery')}</p>
-        <h2 class="reveal display text-3xl sm:text-5xl mb-12">Inside <span class="gradword">and out.</span></h2>
+    <section class="on-void sec">
+      <div class="wrap">
+        <p class="reveal eyebrow mb-4">{num('Gallery')}</p>
+        <h2 class="reveal display h-sec mb-12">Inside <span class="gradword">and out.</span></h2>
         <div class="grid md:grid-cols-2 gap-x-8 gap-y-10">{gallery}</div>
-        <p class="reveal text-muted text-xs mt-8 max-w-2xl">All images are artist\u2019s impressions from the brochure.</p>
+        <p class="reveal note mt-8 max-w-2xl">All images are artist\u2019s impressions from the brochure.</p>
       </div>
     </section>'''
 
     cols = []
     if features:
-        items = ''.join(f'<li class="flex gap-3 text-sm text-body py-2.5 border-b border-line"><span class="mt-[11px] w-3 h-px bg-gold shrink-0"></span>{e(x)}</li>' for x in features)
-        cols.append(f'<div class="reveal"><h3 class="h3 mb-4">Estate features</h3><ul>{items}</ul></div>')
+        items = ''.join(f'<li class="py-2.5 border-b border-line">{e(x)}</li>' for x in features)
+        cols.append(f'<div class="reveal"><h3 class="display h-item mb-5">Estate features</h3><ul class="ticks">{items}</ul></div>')
     if travel:
-        rows = ''.join(f'<div class="uspec text-sm"><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in travel)
-        cols.append(f'<div class="reveal" data-delay="1"><h3 class="h3 mb-4">Getting around</h3><dl>{rows}</dl>'
-                    f'<p class="text-muted text-xs mt-4">Drive times by car, as given in the brochure.</p></div>')
+        rows = ''.join(f'<div class="uspec"><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in travel)
+        cols.append(f'<div class="reveal" data-delay="1"><h3 class="display h-item mb-5">Getting around</h3><dl>{rows}</dl>'
+                    f'<p class="note mt-4">Drive times by car, as given in the brochure.</p></div>')
     if plan and card['status'] != 'completed':
-        rows = ''.join(f'<div class="uspec text-sm"><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in plan[1])
-        cols.append(f'<div class="reveal" data-delay="2"><h3 class="h3 mb-4">{e(plan[0])}</h3><dl>{rows}</dl>'
-                    f'<p class="text-muted text-xs mt-4">As published in the brochure. Terms are confirmed in writing at subscription.</p></div>')
+        rows = ''.join(f'<div class="uspec"><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in plan[1])
+        cols.append(f'<div class="reveal" data-delay="2"><h3 class="display h-item mb-5">{e(plan[0])}</h3><dl>{rows}</dl>'
+                    f'<p class="note mt-4">As published in the brochure. Terms are confirmed in writing at subscription.</p></div>')
     loc_map = media_figs(slug, 'map', name)
     if cols:
         sections += f'''
-    <section class="relative py-20 sm:py-28 bg-ink border-t border-line">
-      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
-        <p class="reveal eyebrow text-[11px] mb-4">{num('The estate')}</p>
-        <h2 class="reveal display text-3xl sm:text-5xl text-porcelain mb-12">What comes <span class="gradword">with the address.</span></h2>
+    <section class="sec">
+      <div class="wrap">
+        <p class="reveal eyebrow mb-4">{num('The estate')}</p>
+        <h2 class="reveal display h-sec mb-12">What comes <span class="gradword">with the address.</span></h2>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-12">{''.join(cols)}</div>
         {f'<div class="max-w-4xl mt-14">{loc_map}</div>' if loc_map else ''}
       </div>
@@ -445,11 +446,11 @@ def page(card, cards, units, head, header, footer):
 
     others = ''.join(
         f'<a href="/developments/{c["slug"]}/" class="group flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6 py-5 border-b border-line t-std">'
-        f'<span class="display text-xl sm:text-2xl text-porcelain group-hover:text-gold t-std">{e(c["name"])}</span>'
-        f'<span class="mono text-[10px] uppercase tracking-[0.18em] text-muted sm:shrink-0">{e(c["loc"])} &middot; {e(STATUS[c["status"]])}</span></a>'
+        f'<span class="display h-item t-std group-hover:text-gold-ink">{e(c["name"])}</span>'
+        f'<span class="mono text-xs uppercase tracking-[.04em] text-muted sm:shrink-0">{e(c["loc"])} &middot; {e(STATUS[c["status"]])}</span></a>'
         for c in cards if c['slug'] != slug)
 
-    brochure_btn = (f'<a href="{brochure}" target="_blank" rel="noopener" class="btn btn-invert-secondary inline-flex items-center gap-2 px-6 py-3 text-sm">Brochure (PDF) {ARROW_UR}</a>'
+    brochure_btn = (f'<a href="{brochure}" target="_blank" rel="noopener" class="btn btn-line">Brochure (PDF) {ARROW_UR}</a>'
                     if brochure else '')
     ld = json.dumps({
         '@context': 'https://schema.org',
@@ -480,7 +481,7 @@ def page(card, cards, units, head, header, footer):
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="GREY Development Limited" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#1B1A18" />
+  <meta name="theme-color" content="#111211" />
   <link rel="canonical" href="{url}" />
   <script type="application/ld+json">
 {ld}
@@ -488,29 +489,29 @@ def page(card, cards, units, head, header, footer):
 {head}
 </head>
 
-<body class="bg-ink text-body">
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:top-4 focus:left-4 focus:bg-void focus:text-offwhite focus:px-4 focus:py-2 focus:rounded-full">Skip to content</a>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:top-4 focus:left-4 focus:bg-void focus:text-offwhite focus:px-4 focus:py-2">Skip to content</a>
 
 {header}
 
   <main id="main">
     <section class="on-void bg-void pt-28 sm:pt-36 pb-16 sm:pb-24">
-      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
-        <nav aria-label="Breadcrumb" class="hero-in mono text-[10px] uppercase tracking-[0.18em] text-muted mb-10">
-          <a href="/#developments" class="inline-block py-1.5 hover:text-gold t-micro">Developments</a> <span aria-hidden="true">/</span> <span class="text-offwhite">{e(name)}</span>
+      <div class="wrap">
+        <nav aria-label="Breadcrumb" class="crumb hero-in mono text-xs uppercase tracking-[.04em] text-muted mb-10">
+          <a href="/#developments" class="inline-block py-1.5 t-micro">Developments</a> <span aria-hidden="true">/</span> <span class="text-offwhite">{e(name)}</span>
         </nav>
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-end">
           <div>
-            <span class="hero-in inline-block eyebrow text-[10px] px-3 py-1.5 rounded-sm border border-gold/40 text-gold" style="animation-delay:.08s">{e(STATUS[card['status']])}</span>
-            <h1 class="hero-in display display--hero text-offwhite mt-6" style="animation-delay:.16s">{e(name)}</h1>
-            <p class="hero-in mono text-[11px] uppercase tracking-[0.18em] text-muted mt-5" style="animation-delay:.24s">{e(address)}</p>
-            <p class="hero-in text-offwhite/80 mt-6 max-w-xl leading-relaxed" style="animation-delay:.32s">{e(desc)}</p>
+            <span class="hero-in eyebrow" style="animation-delay:.08s">{e(STATUS[card['status']])}</span>
+            <h1 class="hero-in display h-page mt-6" style="animation-delay:.16s">{e(name)}</h1>
+            <p class="hero-in mono text-xs uppercase tracking-[.04em] text-muted mt-5" style="animation-delay:.24s">{e(address)}</p>
+            <p class="hero-in text-body mt-6 max-w-xl leading-relaxed" style="animation-delay:.32s">{e(desc)}</p>
             <div class="hero-in flex flex-wrap items-center gap-3 mt-9" style="animation-delay:.4s">
-              <a href="{enquire}" class="btn btn-invert inline-flex items-center gap-2 px-6 py-3 text-sm">Enquire {ARROW}</a>
-              <a href="{wa}" target="_blank" rel="noopener" class="btn btn-invert-secondary inline-flex items-center gap-2 px-6 py-3 text-sm">WhatsApp</a>
+              <a href="{enquire}" class="btn btn-invert">Enquire {ARROW}</a>
+              <a href="{wa}" target="_blank" rel="noopener" class="btn btn-line">WhatsApp</a>
               {brochure_btn}
             </div>
-            <div class="hero-in share flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 mono text-[11px] uppercase tracking-[0.16em]" style="animation-delay:.46s">
+            <div class="hero-in share flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 mono text-xs uppercase tracking-[.04em]" style="animation-delay:.46s">
               <span class="text-muted">Share</span>
               <a href="https://wa.me/?text={quote(f'{name}, {card["loc"]}: {url}')}" target="_blank" rel="noopener">WhatsApp</a>
               <a href="mailto:?subject={quote(f'{name} by GREY Development')}&amp;body={quote(f'{name}, {card["loc"]}. {url}')}">Email</a>
@@ -525,37 +526,37 @@ def page(card, cards, units, head, header, footer):
       </div>
     </section>
 
-    <section class="relative py-20 sm:py-28 bg-ink">
-      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
-        <p class="reveal eyebrow text-[11px] mb-4">{glance}</p>
+    <section class="sec">
+      <div class="wrap">
+        <p class="reveal eyebrow mb-4">{glance}</p>
         <dl class="reveal grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-t border-line pt-10" data-delay="1">
-          <div><dt class="eyebrow text-[10px] mb-2">Status</dt><dd class="display text-xl text-porcelain">{e(STATUS[card['status']])}</dd></div>
-          <div><dt class="eyebrow text-[10px] mb-2">Location</dt><dd class="display text-xl text-porcelain">{e(card['loc'])}</dd></div>
-          <div><dt class="eyebrow text-[10px] mb-2">Delivery stage</dt><dd class="display text-xl text-porcelain">{e(stage_label(st, card['stage_label']))}</dd></div>
-          <div><dt class="eyebrow text-[10px] mb-2">Target</dt><dd class="display text-xl text-porcelain" id="target" data-raw="{e(card['updated'])}" data-stage="{st}">{e(card['updated'].capitalize() if st in (0, 5) else 'Schedule on request')}</dd></div>
+          <div><dt class="eyebrow mb-2">Status</dt><dd class="display h-item">{e(STATUS[card['status']])}</dd></div>
+          <div><dt class="eyebrow mb-2">Location</dt><dd class="display h-item">{e(card['loc'])}</dd></div>
+          <div><dt class="eyebrow mb-2">Delivery stage</dt><dd class="display h-item">{e(stage_label(st, card['stage_label']))}</dd></div>
+          <div><dt class="eyebrow mb-2">Target</dt><dd class="display h-item" id="target" data-raw="{e(card['updated'])}" data-stage="{st}">{e(card['updated'].capitalize() if st in (0, 5) else 'Schedule on request')}</dd></div>
         </dl>
         <div class="reveal max-w-xl mt-12" data-delay="2">
-          <div class="flex items-center gap-1.5" role="img" aria-label="Delivery progress: {e(stage_label(st, card['stage_label']))}">{track}</div>
-          <div class="hidden sm:flex justify-between mono text-[9px] uppercase tracking-[0.14em] text-muted mt-3" aria-hidden="true">{''.join(f'<span>{s}</span>' for s in STAGES)}</div>
+          <div class="tl-track" role="img" aria-label="Delivery progress: {e(stage_label(st, card['stage_label']))}">{track}</div>
+          <div class="hidden sm:flex justify-between mono text-xs uppercase tracking-[.04em] text-muted mt-3" aria-hidden="true">{''.join(f'<span>{s}</span>' for s in STAGES)}</div>
         </div>
       </div>
     </section>
 {sections}
 
-    <section class="on-void bg-void py-20 sm:py-28 border-t border-line">
-      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-20">
+    <section class="on-void sec">
+      <div class="wrap">
         <div class="grid lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] gap-12 lg:gap-20">
           <div class="reveal">
-            <p class="eyebrow text-[11px] mb-4">{num('Next step')}</p>
-            <h2 class="display text-3xl sm:text-5xl">Ask about <span class="gradword">{e(name)}.</span></h2>
+            <p class="eyebrow mb-4">{num('Next step')}</p>
+            <h2 class="display h-sec">Ask about <span class="gradword">{e(name)}.</span></h2>
             <p class="text-body mt-5 leading-relaxed">Tell us what you are weighing. Our team responds within one business day.</p>
             <div class="flex flex-wrap gap-3 mt-8">
-              <a href="{enquire}" class="btn btn-invert inline-flex items-center gap-2 px-6 py-3 text-sm">Start an enquiry {ARROW}</a>
-              <a href="tel:+2348078963703" class="btn btn-invert-secondary inline-flex items-center gap-2 px-6 py-3 text-sm">Call 0807 896 3703</a>
+              <a href="{enquire}" class="btn btn-invert">Start an enquiry {ARROW}</a>
+              <a href="tel:+2348078963703" class="btn btn-line">Call 0807 896 3703</a>
             </div>
           </div>
           <div class="reveal" data-delay="1">
-            <p class="eyebrow text-[10px] mb-2">Other developments</p>
+            <p class="eyebrow mb-2">Other developments</p>
             <div class="border-t border-line">{others}</div>
           </div>
         </div>
@@ -565,10 +566,10 @@ def page(card, cards, units, head, header, footer):
 
 {footer}
 
-  <dialog id="lb" class="lb" aria-label="Image viewer">
-    <button type="button" class="x" data-lb-close aria-label="Close viewer"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    <button type="button" class="prev" data-lb-step="-1" aria-label="Previous image"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-    <button type="button" class="next" data-lb-step="1" aria-label="Next image"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <dialog id="lb" class="lb on-void" aria-label="Image viewer">
+    <button type="button" class="x" data-lb-close aria-label="Close viewer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button type="button" class="prev" data-lb-step="-1" aria-label="Previous image"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="next" data-lb-step="1" aria-label="Next image"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <figure><img id="lbImg" alt="" /><figcaption><span id="lbCap"></span><span class="n" id="lbN"></span></figcaption></figure>
   </dialog>
 
@@ -580,7 +581,11 @@ def page(card, cards, units, head, header, footer):
 
 def mark_active(header, href):
     """Underline the menu link for the current page and tell assistive tech it is the page."""
-    return re.sub(r'<a href="' + re.escape(href) + r'" class="', f'<a href="{href}" aria-current="page" class="nav-active ', header)
+    def mark(m):
+        cls = re.search(r'class="([^"]*)"', m[1])
+        cls = f'{cls[1]} nav-active' if cls else 'nav-active'
+        return f'<a href="{href}" class="{cls}" aria-current="page">'
+    return re.sub(r'<a href="' + re.escape(href) + r'"([^>]*)>', mark, header)
 
 
 def shell(title, desc, url, body, head, header, footer, ld, body_class='', noindex=False):
@@ -602,7 +607,7 @@ def shell(title, desc, url, body, head, header, footer, ld, body_class='', noind
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="GREY Development Limited" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#1B1A18" />
+  <meta name="theme-color" content="#111211" />
   {'<meta name="robots" content="noindex" />' if noindex else f'<link rel="canonical" href="{url}" />'}
   <script type="application/ld+json">
 {ld}
@@ -610,8 +615,8 @@ def shell(title, desc, url, body, head, header, footer, ld, body_class='', noind
 {head}
 </head>
 
-<body class="bg-ink text-body {body_class}">
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:top-4 focus:left-4 focus:bg-void focus:text-offwhite focus:px-4 focus:py-2 focus:rounded-full">Skip to content</a>
+<body class="{body_class}">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:top-4 focus:left-4 focus:bg-void focus:text-offwhite focus:px-4 focus:py-2">Skip to content</a>
 
 {header}
 
@@ -656,13 +661,45 @@ def proof_block(cfg):
     facts = [f for f in pr.get('facts', []) if f.get('value')]
     if not quotes and not facts:
         return ''
-    fx = ''.join(f'<div><dt class="eyebrow text-[10px] mb-2">{e(f["label"])}</dt><dd class="display text-2xl text-offwhite">{e(f["value"])}</dd></div>' for f in facts)
-    qs = ''.join(f'<figure class="border-l-2 border-gold pl-6"><blockquote class="quote text-xl text-offwhite leading-snug">&ldquo;{e(q["quote"])}&rdquo;</blockquote>'
-                 f'<figcaption class="mono text-[10px] uppercase tracking-[0.18em] text-muted mt-4">{e(q.get("who", ""))}</figcaption></figure>' for q in quotes)
-    return (f'<div class="reveal mt-16 border border-line rounded-sm p-8 sm:p-10"><p class="eyebrow text-[10px] mb-6">Delivered &middot; Eden I, Katampe</p>'
+    fx = ''.join(f'<div><dt class="eyebrow mb-2">{e(f["label"])}</dt><dd class="display h-item">{e(f["value"])}</dd></div>' for f in facts)
+    qs = ''.join(f'<figure class="border-l border-gold pl-6"><blockquote class="display h-item">&ldquo;{e(q["quote"])}&rdquo;</blockquote>'
+                 f'<figcaption class="mono text-xs uppercase tracking-[.04em] text-muted mt-4">{e(q.get("who", ""))}</figcaption></figure>' for q in quotes)
+    return (f'<div class="reveal mt-16 border-y border-line py-10"><p class="eyebrow mb-6">Delivered &middot; Eden I, Katampe</p>'
             + (f'<dl class="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-10">{fx}</dl>' if fx else '')
             + (f'<div class="grid md:grid-cols-2 gap-10">{qs}</div>' if qs else '')
-            + '<a href="developments/eden-i/" class="inline-flex items-center gap-2 text-sm text-offwhite mt-8 hover:text-gold t-micro">See Eden I ' + ARROW + '</a></div>')
+            + '<a href="developments/eden-i/" class="golink mt-8">See Eden I ' + ARROW + '</a></div>')
+
+
+def compare_block(cfg):
+    """The Eden I comparison slider: the brochure rendering against the delivered building.
+    Save the handover photograph as assets/projects/eden-i/delivered.jpg (landscape, about
+    2000px wide, taken from the same viewpoint as view-eden-i) and run ./build.sh: the WebP
+    copy, the image and the caption follow. Until then the delivered side is a marked slot.
+    "show_empty_slot": false in site.json hides the slider and shows the rendering alone."""
+    base = 'assets/projects/view-eden-i'
+    img = (f'<img src="{base}-1100.webp" srcset="{base}-1100.webp 1100w, {base}-2000.webp 2000w" sizes="(min-width:1024px) 52vw, 92vw" '
+           'width="1100" height="622" alt="Eden I, Katampe: the terrace homes from the estate road, as rendered." loading="lazy" decoding="async" />')
+    photo = ROOT / 'assets/projects/eden-i/delivered.jpg'
+    if photo.exists():
+        if not photo.with_suffix('.webp').exists() or photo.with_suffix('.webp').stat().st_mtime < photo.stat().st_mtime:
+            webp(photo)
+        w, h = img_size(photo)
+        side = (f'<img src="assets/projects/eden-i/delivered.webp" width="{w}" height="{h}" '
+                'alt="Eden I, Katampe: the completed terrace homes, photographed." loading="lazy" decoding="async" />')
+        cap = 'Eden I, Katampe. Left, the brochure rendering. Right, the completed homes.'
+    elif cfg.get('eden_i_compare', {}).get('show_empty_slot', True):
+        side = '<div class="compare-slot"><p>Eden I, Katampe<br />Handover photograph to follow</p></div>'
+        cap = 'Eden I, Katampe. Left, the brochure rendering. Right, reserved for the handover photograph.'
+    else:
+        return (f'<figure class="reveal" data-delay="1"><div class="compare" style="cursor:default">{img}</div>'
+                '<figcaption class="figcap">Eden I, Katampe. Artist\u2019s impression.</figcaption></figure>')
+    knob = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>'
+    return (f'<figure class="reveal" data-delay="1">\n            <div class="compare" id="compare">\n'
+            f'              <div class="compare-b">{side}<span class="compare-tag">Delivered</span></div>\n'
+            f'              <div class="compare-a">{img}<span class="compare-tag">Rendering</span></div>\n'
+            f'              <div class="compare-line" aria-hidden="true"><span class="compare-knob">{knob}</span></div>\n'
+            '              <input type="range" min="0" max="100" value="50" step="5" aria-label="Compare the Eden I rendering with the delivered homes" />\n'
+            f'            </div>\n            <figcaption class="figcap">{cap}</figcaption>\n          </figure>')
 
 
 def fix_img_sizes(src):
@@ -683,7 +720,7 @@ def apply_site_config(src):
     email = json.loads((ROOT / 'site.json').read_text())['email']
     src = re.sub(r'(<a data-site-email href="mailto:)[^"]*("[^>]*>)[^<]*(</a>)', lambda m: m[1] + email + m[2] + email + m[3], src)
     src = re.sub(r'("email": ")[^"]*(")', lambda m: m[1] + email + m[2], src, count=1)
-    src = re.sub(r"(const SITE_EMAIL = ')[^']*(')", lambda m: m[1] + email + m[2], src, count=1)
+    src = re.sub(r"(const CONTACT_EMAIL = ')[^']*(')", lambda m: m[1] + email + m[2], src, count=1)
     return src
 
 
@@ -692,6 +729,7 @@ def main():
     cfg = json.loads((ROOT / 'site.json').read_text())
     new = apply_site_config(src)
     new = re.sub(r'<!-- PROOF:start -->.*?<!-- PROOF:end -->', lambda m: '<!-- PROOF:start -->' + proof_block(cfg) + '<!-- PROOF:end -->', new, flags=re.S)
+    new = re.sub(r'<!-- COMPARE:start -->.*?<!-- COMPARE:end -->', lambda m: '<!-- COMPARE:start -->' + compare_block(cfg) + '<!-- COMPARE:end -->', new, flags=re.S)
     new = fix_img_sizes(new)
     if new != src:
         (ROOT / 'index.html').write_text(new)
@@ -703,11 +741,12 @@ def main():
     style = between(src, '  <style>', '</style>')
     assert 'url(assets' not in style
     css = re.search(r'<link rel="stylesheet" href="assets/tailwind\.css[^"]*" />', src).group(0)
-    head = (icon + "  <script>document.documentElement.classList.add('js');</script>\n" + style + '\n  ' + rebase(css))
+    fonts = between(src, '  <!-- FONTS:start -->', '<!-- FONTS:end -->') + '\n'
+    head = (icon + fonts + "  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});</script>\n" + style + '\n  ' + rebase(css))
 
     header = rebase(between(src, '  <header id="siteHeader"', '</header>'))
     # No hero to sit over here, so the bar starts in its scrolled (glass) state.
-    header = header.replace('class="fixed top-0 inset-x-0 z-50 t-std"', 'class="scrolled fixed top-0 inset-x-0 z-50 t-std"', 1)
+    header = header.replace('class="fixed top-0 inset-x-0 z-50"', 'class="scrolled fixed top-0 inset-x-0 z-50"', 1)
     header = header.replace('href="/#home"', 'href="/"')
     footer = rebase(between(src, '  <footer class="on-void', '</footer>'))
 
@@ -747,10 +786,9 @@ def main():
             url, out = f'{SITE}/{slug}/', ROOT / slug / 'index.html'
             out.parent.mkdir(exist_ok=True)
         hdr = mark_active(header, f'/{slug}/')
-        editorial = slug in ('about', 'privacy', '404')     # limestone editorial layout (ab-* styles)
         out.write_text(shell(title, desc, url, rebase(body), head, hdr, footer,
                              page_ld(url, title, desc, crumb),
-                             body_class=f'page-{slug}' + (' page-about' if editorial and slug != 'about' else ''),
+                             body_class=f'page-{slug}',
                              noindex=(slug == '404')))
         print('wrote', out.relative_to(ROOT))
 

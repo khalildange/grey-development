@@ -6,7 +6,7 @@ Static marketing site for **GREY Development Limited** (Realty · Construction �
 - `developments/<slug>/` — one generated page per development (see below)
 - `assets/tailwind.css` — Tailwind, compiled ahead of time (see below)
 - `assets/` — brand images, development renders/covers, downloadable brochures
-- The published site loads **no third-party scripts and no webfonts**
+- The published site loads **no third-party scripts**. Its three typefaces come from Google Fonts (the `<!-- FONTS -->` block in `index.html`), which the privacy notice discloses
 
 ## Run locally
 Open `index.html` in a browser, or serve the folder:
@@ -57,15 +57,15 @@ the `BROCHURE` table in the script - those are typed in, not extracted.
 npx tailwindcss@3.4.17 -c tailwind.config.js -i in.css -o assets/tailwind.css --minify
 ```
 
-The theme (the four brand colours, the aliases and the font stacks) lives in
-`tailwind.config.js`. Tailwind only emits classes it can find in `index.html`,
+`tailwind.config.js` maps Tailwind's colour and font names to the tokens in
+`index.html`. Do not put an opacity on a token colour (`border-line/60`): only
+`gold` supports it. Tailwind only emits classes it can find in `index.html`,
 so a class that only ever appears inside a JS string must also appear somewhere
 in the markup, or it will not be generated.
 
 **The `<link>` to `assets/tailwind.css` must stay *after* the inline `<style>`
 blocks.** The utilities are expected to win ties against the component classes
-above them (`text-offwhite` over `.display`, `text-[9px]` over `.eyebrow`).
-Moving the link earlier turns the hero headline Charcoal on a Charcoal ground.
+above them.
 
 ## Pages
 
@@ -95,28 +95,27 @@ It appears under the developments grid on the home page. Only use quotes that ar
 
 **Images:** pages use WebP; each WebP sits beside a JPEG of the same size, which stays as the source and as the link-preview image. `./build.sh render` writes both.
 
-### Colour palette
+### Design system: Warm Stone and Obsidian
 
-All colours are CSS variables in `:root` at the top of `index.html`'s `<style>` (every page copies that block) and are mirrored in `tailwind.config.js`:
+All tokens are CSS variables in `:root` at the top of `index.html`'s `<style>` (every page copies that block). Tailwind's colour names point at the same variables.
 
 | Token | Colour | Use |
 |---|---|---|
-| `--ground` | `#EFECE4` | page background (limestone) |
-| `--surface` | `#F7F5F0` | form card, raised surfaces (ivory) |
-| `--ink` | `#1A1917` | headings, active text, primary buttons |
-| `--text` | `#4A4742` | body copy |
-| `--label` | `#6E6961` | small uppercase labels, placeholders |
-| `--field` | `#8A8479` | input borders (3:1, WCAG 1.4.11) |
-| `--edge` / `--hair` | `#CFC9BE` / `#D8D3C8` | card edges / section dividers |
-| `--accent` | `#7D6344` | bronze: links, active states, hover |
-| `--void` | `#1B1A18` | dark sections (hero, developments, footer) |
-| `--accent-lt` | `#B89A74` | bronze on dark sections |
+| `--stone` | `#F4F1EA` | page background |
+| `--stone-2` | `#EAE5DB` | cards, raised bands |
+| `--obsidian` / `--obsidian-2` | `#111211` / `#1A1B19` | dark sections / raised dark |
+| `--bronze` | `#B89B72` | rules, fills, progress on light. Never text: 2.3:1 |
+| `--bronze-ink` | `#755C3D` | bronze text on light (5.5:1) |
+| `--bronze-lt` | `#C8A97E` | accent text, fills and hover on dark |
 
-The `gold` names in the code now mean the accent: it is bronze on light grounds and switches to light bronze inside `.on-void` sections automatically. The brochures still use the brand manual's original gold. All text passes WCAG AA; check new colour pairs before adding them.
+Components do not use those directly. They read roles (`--fg`, `--fg-2`, `--fg-3`, `--bg`, `--card`, `--line`, `--accent`, `--accent-text`), and adding `class="on-void"` to a section re-points every role for a dark ground.
+
+Type: Cormorant Garamond for headlines (`.display` with `.h-hero`, `.h-page`, `.h-sec`, `.h-sub` or `.h-item`), Plus Jakarta Sans for body, IBM Plex Mono for specs, dates and section numbers (`.mono`, `.eyebrow`). Corners are 2px, hairlines 1px, and there are no shadows.
 
 ## Site settings
 
-- **Contact email** lives in `site.json`. Change it there and run `./build.sh`; the build writes it into the contact section, the footer, the form's mail fallback and the search-engine data on every page.
+- **Contact email** lives in `site.json`. Change it there (to `enquiries@greydevelopment.ng` once that mailbox is active) and run `./build.sh`; the build writes it into `CONTACT_EMAIL` in the page script, the contact section, the privacy notice and the search-engine data.
+- **Eden I comparison slider**: save the handover photograph as `assets/projects/eden-i/delivered.jpg` (landscape, about 2000px wide, taken from the same viewpoint as the rendering) and run `./build.sh`. The image, its WebP copy and the caption follow. Until then the right-hand side says the photograph is to follow; set `show_empty_slot` to `false` in `site.json` to show the rendering alone.
 - **Delivery stage label**: a card's stage comes from `data-stage` (0 = In planning … 5 = Delivered). Add `data-stage-label="Off-plan"` (or any text) to a card's `<article>` to override the label on the card, the Invest table and the development page.
 - **Photo or render**: each card image wrapper carries `data-media="impression"`, which prints an "Artist's impression" tag on the image and caption on the development page. When a real site photograph replaces the image, change it to `data-media="photo"` (shows "Site photograph"), update the alt text, and rebuild. Leave the attribute off for artwork such as a brochure cover.
 
@@ -149,5 +148,5 @@ public does not license anyone to copy or reuse the content or the code.
 
 Third-party software used by the site, with the notices its licences require,
 is listed in [`assets/third-party-licenses.txt`](assets/third-party-licenses.txt)
-(Tailwind CSS, its Preflight base styles, Heroicons). `build.sh` keeps Tailwind's
+(Tailwind CSS, its Preflight base styles, Heroicons, Lucide). `build.sh` keeps Tailwind's
 licence line at the top of the minified stylesheet.
