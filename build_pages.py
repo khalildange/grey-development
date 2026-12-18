@@ -187,7 +187,7 @@ def card_html(d, wide):
               </div>
               <p class="card-desc">{html.escape(d['intro'], quote=False)}</p>
               <div class="tl">
-                <p class="tl-row"><span>Delivery &middot; <span class="tl-stage">&mdash;</span></span><span class="tl-updated">&mdash;</span></p>
+                <p class="tl-row"><span><span class="tl-kind">Delivery</span> &middot; <span class="tl-stage">&mdash;</span></span><span class="tl-updated">&mdash;</span></p>
                 <div class="tl-track">{segs}</div>
               </div>
               <div class="card-foot">

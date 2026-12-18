@@ -130,7 +130,8 @@ Shape: nothing on the site is a sharp box. Use the radius tokens, never a raw nu
 | `--r-xl` | 28–52px, fluid | section-scale curves: hero bottoms, the ledger, inset panels, the footer top |
 
 Section shapes (section 12 of the styles in `index.html`):
-- A dark section between light ones gets `slab` (the home page's `#standard` has it built in). It floats as an inset panel, `--inset` from the edges.
+- A dark section between light ones gets `slab`. It floats as an inset panel, `--inset` from the edges. The home page's `#standard` band is the exception: full-bleed and square, closing 48–64px under its last rule.
+- The home enquiry form is deliberately crisp: a 4px panel with a faint hairline, and 2px rectangular choice chips that fill obsidian when picked.
 - A dark section that opens a page and is followed by light content gets `slab-foot` (curved bottom).
 - The last dark section in `<main>` curves in at the top and runs into the footer, which then drops its own curve. This is automatic.
 - `bg-panel` sections become inset panels with the sand-to-sage wash.
