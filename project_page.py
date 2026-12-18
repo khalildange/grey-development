@@ -92,6 +92,11 @@ def stage_label(d):
 def target(d):
     """Delivery target. project.js replaces a month that has passed with "Schedule on request"."""
     st, raw = d['stage'], d['target']
+    # In planning or handed over, the stage label already says it; a word target such as
+    # PLANNING or COMPLETE would only repeat it (same rule as the home page cards).
+    settled = st >= 5 or (st == 0 and not d.get('stageLabel'))
+    if settled and not re.search(r'\d{4}$', raw.strip()):
+        return ''
     shown = raw.capitalize() if st in (0, 5) else 'Schedule on request'
     return f'<span data-raw="{e(raw)}" data-stage="{st}">{e(shown)}</span>'
 
@@ -132,7 +137,7 @@ def project_hero(d, index, total):
     cta = 'Enquire / Reserve' if d['status'] == 'selling' else 'Enquire'
     cells = [('Location', e(d['location'])), ('Typology', e(d['typology'])),
              ('Floor area', e(d.get('floorArea', 'On request'))),
-             ('Delivery', f'{e(stage_label(d))}<span class="sb-sub">{target(d)}</span>')]
+             ('Delivery', e(stage_label(d)) + (f'<span class="sb-sub">{target(d)}</span>' if target(d) else ''))]
     spec = ''.join(f'<div class="sb-cell"><dt>{k}</dt><dd>{v}</dd></div>' for k, v in cells)
     return f'''
     <section class="ph on-void" id="top" aria-labelledby="projectTitle">
@@ -195,7 +200,7 @@ def overview(d):
           </div>
         </div>
         <div class="ov-track reveal">
-          <div><h3 class="h3">Delivery stage</h3><p class="mono">{e(stage_label(d))} <span aria-hidden="true">/</span> {target(d)}</p></div>
+          <div><h3 class="h3">Delivery stage</h3><p class="mono">{e(stage_label(d))}{f' <span aria-hidden="true">/</span> {target(d)}' if target(d) else ''}</p></div>
           <div>{track(d)}</div>
         </div>
         <div class="ov-feats reveal">
