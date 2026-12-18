@@ -309,7 +309,7 @@ def finish_schedule(d):
                    f'<div class="fin-cols mono" aria-hidden="true"><span>Component</span><span>Specified standard</span></div><dl>{rows}</dl></div></div>')
     extra = ' Rows marked “As rendered” describe the artist’s impressions, which the brochure calls illustrative.' if rendered else ''
     return f'''
-    <section class="sec on-void" id="finishes" aria-labelledby="finTitle">
+    <section class="sec on-void slab arcs" id="finishes" aria-labelledby="finTitle">
       <div class="wrap">
         {head_block('03', 'Specifications', 'Materiality & Finish Schedule', 'The finish schedule a buyer signs in the sales office is the one installed at handover. Ask for it before you commit, and compare it on the day you collect the keys.', 'finTitle')}
         <div class="fin reveal" id="finishSchedule">
@@ -461,7 +461,7 @@ def project_gallery(d):
     note = ('All images are artist’s impressions from the brochure. Finishes, furnishings and landscaping may differ from what is delivered.'
             if all(m.get('kind', 'impression') == 'impression' for m in shots) else 'Captions say which images are photographs and which are artist’s impressions.')
     return f'''
-    <section class="sec on-void" id="gallery" aria-labelledby="galTitle">
+    <section class="sec on-void slab arcs arcs--bl" id="gallery" aria-labelledby="galTitle">
       <div class="wrap">
         {head_block('05', 'Gallery', 'Inside and out.', note, 'galTitle')}
         <div class="bento-grid">{figs}</div>

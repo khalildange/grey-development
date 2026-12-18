@@ -113,10 +113,33 @@ All tokens are CSS variables in `:root` at the top of `index.html`'s `<style>` (
 | `--bronze` | `#B89B72` | rules, fills, progress on light. Never text: 2.3:1 |
 | `--bronze-ink` | `#755C3D` | bronze text on light (5.5:1) |
 | `--bronze-lt` | `#C8A97E` | accent text, fills and hover on dark |
+| `--sand` / `--sage` | `#EDE3D3` / `#E2E5D8` | soft washes outside the brand manual: the enquiry form and the panel sections. Grounds only, never text. Every text colour above keeps 4.5:1 on them |
+| `--sage-deep` | `#4E5B47` | the low green glow in dark panels |
 
 Components do not use those directly. They read roles (`--fg`, `--fg-2`, `--fg-3`, `--bg`, `--card`, `--line`, `--accent`, `--accent-text`), and adding `class="on-void"` to a section re-points every role for a dark ground.
 
-Type: Cormorant Garamond for headlines (`.display` with `.h-hero`, `.h-page`, `.h-sec`, `.h-sub` or `.h-item`), Plus Jakarta Sans for body, IBM Plex Mono for specs, dates and section numbers (`.mono`, `.eyebrow`). Corners are 2px, hairlines 1px, and there are no shadows.
+Type: Cormorant Garamond for headlines (`.display` with `.h-hero`, `.h-page`, `.h-sec`, `.h-sub` or `.h-item`), Plus Jakarta Sans for body, IBM Plex Mono for specs, dates and section numbers (`.mono`, `.eyebrow`). Hairlines are 1px.
+
+Shape: nothing on the site is a sharp box. Use the radius tokens, never a raw number:
+
+| Token | Size | Use |
+|---|---|---|
+| `--r-pill` | 999px | buttons, chips, badges, status tags, segmented controls; `50%` for round icon buttons, slider knobs and dots |
+| `--r` | 20px | small surfaces: payment presets, the coordinates strip, the finish-schedule tab |
+| `--r-lg` | 28px | cards, images, the floor-plan canvas, the comparison slider, dialogs |
+| `--r-xl` | 28–52px, fluid | section-scale curves: hero bottoms, the ledger, inset panels, the footer top |
+
+Section shapes (section 12 of the styles in `index.html`):
+- A dark section between light ones gets `slab` (the home page's `#standard` has it built in). It floats as an inset panel, `--inset` from the edges.
+- A dark section that opens a page and is followed by light content gets `slab-foot` (curved bottom).
+- The last dark section in `<main>` curves in at the top and runs into the footer, which then drops its own curve. This is automatic.
+- `bg-panel` sections become inset panels with the sand-to-sage wash.
+- `arcs` adds the concentric-arc mark in the top-right corner; `arcs arcs--bl` puts it bottom-left. Use one per section at most.
+- The about photo is an arch (`.ab-photo`).
+
+The main menu and the project section links are floating pills. Their side offset and inner padding add up to the page gutter, so the logo and links never move when the menu changes shape. If you change `.wrap` padding, change `--hx`/`--hp` on `#siteHeader` and `.pn` to match.
+
+Shadows are used only on the floating pills (menu, section links, the mobile action bar) and the comparison knob.
 
 ## Site settings
 
