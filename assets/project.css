@@ -1,7 +1,7 @@
 /* Project detail pages (developments/<slug>/). Markup: project_page.py. Behaviour: project.js.
    Loaded after the shared inline styles, whose tokens and roles (--fg, --line, .on-void) it uses. */
 
-html { scroll-padding-top:9.75rem; }                      /* floating menu + section links */
+html { scroll-padding-top:9.25rem; }                      /* menu bar + floating section links */
 [hidden] { display:none !important; }
 .js .fp-unit:not(.is-on), .js .fp-panel:not(.is-on) { display:none; }
 html:not(.js) :is(.fp-tabs, .fp-levels, .fin-tabs, .fin-head, .pay-controls) { display:none; }
@@ -65,7 +65,7 @@ html:not(.js) :is(.fp-tabs, .fp-levels, .fin-tabs, .fin-head, .pay-controls) { d
 @media (min-width:1024px) and (max-width:1279px) { .sb-actions { flex-direction:column; justify-content:center; gap:.1rem; padding-block:.75rem; } }
 
 /* ---------- Section links ---------- */
-.pn { --hx:.5rem; --hp:.375rem; position:sticky; top:5.25rem; z-index:30; margin:.75rem var(--hx) 0; overflow:hidden; border:1px solid var(--line); border-radius:var(--r-pill);
+.pn { --hx:.5rem; --hp:.375rem; position:sticky; top:4.75rem; z-index:30; margin:.75rem var(--hx) 0; overflow:hidden; border:1px solid var(--line); border-radius:var(--r-pill);
       background:rgb(244 241 234 / .88); -webkit-backdrop-filter:blur(14px) saturate(1.2); backdrop-filter:blur(14px) saturate(1.2); box-shadow:0 10px 28px -16px rgba(17,18,17,.35); }
 @media (min-width:640px) { .pn { --hx:.75rem; --hp:.75rem; } }
 @media (min-width:1024px) { .pn { --hx:max(3.5rem, calc((100% - 1442px) / 2 + 3.5rem)); --hp:1.5rem; } }

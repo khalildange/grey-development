@@ -137,9 +137,15 @@ Section shapes (section 12 of the styles in `index.html`):
 - `arcs` adds the concentric-arc mark in the top-right corner; `arcs arcs--bl` puts it bottom-left. Use one per section at most.
 - The about photo is an arch (`.ab-photo`).
 
-The main menu and the project section links are floating pills. Their side offset and inner padding add up to the page gutter, so the logo and links never move when the menu changes shape. If you change `.wrap` padding, change `--hx`/`--hp` on `#siteHeader` and `.pn` to match.
+The main menu is a crisp full-width bar: a hairline over the hero, frosted obsidian once you scroll. Its Enquire button and menu button keep 2px corners on purpose. The project section links are a floating pill under it; its side offset and inner padding add up to the page gutter, so its links line up with the content. If you change `.wrap` padding, change `--hx`/`--hp` on `.pn` to match.
 
-Shadows are used only on the floating pills (menu, section links, the mobile action bar) and the comparison knob.
+Shadows are used only on the floating pills (section links, the mobile action bar) and the comparison knob.
+
+### Home hero
+
+A split canvas (section 5 of the styles, markup under `HERO` in `index.html`). From 1024px, an obsidian column (44%) holds the eyebrow, headline, CTAs and the slide index; the render fills the other 56% with nothing over the building except a caption strip at its foot. Below 1024px the render sits on top and the words follow.
+
+Each featured development is three matching pieces, in the same order: a `.hero-slide` image, a `.rail-item` in the index and a `.hero-cap` caption (status, title, brochure spec and its page link). To add or swap one, edit all three and the `0N / 03` counters. The index's progress line is the slideshow clock; the arrows, the index and the arrow keys all stop autoplay on the chosen slide.
 
 ## Site settings
 
