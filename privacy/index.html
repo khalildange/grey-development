@@ -87,8 +87,8 @@
       /* Supporting washes, outside the brand manual: soft grounds only, never type */
       --sand:#EDE3D3; --clay:#EBDCCF; --sage:#E2E5D8; --sage-deep:#4E5B47;
       /* Geometry: one curve family. Pills for controls, soft corners for surfaces, wide arcs for sections. */
-      --r-xs:6px; --r-sm:12px; --r:20px; --r-lg:28px; --r-xl:clamp(1.75rem, 1rem + 2.6vw, 3.25rem); --r-pill:999px;
-      --inset:clamp(.5rem, .15rem + 1.1vw, 1.25rem);   /* gap around inset panels and the floating bars */
+      --r-xs:2px; --r-sm:2px; --r:4px; --r-lg:4px; --r-xl:0px; --r-pill:2px;   /* crisp: 2px controls, 4px panels, square bands */
+      --inset:0px;                                      /* bands and bars run edge to edge */
       /* Motion */
       --sec:clamp(5rem, 3.4rem + 7vw, 9.5rem);
       --ease-out:cubic-bezier(.16,1,.3,1); --ease-std:cubic-bezier(.4,0,.2,1); --ease-inout:cubic-bezier(.65,0,.35,1);
@@ -170,7 +170,7 @@
     .btn-invert-secondary, .btn-line { border-color:rgb(200 169 126 / .6); color:var(--ink-light); }
     .btn-invert-secondary:hover, .btn-line:hover { background:var(--bronze-lt); border-color:var(--bronze-lt); color:var(--obsidian); }
     .btn-sm { min-height:2.625rem; padding:.55rem 1.25rem; font-size:.8125rem; }
-    .iconbtn { display:grid; place-items:center; width:2.75rem; height:2.75rem; border:1px solid var(--line-2); border-radius:50%; background:transparent; color:var(--fg); cursor:pointer;
+    .iconbtn { display:grid; place-items:center; width:2.75rem; height:2.75rem; border:1px solid var(--line-2); border-radius:var(--r-xs); background:transparent; color:var(--fg); cursor:pointer;
                transition:border-color var(--d-fast) var(--ease-std), color var(--d-fast) var(--ease-std); }
     .iconbtn:hover { border-color:var(--accent); color:var(--accent-text); }
 
@@ -329,8 +329,6 @@
     .card-go::after { content:""; position:absolute; inset:0; z-index:1; }           /* the whole card is the target */
     .card:has(.card-go:focus-visible) { outline:2px solid var(--accent-text); outline-offset:4px; }
     .card-go:focus-visible { outline:none; }
-    .card-brochure { position:relative; z-index:2; display:inline-flex; align-items:center; gap:.5rem; min-height:2.75rem; padding:0 .25rem; font-size:.8125rem; color:var(--fg-2); transition:color var(--d-fast) var(--ease-std); }
-    .card-brochure:hover { color:var(--fg); }
     @media (hover:hover) { .card:hover .card-media img, .gal:hover img { transform:scale(1.03); } }
     @media (min-width:768px) {
       .grid-cards { grid-template-columns:repeat(2, minmax(0,1fr)); }
@@ -369,7 +367,7 @@
     .compare-tag { position:absolute; top:1rem; padding:.4rem .8rem; border-radius:var(--r-pill); background:rgba(17,18,17,.78); font-family:var(--f-mono); font-size:.6875rem; line-height:1.3; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-light); }
     .compare-a .compare-tag { left:1rem; } .compare-b .compare-tag { right:1rem; }
     .compare-line { position:absolute; top:0; bottom:0; left:var(--pos); width:1px; background:var(--bronze-lt); pointer-events:none; }
-    .compare-knob { position:absolute; left:50%; top:50%; width:3rem; height:3rem; transform:translate(-50%,-50%); display:grid; place-items:center; border:1px solid var(--bronze-lt); border-radius:50%; background:rgba(17,18,17,.9); color:var(--bronze-lt); box-shadow:0 6px 20px rgba(17,18,17,.35);
+    .compare-knob { position:absolute; left:50%; top:50%; width:3rem; height:3rem; transform:translate(-50%,-50%); display:grid; place-items:center; border:1px solid var(--bronze-lt); border-radius:var(--r-xs); background:rgba(17,18,17,.9); color:var(--bronze-lt); box-shadow:0 6px 20px rgba(17,18,17,.35);
                     transition:background-color var(--d-base) var(--ease-std), color var(--d-base) var(--ease-std); }
     .compare:hover .compare-knob, .compare.is-dragging .compare-knob { background:var(--bronze-lt); color:var(--obsidian); }
     .compare input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none; }
@@ -435,13 +433,13 @@
     .form-ok { margin-top:1.5rem; padding:1.25rem 1.5rem; border-radius:var(--r); background:rgb(184 155 114 / .14); box-shadow:inset 3px 0 0 var(--accent); }
 
     /* Mobile action bar */
-    .actionbar { position:fixed; inset:auto var(--inset) calc(var(--inset) + env(safe-area-inset-bottom)); z-index:40; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); overflow:hidden;
-                 border:1px solid rgba(245,243,238,.1); border-radius:var(--r-pill); box-shadow:0 12px 32px -10px rgba(17,18,17,.55); background:var(--obsidian); transition:transform 420ms var(--ease-out), visibility 0s; }
+    .actionbar { position:fixed; inset:auto 0 0; z-index:40; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); overflow:hidden;
+                 border-top:1px solid rgba(245,243,238,.1); padding-bottom:env(safe-area-inset-bottom); background:var(--obsidian); transition:transform 420ms var(--ease-out), visibility 0s; }
     .actionbar a { display:flex; align-items:center; justify-content:center; gap:.5rem; min-height:3.5rem; font-size:.8125rem; font-weight:500; color:var(--ink-light); }
     .actionbar a + a { border-left:1px solid var(--line); }
     .actionbar a:last-child { background:var(--bronze-lt); color:var(--obsidian); }
     .actionbar a:focus-visible { outline-offset:-4px; }
-    .actionbar.is-off { transform:translateY(calc(100% + var(--inset) + env(safe-area-inset-bottom))); visibility:hidden; transition:transform 420ms var(--ease-out), visibility 0s 420ms; }
+    .actionbar.is-off { transform:translateY(100%); visibility:hidden; transition:transform 420ms var(--ease-out), visibility 0s 420ms; }
     @media (min-width:768px) { .actionbar { display:none; } }
 
     /* ============ 9. FOOTER ============ */
@@ -455,21 +453,6 @@
 
     /* ============ 10. DIALOGS ============ */
     dialog { color:var(--fg); }
-    .sheet { border:0; padding:0; margin:0; max-width:none; max-height:none; background:var(--bg); overflow:hidden; }
-    .sheet::backdrop { background:rgba(17,18,17,.72); animation:fadeIn var(--d-base) var(--ease-std) both; }
-    .sheet[open] { display:flex; flex-direction:column; }
-    .sheet--center { position:fixed; inset:0; margin:auto; width:min(68rem, calc(100vw - 2rem)); height:min(90dvh, calc(100dvh - 2rem)); border-radius:var(--r-lg); }
-    .sheet--center[open] { animation:riseIn 480ms var(--ease-out) both; }
-    @media (max-width:767px) { .sheet--center { width:100vw; height:100dvh; border-radius:0; } }
-    .sheet.is-closing { animation:sheetOut 200ms var(--ease-std) both; }
-    .sheet.is-closing::backdrop { opacity:0; transition:opacity 200ms; }
-    @keyframes sheetOut { to { opacity:0; } }
-    @keyframes riseIn { from { opacity:0; transform:translateY(12px); } }
-    @keyframes fadeIn { from { opacity:0; } }
-    .sheet-head { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:1.25rem clamp(1.25rem, 3vw, 2.5rem); border-bottom:1px solid var(--line); }
-    .sheet-body { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem); }
-    .sheet-foot { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding:1rem clamp(1.25rem, 3vw, 2.5rem); border-top:1px solid var(--line); }
-    @media (max-width:479px) { .sheet-foot .btn { flex:1 1 40%; padding-inline:.75rem; } .sheet-foot .btn-primary { flex-basis:100%; } }
     .ticks li { display:flex; gap:.9rem; font-size:.9375rem; line-height:1.6; color:var(--fg-2); }
     .ticks li::before { content:""; flex:none; width:.75rem; height:1px; margin-top:.8em; background:var(--accent); }
     .uspec { display:flex; justify-content:space-between; gap:1rem; padding:.65rem 0; border-bottom:1px solid var(--line); font-size:.875rem; line-height:1.5; }
@@ -504,7 +487,7 @@
     .ab-num { font-family:var(--f-display); font-weight:400; font-size:3.25rem; line-height:.85; letter-spacing:-.03em; color:var(--accent-text); font-variant-numeric:lining-nums; }
     .ab-rule { border-top:1px solid var(--line); }
     /* An arched window: the one shape on the site taken straight from the buildings */
-    .ab-photo { display:block; width:100%; height:auto; border-radius:50% 50% var(--r-lg) var(--r-lg) / 32% 32% var(--r-lg) var(--r-lg); }
+    .ab-photo { display:block; width:100%; height:auto; border-radius:var(--r-lg); }
     .ab-cap { margin-top:.85rem; font-family:var(--f-mono); font-size:.75rem; line-height:1.6; letter-spacing:.03em; color:var(--fg-3); }
     .ab-prose { max-width:44rem; font-size:1rem; line-height:1.75; color:var(--fg-2); }
     .ab-prose h2 { margin:2.5rem 0 .6rem; } .ab-prose h2:first-child { margin-top:0; }
@@ -516,10 +499,10 @@
     .ab-links a:hover { color:var(--accent-text); } .ab-links .ab-cap { margin-top:0; }
 
     /* ============ 12. SECTION SHAPES AND ORNAMENT ============ */
-    /* Dark bands between light ones float as inset panels with wide arcs at every corner. */
+    /* Every band runs edge to edge with square ends; --inset and --r-xl are 0 and kept as the one place to change that. */
     .slab { margin-inline:var(--inset); border-radius:var(--r-xl); }
-    /* The home page's standard band runs edge to edge, square, and closes 48-64px under its last rule. */
-    #standard { border-radius:0; padding-bottom:clamp(3rem, 2.4rem + 1.6vw, 4rem); }
+    /* The home page's standard band closes 48-64px under its last rule. */
+    #standard { padding-bottom:clamp(3rem, 2.4rem + 1.6vw, 4rem); }
     /* A dark band that ends a page curves in at the top and runs on into the footer. */
     main > .on-void:last-child { border-radius:var(--r-xl) var(--r-xl) 0 0; }
     /* A dark band that opens a page curves out at the bottom. */
@@ -563,7 +546,7 @@
       *, *::before, *::after, *::backdrop { animation-duration:.01ms !important; animation-iteration-count:1 !important; animation-delay:0ms !important; transition-duration:.01ms !important; transition-delay:0ms !important; }
     }
   </style>
-  <link rel="stylesheet" href="/assets/tailwind.css?v=5c866c7f" />
+  <link rel="stylesheet" href="/assets/tailwind.css?v=71c7e784" />
 </head>
 
 <body class="page-privacy">

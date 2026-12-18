@@ -178,8 +178,8 @@
       /* Supporting washes, outside the brand manual: soft grounds only, never type */
       --sand:#EDE3D3; --clay:#EBDCCF; --sage:#E2E5D8; --sage-deep:#4E5B47;
       /* Geometry: one curve family. Pills for controls, soft corners for surfaces, wide arcs for sections. */
-      --r-xs:6px; --r-sm:12px; --r:20px; --r-lg:28px; --r-xl:clamp(1.75rem, 1rem + 2.6vw, 3.25rem); --r-pill:999px;
-      --inset:clamp(.5rem, .15rem + 1.1vw, 1.25rem);   /* gap around inset panels and the floating bars */
+      --r-xs:2px; --r-sm:2px; --r:4px; --r-lg:4px; --r-xl:0px; --r-pill:2px;   /* crisp: 2px controls, 4px panels, square bands */
+      --inset:0px;                                      /* bands and bars run edge to edge */
       /* Motion */
       --sec:clamp(5rem, 3.4rem + 7vw, 9.5rem);
       --ease-out:cubic-bezier(.16,1,.3,1); --ease-std:cubic-bezier(.4,0,.2,1); --ease-inout:cubic-bezier(.65,0,.35,1);
@@ -261,7 +261,7 @@
     .btn-invert-secondary, .btn-line { border-color:rgb(200 169 126 / .6); color:var(--ink-light); }
     .btn-invert-secondary:hover, .btn-line:hover { background:var(--bronze-lt); border-color:var(--bronze-lt); color:var(--obsidian); }
     .btn-sm { min-height:2.625rem; padding:.55rem 1.25rem; font-size:.8125rem; }
-    .iconbtn { display:grid; place-items:center; width:2.75rem; height:2.75rem; border:1px solid var(--line-2); border-radius:50%; background:transparent; color:var(--fg); cursor:pointer;
+    .iconbtn { display:grid; place-items:center; width:2.75rem; height:2.75rem; border:1px solid var(--line-2); border-radius:var(--r-xs); background:transparent; color:var(--fg); cursor:pointer;
                transition:border-color var(--d-fast) var(--ease-std), color var(--d-fast) var(--ease-std); }
     .iconbtn:hover { border-color:var(--accent); color:var(--accent-text); }
 
@@ -420,8 +420,6 @@
     .card-go::after { content:""; position:absolute; inset:0; z-index:1; }           /* the whole card is the target */
     .card:has(.card-go:focus-visible) { outline:2px solid var(--accent-text); outline-offset:4px; }
     .card-go:focus-visible { outline:none; }
-    .card-brochure { position:relative; z-index:2; display:inline-flex; align-items:center; gap:.5rem; min-height:2.75rem; padding:0 .25rem; font-size:.8125rem; color:var(--fg-2); transition:color var(--d-fast) var(--ease-std); }
-    .card-brochure:hover { color:var(--fg); }
     @media (hover:hover) { .card:hover .card-media img, .gal:hover img { transform:scale(1.03); } }
     @media (min-width:768px) {
       .grid-cards { grid-template-columns:repeat(2, minmax(0,1fr)); }
@@ -460,7 +458,7 @@
     .compare-tag { position:absolute; top:1rem; padding:.4rem .8rem; border-radius:var(--r-pill); background:rgba(17,18,17,.78); font-family:var(--f-mono); font-size:.6875rem; line-height:1.3; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-light); }
     .compare-a .compare-tag { left:1rem; } .compare-b .compare-tag { right:1rem; }
     .compare-line { position:absolute; top:0; bottom:0; left:var(--pos); width:1px; background:var(--bronze-lt); pointer-events:none; }
-    .compare-knob { position:absolute; left:50%; top:50%; width:3rem; height:3rem; transform:translate(-50%,-50%); display:grid; place-items:center; border:1px solid var(--bronze-lt); border-radius:50%; background:rgba(17,18,17,.9); color:var(--bronze-lt); box-shadow:0 6px 20px rgba(17,18,17,.35);
+    .compare-knob { position:absolute; left:50%; top:50%; width:3rem; height:3rem; transform:translate(-50%,-50%); display:grid; place-items:center; border:1px solid var(--bronze-lt); border-radius:var(--r-xs); background:rgba(17,18,17,.9); color:var(--bronze-lt); box-shadow:0 6px 20px rgba(17,18,17,.35);
                     transition:background-color var(--d-base) var(--ease-std), color var(--d-base) var(--ease-std); }
     .compare:hover .compare-knob, .compare.is-dragging .compare-knob { background:var(--bronze-lt); color:var(--obsidian); }
     .compare input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none; }
@@ -526,13 +524,13 @@
     .form-ok { margin-top:1.5rem; padding:1.25rem 1.5rem; border-radius:var(--r); background:rgb(184 155 114 / .14); box-shadow:inset 3px 0 0 var(--accent); }
 
     /* Mobile action bar */
-    .actionbar { position:fixed; inset:auto var(--inset) calc(var(--inset) + env(safe-area-inset-bottom)); z-index:40; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); overflow:hidden;
-                 border:1px solid rgba(245,243,238,.1); border-radius:var(--r-pill); box-shadow:0 12px 32px -10px rgba(17,18,17,.55); background:var(--obsidian); transition:transform 420ms var(--ease-out), visibility 0s; }
+    .actionbar { position:fixed; inset:auto 0 0; z-index:40; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); overflow:hidden;
+                 border-top:1px solid rgba(245,243,238,.1); padding-bottom:env(safe-area-inset-bottom); background:var(--obsidian); transition:transform 420ms var(--ease-out), visibility 0s; }
     .actionbar a { display:flex; align-items:center; justify-content:center; gap:.5rem; min-height:3.5rem; font-size:.8125rem; font-weight:500; color:var(--ink-light); }
     .actionbar a + a { border-left:1px solid var(--line); }
     .actionbar a:last-child { background:var(--bronze-lt); color:var(--obsidian); }
     .actionbar a:focus-visible { outline-offset:-4px; }
-    .actionbar.is-off { transform:translateY(calc(100% + var(--inset) + env(safe-area-inset-bottom))); visibility:hidden; transition:transform 420ms var(--ease-out), visibility 0s 420ms; }
+    .actionbar.is-off { transform:translateY(100%); visibility:hidden; transition:transform 420ms var(--ease-out), visibility 0s 420ms; }
     @media (min-width:768px) { .actionbar { display:none; } }
 
     /* ============ 9. FOOTER ============ */
@@ -546,21 +544,6 @@
 
     /* ============ 10. DIALOGS ============ */
     dialog { color:var(--fg); }
-    .sheet { border:0; padding:0; margin:0; max-width:none; max-height:none; background:var(--bg); overflow:hidden; }
-    .sheet::backdrop { background:rgba(17,18,17,.72); animation:fadeIn var(--d-base) var(--ease-std) both; }
-    .sheet[open] { display:flex; flex-direction:column; }
-    .sheet--center { position:fixed; inset:0; margin:auto; width:min(68rem, calc(100vw - 2rem)); height:min(90dvh, calc(100dvh - 2rem)); border-radius:var(--r-lg); }
-    .sheet--center[open] { animation:riseIn 480ms var(--ease-out) both; }
-    @media (max-width:767px) { .sheet--center { width:100vw; height:100dvh; border-radius:0; } }
-    .sheet.is-closing { animation:sheetOut 200ms var(--ease-std) both; }
-    .sheet.is-closing::backdrop { opacity:0; transition:opacity 200ms; }
-    @keyframes sheetOut { to { opacity:0; } }
-    @keyframes riseIn { from { opacity:0; transform:translateY(12px); } }
-    @keyframes fadeIn { from { opacity:0; } }
-    .sheet-head { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:1.25rem clamp(1.25rem, 3vw, 2.5rem); border-bottom:1px solid var(--line); }
-    .sheet-body { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem); }
-    .sheet-foot { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding:1rem clamp(1.25rem, 3vw, 2.5rem); border-top:1px solid var(--line); }
-    @media (max-width:479px) { .sheet-foot .btn { flex:1 1 40%; padding-inline:.75rem; } .sheet-foot .btn-primary { flex-basis:100%; } }
     .ticks li { display:flex; gap:.9rem; font-size:.9375rem; line-height:1.6; color:var(--fg-2); }
     .ticks li::before { content:""; flex:none; width:.75rem; height:1px; margin-top:.8em; background:var(--accent); }
     .uspec { display:flex; justify-content:space-between; gap:1rem; padding:.65rem 0; border-bottom:1px solid var(--line); font-size:.875rem; line-height:1.5; }
@@ -595,7 +578,7 @@
     .ab-num { font-family:var(--f-display); font-weight:400; font-size:3.25rem; line-height:.85; letter-spacing:-.03em; color:var(--accent-text); font-variant-numeric:lining-nums; }
     .ab-rule { border-top:1px solid var(--line); }
     /* An arched window: the one shape on the site taken straight from the buildings */
-    .ab-photo { display:block; width:100%; height:auto; border-radius:50% 50% var(--r-lg) var(--r-lg) / 32% 32% var(--r-lg) var(--r-lg); }
+    .ab-photo { display:block; width:100%; height:auto; border-radius:var(--r-lg); }
     .ab-cap { margin-top:.85rem; font-family:var(--f-mono); font-size:.75rem; line-height:1.6; letter-spacing:.03em; color:var(--fg-3); }
     .ab-prose { max-width:44rem; font-size:1rem; line-height:1.75; color:var(--fg-2); }
     .ab-prose h2 { margin:2.5rem 0 .6rem; } .ab-prose h2:first-child { margin-top:0; }
@@ -607,10 +590,10 @@
     .ab-links a:hover { color:var(--accent-text); } .ab-links .ab-cap { margin-top:0; }
 
     /* ============ 12. SECTION SHAPES AND ORNAMENT ============ */
-    /* Dark bands between light ones float as inset panels with wide arcs at every corner. */
+    /* Every band runs edge to edge with square ends; --inset and --r-xl are 0 and kept as the one place to change that. */
     .slab { margin-inline:var(--inset); border-radius:var(--r-xl); }
-    /* The home page's standard band runs edge to edge, square, and closes 48-64px under its last rule. */
-    #standard { border-radius:0; padding-bottom:clamp(3rem, 2.4rem + 1.6vw, 4rem); }
+    /* The home page's standard band closes 48-64px under its last rule. */
+    #standard { padding-bottom:clamp(3rem, 2.4rem + 1.6vw, 4rem); }
     /* A dark band that ends a page curves in at the top and runs on into the footer. */
     main > .on-void:last-child { border-radius:var(--r-xl) var(--r-xl) 0 0; }
     /* A dark band that opens a page curves out at the bottom. */
@@ -656,7 +639,7 @@
   </style>
 
   <!-- After the styles above on purpose: utilities win ties against the component classes. -->
-  <link rel="stylesheet" href="assets/tailwind.css?v=5c866c7f" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=71c7e784" />
 </head>
 
 <body>
@@ -771,7 +754,7 @@
 
     <!-- ============ 01 | DEVELOPMENTS ============
          The cards are the source for the development pages: build_pages.py reads their data-*
-         attributes, image, .card-loc, .card-desc and brochure link. -->
+         attributes, image, .card-loc and .card-desc. -->
     <section id="developments" class="sec">
       <span id="projects" aria-hidden="true"></span><!-- old links to /#projects land here -->
       <div class="wrap">
@@ -814,7 +797,6 @@
               </div>
               <div class="card-foot">
                 <a href="developments/eden-ii/" class="card-go">Explore development<span class="sr-only">: The Eden II</span> <svg class="ico nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                <a href="assets/brochures/eden-ii-brochure.pdf" data-title="The Eden II" class="brochure-trigger card-brochure"><span class="sr-only">The Eden II </span>Brochure <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
               </div>
             </div>
           </article>
@@ -837,7 +819,6 @@
               </div>
               <div class="card-foot">
                 <a href="developments/shafas-residences/" class="card-go">Explore development<span class="sr-only">: Shafa's Residences</span> <svg class="ico nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                <a href="assets/brochures/shafas-residences-brochure.pdf" data-title="Shafa's Residences" class="brochure-trigger card-brochure"><span class="sr-only">Shafa's Residences </span>Brochure <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
               </div>
             </div>
           </article>
@@ -860,7 +841,6 @@
               </div>
               <div class="card-foot">
                 <a href="developments/amrahs-villas/" class="card-go">Explore development<span class="sr-only">: Amrah's Villas</span> <svg class="ico nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                <a href="assets/brochures/amrahs-villas-brochure.pdf" data-title="Amrah's Villas" class="brochure-trigger card-brochure"><span class="sr-only">Amrah's Villas </span>Brochure <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
               </div>
             </div>
           </article>
@@ -883,7 +863,6 @@
               </div>
               <div class="card-foot">
                 <a href="developments/grey-oasis/" class="card-go">Explore development<span class="sr-only">: Grey Oasis</span> <svg class="ico nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                <a href="assets/brochures/grey-oasis-brochure.pdf" data-title="Grey Oasis" class="brochure-trigger card-brochure"><span class="sr-only">Grey Oasis </span>Brochure <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
               </div>
             </div>
           </article>
@@ -906,7 +885,6 @@
               </div>
               <div class="card-foot">
                 <a href="developments/grey-altura/" class="card-go">Explore development<span class="sr-only">: Grey Altura</span> <svg class="ico nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                <a href="assets/brochures/grey-altura-brochure.pdf" data-title="Grey Altura" class="brochure-trigger card-brochure"><span class="sr-only">Grey Altura </span>Brochure <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
               </div>
             </div>
           </article>
@@ -929,7 +907,6 @@
               </div>
               <div class="card-foot">
                 <a href="developments/eden-i/" class="card-go">Explore development<span class="sr-only">: Eden I</span> <svg class="ico nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                <a href="assets/brochures/eden-i-brochure.pdf" data-title="Eden I" class="brochure-trigger card-brochure"><span class="sr-only">Eden I </span>Brochure <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
               </div>
             </div>
           </article>
@@ -1130,30 +1107,6 @@
     </div>
   </footer>
 
-  <!-- ============ BROCHURE PREVIEW ============ -->
-  <dialog id="brochureModal" class="sheet sheet--center" aria-labelledby="brochureTitle">
-    <div class="sheet-head">
-      <div class="min-w-0">
-        <p class="eyebrow">Brochure Preview</p>
-        <h2 id="brochureTitle" class="display h-sub truncate" tabindex="-1">&mdash;</h2>
-      </div>
-      <button type="button" data-close class="iconbtn" aria-label="Close brochure preview"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-    </div>
-    <div class="relative flex-1 bg-panel">
-      <iframe id="brochureFrame" title="Brochure preview" class="absolute inset-0 w-full h-full" src="about:blank"></iframe>
-      <!-- For devices that can't render a PDF inline (most mobiles) -->
-      <div id="brochureFallback" class="hidden absolute inset-0 flex-col items-center justify-center text-center p-8 gap-5">
-        <img id="brochureCover" alt="" class="max-h-[40vh] w-auto" />
-        <p class="max-w-xs">Open the full brochure for floor plans and specifications.</p>
-        <a id="brochureOpen" href="#" target="_blank" rel="noopener" class="btn btn-secondary">Open full brochure <svg class="ico ico-14 nudge-ur" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-      </div>
-    </div>
-    <div class="sheet-foot">
-      <button id="brochureEnquire" type="button" class="btn btn-primary">Enquire</button>
-      <a id="brochureDownload" href="#" download class="btn btn-secondary">Download <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
-    </div>
-  </dialog>
-
   <!-- ============ MOBILE ACTION BAR (below 768px only) ============ -->
   <nav id="actionBar" class="actionbar on-void is-off" aria-label="Quick contact">
     <a href="https://wa.me/2348078963703?text=Hello%20GREY%20Development%2C%20I%27d%20like%20to%20enquire%20about%20your%20developments." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> WhatsApp</a>
@@ -1287,8 +1240,8 @@
     };
     form.querySelectorAll('input[name=intent]').forEach(r => r.addEventListener('change', syncProject));
 
-    // Other pages link here as /?interest=<topic or development>#contact, and the brochure
-    // preview passes a development name: either way, select the matching intent and project.
+    // Other pages link here as /?interest=<topic or development>#contact: select the matching
+    // intent and project.
     const preselect = (want) => {
       const w = (want || '').trim().toLowerCase();
       if (!w) return;
@@ -1343,12 +1296,6 @@
         formSuccess.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
       }, reduce ? 150 : 850);
     });
-
-    const goToForm = (project) => {
-      preselect(project);
-      document.getElementById('contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-      setTimeout(() => form.elements.name.focus({ preventScroll: true }), reduce ? 0 : 700);
-    };
 
     // ---------- Delivery target: never show a date that has already passed ----------
     // data-updated carries a target like "FEB 2027". Once that month is behind us and the
@@ -1445,52 +1392,6 @@
       ['pointerup', 'pointercancel'].forEach(n => box.addEventListener(n, () => box.classList.remove('is-dragging')));
       input.addEventListener('input', () => set(+input.value));                  // arrow keys, Home, End, Page Up/Down
       set(50);
-    })();
-
-    // ---------- Dialog ----------
-    // The brochure preview is a native <dialog>: the browser traps focus, makes the page behind inert,
-    // closes on Escape and returns focus to whatever opened them.
-    const dialogs = {
-      open(d) { d.classList.remove('is-closing'); if (!d.open) d.showModal(); },
-      close(d) {
-        if (!d.open) return Promise.resolve();
-        d.classList.add('is-closing');
-        return new Promise(res => setTimeout(() => { d.classList.remove('is-closing'); d.close(); res(); }, reduce ? 0 : 190));
-      }
-    };
-    document.querySelectorAll('dialog.sheet').forEach(d => {
-      d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) dialogs.close(d); });
-    });
-
-    // ---------- Brochure preview ----------
-    (() => {
-      const modal = document.getElementById('brochureModal');
-      const frame = document.getElementById('brochureFrame');
-      const fallback = document.getElementById('brochureFallback');
-      const cover = document.getElementById('brochureCover');
-      const titleEl = document.getElementById('brochureTitle');
-      let current = '';
-      document.addEventListener('click', (e) => {
-        const a = e.target.closest('.brochure-trigger');
-        if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault();
-        const href = a.getAttribute('href'), card = a.closest('.card');
-        current = a.dataset.title || '';
-        titleEl.textContent = current || 'Brochure';
-        document.getElementById('brochureDownload').href = href;
-        document.getElementById('brochureOpen').href = href;
-        // Inline PDF embedding is reliable on wide screens only; mobiles get a cover and a link.
-        const inline = window.matchMedia('(min-width: 768px)').matches;
-        frame.src = inline ? href + '#view=FitH' : 'about:blank';
-        frame.classList.toggle('hidden', !inline);
-        fallback.classList.toggle('hidden', inline); fallback.classList.toggle('flex', !inline);
-        if (!inline) { cover.src = card ? card.querySelector('img').getAttribute('src') : a.dataset.cover; cover.alt = current + ' cover'; }
-        dialogs.open(modal); titleEl.focus({ preventScroll: true });
-      });
-      modal.addEventListener('close', () => { frame.src = 'about:blank'; });
-      document.getElementById('brochureEnquire').addEventListener('click', () => {
-        Promise.all([...document.querySelectorAll('dialog.sheet[open]')].map(d => dialogs.close(d))).then(() => goToForm(current));
-      });
     })();
 
     // ---------- Mobile action bar: after the hero, and out of the way of the form and footer ----------

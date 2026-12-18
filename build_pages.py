@@ -164,7 +164,7 @@ def render(only=()):
 
 
 def card_html(d, wide):
-    """A home page card. The filter, delivery bar and brochure preview scripts read its attributes."""
+    """A home page card. The filter and delivery bar scripts read its attributes."""
     c, kind = d['cover'], d['cover'].get('kind')
     w, h = img_size(ROOT / c['src'])
     sset = f' srcset="{c["src"]} 1100w, {c["srcLarge"]} 2000w" sizes="(min-width:768px) {58 if wide else 46}vw, 92vw"' if c.get('srcLarge') else ''
@@ -192,7 +192,6 @@ def card_html(d, wide):
               </div>
               <div class="card-foot">
                 <a href="developments/{d['slug']}/" class="card-go">Explore development<span class="sr-only">: {name}</span> {svg(' nudge-r', '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>')}</a>
-                <a href="{d['brochure']}" data-title="{html.escape(d['name']).replace('&#x27;', "'")}" class="brochure-trigger card-brochure"><span class="sr-only">{name} </span>Brochure {svg('', '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>')}</a>
               </div>
             </div>
           </article>

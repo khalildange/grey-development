@@ -120,27 +120,27 @@ Components do not use those directly. They read roles (`--fg`, `--fg-2`, `--fg-3
 
 Type: Cormorant Garamond for headlines (`.display` with `.h-hero`, `.h-page`, `.h-sec`, `.h-sub` or `.h-item`), Plus Jakarta Sans for body, IBM Plex Mono for specs, dates and section numbers (`.mono`, `.eyebrow`). Hairlines are 1px.
 
-Shape: nothing on the site is a sharp box. Use the radius tokens, never a raw number:
+Shape: crisp and architectural, the same on every page. Use the radius tokens, never a raw number:
 
 | Token | Size | Use |
 |---|---|---|
-| `--r-pill` | 999px | buttons, chips, badges, status tags, segmented controls; `50%` for round icon buttons, slider knobs and dots |
-| `--r` | 20px | small surfaces: payment presets, the coordinates strip, the finish-schedule tab |
-| `--r-lg` | 28px | cards, images, the floor-plan canvas, the comparison slider, dialogs |
-| `--r-xl` | 28–52px, fluid | section-scale curves: hero bottoms, the ledger, inset panels, the footer top |
+| `--r-pill`, `--r-xs`, `--r-sm` | 2px | buttons, chips, badges, status tags, segmented controls, icon buttons, section links |
+| `--r`, `--r-lg` | 4px | cards, images, panels, the floor-plan canvas, the comparison slider, the ledger |
+| `--r-xl` | 0 | section bands, hero bottoms, the footer: square |
+
+Only the 6px status dots and slider knobs stay round. `--inset` is 0, so every band and bar runs edge to edge; the old curved, inset look comes back by changing these tokens in `index.html`, nothing else.
 
 Section shapes (section 12 of the styles in `index.html`):
-- A dark section between light ones gets `slab`. It floats as an inset panel, `--inset` from the edges. The home page's `#standard` band is the exception: full-bleed and square, closing 48–64px under its last rule.
-- The home enquiry form is deliberately crisp: a 4px panel with a faint hairline, and 2px rectangular choice chips that fill obsidian when picked.
-- A dark section that opens a page and is followed by light content gets `slab-foot` (curved bottom).
-- The last dark section in `<main>` curves in at the top and runs into the footer, which then drops its own curve. This is automatic.
-- `bg-panel` sections become inset panels with the sand-to-sage wash.
-- `arcs` adds the concentric-arc mark in the top-right corner; `arcs arcs--bl` puts it bottom-left. Use one per section at most.
-- The about photo is an arch (`.ab-photo`).
+- `slab`, `slab-foot` and `bg-panel` still mark dark and washed bands; they render full-bleed and square.
+- The home page's `#standard` band closes 48–64px under its last rule.
+- The home enquiry form is a 4px panel with a faint hairline; its choice chips fill obsidian when picked. Placeholders are 38% ink.
+- `arcs` adds the concentric-arc line drawing in the top-right corner; `arcs arcs--bl` puts it bottom-left. Use one per section at most.
 
-The main menu is a crisp full-width bar: a hairline over the hero, frosted obsidian once you scroll. Its Enquire button and menu button keep 2px corners on purpose. The project section links are a floating pill under it; its side offset and inner padding add up to the page gutter, so its links line up with the content. If you change `.wrap` padding, change `--hx`/`--hp` on `.pn` to match.
+The main menu is a full-width bar: a hairline over the hero, frosted obsidian once you scroll. The project section links are a full-width bar under it that shares the page gutter, and the mobile contact bar docks to the bottom edge.
 
-Shadows are used only on the floating pills (section links, the mobile action bar) and the comparison knob.
+Shadows are used only on the comparison knob.
+
+Home cards end with one link, Explore development. Brochure downloads live on each project page.
 
 ### Home hero
 
