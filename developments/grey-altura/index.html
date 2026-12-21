@@ -313,7 +313,7 @@
     .grid-cards { display:grid; column-gap:clamp(1.25rem, .6rem + 1.6vw, 2rem); margin-top:2rem; transition:opacity 240ms var(--ease-std); }
     .grid-cards.is-switching { opacity:0; }
     .card { position:relative; display:flex; flex-direction:column; margin-bottom:clamp(1.25rem, .6rem + 1.6vw, 2rem); background:var(--card); border-radius:var(--r-lg); overflow:hidden; isolation:isolate; }
-    .card.is-filtered-hidden { display:none; }
+    .card.is-filtered-hidden { display:none !important; }      /* the wide-screen card layouts below set display too */
     .card-media { position:relative; overflow:hidden; background:#CFC9BD; }
     .card-media::before { content:""; display:block; padding-top:62.5%; }
     .card-media img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 700ms ease-out; }
