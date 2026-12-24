@@ -523,14 +523,92 @@
     .form-ok { margin-top:1.5rem; padding:1.25rem 1.5rem; border-radius:var(--r); background:rgb(184 155 114 / .14); box-shadow:inset 3px 0 0 var(--accent); }
 
     /* Mobile action bar */
-    .actionbar { position:fixed; inset:auto var(--inset) calc(var(--inset) + env(safe-area-inset-bottom)); z-index:40; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); overflow:hidden;
-                 border:1px solid rgba(245,243,238,.1); border-radius:var(--r-pill); box-shadow:0 12px 32px -10px rgba(17,18,17,.55); background:var(--obsidian); transition:transform 420ms var(--ease-out), visibility 0s; }
-    .actionbar a { display:flex; align-items:center; justify-content:center; gap:.5rem; min-height:3.5rem; font-size:.8125rem; font-weight:500; color:var(--ink-light); }
-    .actionbar a + a { border-left:1px solid var(--line); }
-    .actionbar a:last-child { background:var(--bronze-lt); color:var(--obsidian); }
-    .actionbar a:focus-visible { outline-offset:-4px; }
-    .actionbar.is-off { transform:translateY(calc(100% + var(--inset) + env(safe-area-inset-bottom))); visibility:hidden; transition:transform 420ms var(--ease-out), visibility 0s 420ms; }
+    /* Phones: a docked thumb bar. It appears once the hero is behind you and steps aside for the
+       enquiry form, the footer and the on-screen keyboard. */
+    .actionbar { position:fixed; inset:auto 0 0; z-index:40; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.5rem;
+                 padding:.625rem .75rem max(10px, env(safe-area-inset-bottom)); border-top:1px solid rgba(245,243,238,.12); background:rgba(17,18,17,.96);
+                 -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); transition:transform 420ms var(--ease-out), visibility 0s; }
+    .actionbar a { display:flex; align-items:center; justify-content:center; gap:.5rem; min-height:2.875rem; border:1px solid rgba(245,243,238,.18); border-radius:var(--r-pill);
+                   font-size:.875rem; font-weight:500; color:var(--ink-light); }
+    .actionbar a:last-child { background:var(--bronze-lt); border-color:var(--bronze-lt); color:var(--obsidian); }
+    .actionbar a:focus-visible { outline-offset:2px; }
+    .actionbar.is-off { transform:translateY(100%); visibility:hidden; transition:transform 420ms var(--ease-out), visibility 0s 420ms; }
     @media (min-width:768px) { .actionbar { display:none; } }
+
+    /* ============ PHONES AND TABLETS (under 1024px) ============
+       Desktop is untouched: every rule here sits inside a max-width query. */
+    @media (max-width:1023.98px) {
+      /* A slim bar that is always solid, so the wordmark never sits on a busy render */
+      #siteHeader { background:rgba(17,18,17,.92); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom-color:rgba(245,243,238,.1); }
+      .navbar-inner, #siteHeader.scrolled .navbar-inner { height:3.75rem; }
+      .brand img { height:1.25rem; } .brand span { margin-top:.4rem; font-size:.5625rem; }
+
+      /* The menu fills the screen under the bar */
+      #mobileMenu { border-top:1px solid var(--line); background:var(--obsidian); }
+      #mobileMenu:not(.hidden) { height:calc(100dvh - 3.75rem); overflow-y:auto; overscroll-behavior:contain; }
+      .mm-in { display:flex; flex-direction:column; min-height:100%; }
+      #mobileMenu li a { display:flex; align-items:baseline; gap:1.1rem; padding:1.15rem 0; font-size:clamp(2.25rem, 1.6rem + 3vw, 3rem); line-height:1.05; }
+      .mm-i { flex:none; min-width:1.5rem; font-family:var(--f-mono); font-size:.6875rem; letter-spacing:.12em; color:var(--bronze-lt); }
+      .mm-quick { display:grid; gap:.25rem; margin-top:auto; padding:1.5rem 0 max(1.5rem, env(safe-area-inset-bottom)); border-top:1px solid var(--line); }
+      .mm-quick a { display:flex; align-items:center; gap:.75rem; min-height:3rem; font-size:.9375rem; color:var(--ink-light); }
+      .mm-quick .ico { color:var(--bronze-lt); }
+      html.menu-open { overflow:hidden; }
+
+      /* Hero: the render on top, the words and the two actions below, all inside one screen */
+      /* The whole hero fits in 100svh on a 667px-tall phone; on taller phones the next section shows below it. */
+      .hero-stage { height:40svh; min-height:15rem; touch-action:pan-y; }
+      .hero-panel { flex:1; padding:1.5rem 1.25rem 1.75rem; }
+      .hero-title { margin-top:1rem; font-size:clamp(2.1rem, 8.5vw, 2.75rem); line-height:1.06; }
+      .hero-lede { margin-top:1rem; font-size:.9375rem; line-height:1.6; color:#B5B0A6; }
+      .hero-ctas { margin-top:1.5rem; }
+      .hero-capbar { padding:0 1.25rem 1rem; }
+
+      .rows > div { padding:.6rem 0; }
+      .rows dd a:not([tabindex="-1"]) { padding:.625rem 0; background-origin:content-box; background-clip:content-box; }   /* 44px tall to the thumb */
+      .compare.is-easing .compare-a { transition:clip-path 480ms var(--ease-out); }
+      .compare.is-easing .compare-line { transition:left 480ms var(--ease-out); }
+    }
+    @media (min-width:640px) and (max-width:1023.98px) { .hero-panel { padding:2rem 2rem 0; } .hero-capbar { padding:0 2rem 1.5rem; } }
+
+    /* Phones (under 768px) */
+    .hero-prog { display:none; }
+    .compare-jump { display:none; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.5rem; margin-top:1rem; }
+    .compare-jump button { min-height:2.75rem; border:1px solid var(--field); border-radius:var(--r-pill); background:none; cursor:pointer; font-size:.8125rem; font-weight:500; color:var(--fg); }
+    .compare-jump button[aria-pressed="true"] { background:var(--fg); border-color:var(--fg); color:var(--bg); }
+    @media (max-width:1023.98px) { .compare-jump { display:grid; } }
+    @media (max-width:767.98px) {
+      .hero-index, .hero-arrows, .hero-cap-spec, .hv-x { display:none; }
+      .hero-ctas { flex-direction:column; align-items:stretch; gap:.5rem; }
+      .hero-cta { width:100%; min-height:3rem; }
+      .hero-ctas .hero-link { align-self:center; }
+      .hero-cap { flex-wrap:nowrap; }
+      /* Three bronze segments under the bar: where you are in the slideshow, and a tap to jump */
+      .hero-prog { position:absolute; z-index:2; top:3.75rem; left:1.25rem; right:.5rem; display:flex; align-items:center; gap:.375rem; }
+      .prog-seg { flex:1; position:relative; height:2.75rem; padding:0; border:0; background:none; cursor:pointer; }
+      .prog-seg i { position:absolute; left:0; right:0; top:50%; height:2px; margin-top:-1px; overflow:hidden; background:rgba(245,243,238,.28); }
+      .prog-seg i::after { content:""; position:absolute; inset:0; background:var(--bronze-lt); transform:scaleX(0); transform-origin:left; }
+      .prog-seg.is-active i::after { transform:none; }
+      #home.is-auto .prog-seg.is-active i::after { animation:railFill var(--hero-dur,7s) linear both; }
+      #home.is-held .prog-seg i::after { animation-play-state:paused !important; }
+      .prog-seg:focus-visible { outline-offset:-6px; }
+      .hero-prog .rail-toggle { margin-right:0; }
+
+      .tabs { scroll-snap-type:x proximity; scroll-padding-inline:0; } .tab { min-height:2.75rem; scroll-snap-align:start; }
+
+      /* The three pillars as compact rows: numeral left, words right */
+      .pillar { display:grid; grid-template-columns:3.25rem minmax(0,1fr); column-gap:1rem; padding:1.5rem 0; }
+      .pillar-num { grid-row:1 / span 2; font-size:2.5rem; line-height:.85; }
+      .pillar > :not(.pillar-num) { grid-column:2; }
+      .pillar > h3 { margin-top:0; }
+
+      .chips { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); }
+      .chips .choice:last-child:nth-child(odd) { grid-column:1 / -1; }
+      .chips .choice span { padding-inline:.75rem; }
+    }
+    @media (max-width:639.98px) {
+      .foot-grid { grid-template-columns:repeat(2, minmax(0,1fr)); gap:2.5rem 1.5rem; }
+      .foot-grid > :first-child, .foot-grid > :last-child { grid-column:1 / -1; }
+    }
 
     /* ============ 9. FOOTER ============ */
     .foot-grid { display:grid; gap:3rem 2rem; padding-bottom:4rem; }
@@ -638,7 +716,7 @@
   </style>
 
   <!-- After the styles above on purpose: utilities win ties against the component classes. -->
-  <link rel="stylesheet" href="assets/tailwind.css?v=71c7e784" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=ead47a7f" />
 </head>
 
 <body>
@@ -670,12 +748,18 @@
     </nav>
 
     <div id="mobileMenu" class="lg:hidden hidden">
-      <ul class="wrap pt-2 pb-8">
-        <li><a href="#developments" class="mobile-link">Projects</a></li>
-        <li><a href="/about/" class="mobile-link">About</a></li>
-        <li><a href="/invest/" class="mobile-link">Invest</a></li>
-        <li><a href="#contact" class="mobile-link">Enquire</a></li>
-      </ul>
+      <div class="wrap mm-in">
+        <ul class="pt-2">
+          <li><a href="#developments" class="mobile-link"><span class="mm-i" aria-hidden="true">01</span>Projects</a></li>
+          <li><a href="/about/" class="mobile-link"><span class="mm-i" aria-hidden="true">02</span>About</a></li>
+          <li><a href="/invest/" class="mobile-link"><span class="mm-i" aria-hidden="true">03</span>Invest</a></li>
+          <li><a href="#contact" class="mobile-link"><span class="mm-i" aria-hidden="true">04</span>Contact</a></li>
+        </ul>
+        <div class="mm-quick">
+          <a href="tel:+2348078963703"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call +234 807 896 3703</a>
+          <a href="https://wa.me/2348078963703?text=Hello%20GREY%20Development%2C%20I%27d%20like%20to%20enquire%20about%20your%20developments." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Chat on WhatsApp</a>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -728,19 +812,28 @@
           <img class="hero-slide" data-src="assets/projects/hero-grey-oasis-2000.webp" data-srcset="assets/projects/hero-grey-oasis-1100.webp 1100w, assets/projects/hero-grey-oasis-2000.webp 2000w" sizes="(min-width:1024px) 56vw, 100vw" width="2000" height="1040" alt="" decoding="async" />
           <div class="hero-shade"></div>
         </div>
+        <div class="hero-prog" role="group" aria-label="Featured developments, phone view">
+          <button type="button" class="prog-seg is-active" aria-label="The Eden II" aria-current="true"><i></i></button>
+          <button type="button" class="prog-seg" aria-label="Shafa&rsquo;s Residences"><i></i></button>
+          <button type="button" class="prog-seg" aria-label="Grey Oasis"><i></i></button>
+          <button type="button" class="rail-toggle" aria-label="Pause slideshow">
+            <svg class="ico i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+            <svg class="ico i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+          </button>
+        </div>
         <div class="hero-capbar">
           <div class="hero-caps">
             <div class="hero-cap is-active">
               <div class="hero-cap-text"><p class="hero-cap-meta">01 / 03 &middot; Now selling</p><p class="hero-cap-title">The Eden II</p><p class="hero-cap-spec">Katampe &middot; 280 m&sup2; &middot; 4 bed</p></div>
-              <a href="developments/eden-ii/" class="hero-view" aria-label="View project: The Eden II">View Project <svg class="ico nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a href="developments/eden-ii/" class="hero-view" aria-label="View project: The Eden II"><span>View<span class="hv-x"> Project</span></span> <svg class="ico nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
             </div>
             <div class="hero-cap">
               <div class="hero-cap-text"><p class="hero-cap-meta">02 / 03 &middot; Now selling</p><p class="hero-cap-title">Shafa&rsquo;s Residences</p><p class="hero-cap-spec">Katampe &middot; 267 m&sup2; &middot; 4 bed</p></div>
-              <a href="developments/shafas-residences/" class="hero-view" aria-label="View project: Shafa&rsquo;s Residences">View Project <svg class="ico nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a href="developments/shafas-residences/" class="hero-view" aria-label="View project: Shafa&rsquo;s Residences"><span>View<span class="hv-x"> Project</span></span> <svg class="ico nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
             </div>
             <div class="hero-cap">
               <div class="hero-cap-text"><p class="hero-cap-meta">03 / 03 &middot; Coming soon</p><p class="hero-cap-title">Grey Oasis</p><p class="hero-cap-spec">Kaduna &middot; 4-bed townhouses</p></div>
-              <a href="developments/grey-oasis/" class="hero-view" aria-label="View project: Grey Oasis">View Project <svg class="ico nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a href="developments/grey-oasis/" class="hero-view" aria-label="View project: Grey Oasis"><span>View<span class="hv-x"> Project</span></span> <svg class="ico nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
             </div>
           </div>
           <div class="hero-arrows">
@@ -942,6 +1035,7 @@
               <div class="compare-line" aria-hidden="true"><span class="compare-knob"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
               <input type="range" min="0" max="100" value="50" step="5" aria-label="Compare the Eden I rendering with the delivered homes" />
             </div>
+            <div class="compare-jump"><button type="button" data-pos="100" aria-pressed="false">View rendering</button><button type="button" data-pos="0" aria-pressed="false">View delivered</button></div>
             <figcaption class="figcap">Eden I, Katampe. Left, the brochure rendering. Right, reserved for the handover photograph.</figcaption>
           </figure><!-- COMPARE:end -->
         </div>
@@ -1029,12 +1123,12 @@
             </div>
             <div class="field">
               <label for="phone" class="label">Phone <small aria-hidden="true">*</small></label>
-              <input id="phone" name="phone" type="tel" required autocomplete="tel" class="input" placeholder="080..." aria-describedby="formError" />
+              <input id="phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" class="input" placeholder="080..." aria-describedby="formError" />
             </div>
           </div>
           <div class="field">
             <label for="email" class="label">Email <small aria-hidden="true">*</small></label>
-            <input id="email" name="email" type="email" required autocomplete="email" class="input" placeholder="you@example.com" aria-describedby="formError" />
+            <input id="email" name="email" type="email" inputmode="email" required autocomplete="email" class="input" placeholder="you@example.com" aria-describedby="formError" />
           </div>
           <fieldset class="field">
             <legend class="label">Preferred contact <small>(optional)</small></legend>
@@ -1109,7 +1203,6 @@
   <!-- ============ MOBILE ACTION BAR (below 768px only) ============ -->
   <nav id="actionBar" class="actionbar on-void is-off" aria-label="Quick contact">
     <a href="https://wa.me/2348078963703?text=Hello%20GREY%20Development%2C%20I%27d%20like%20to%20enquire%20about%20your%20developments." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> WhatsApp</a>
-    <a href="tel:+2348078963703"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call</a>
     <a href="#contact">Enquire</a>
   </nav>
 
@@ -1131,26 +1224,36 @@
     // Re-sync after a deep-link jump or a restored scroll position.
     ['load', 'pageshow', 'hashchange'].forEach(ev => window.addEventListener(ev, onScroll));
 
+    // Full-screen menu under 1024px: the page behind it is locked, Escape closes it, and Tab stays inside the bar and the menu.
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     const setMenu = (open) => {
       mobileMenu.classList.toggle('hidden', !open);
+      document.documentElement.classList.toggle('menu-open', open);
       menuBtn.setAttribute('aria-expanded', String(open));
       menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       document.querySelector('#menuIcon path').setAttribute('d', open ? 'M6 6l12 12M18 6 6 18' : 'M4 8h16M4 16h16');
     };
     menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
-    document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) { setMenu(false); menuBtn.focus(); }
+      if (mobileMenu.classList.contains('hidden')) return;
+      if (e.key === 'Escape') { setMenu(false); menuBtn.focus(); return; }
+      if (e.key !== 'Tab') return;
+      const f = [...header.querySelectorAll('a[href], button')].filter(el => el.getClientRects().length);
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
+    matchMedia('(min-width:1024px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
     // ---------- Hero slideshow ----------
     // The progress bar's own CSS animation is the clock: when it ends, the next slide shows.
     // Pausing freezes the bar, and playing carries on from where it stopped.
     (() => {
       const home = document.getElementById('home');
-      const toggle = document.getElementById('heroToggle');
+      const toggles = [...home.querySelectorAll('.rail-toggle')];
+      const segs = [...home.querySelectorAll('.prog-seg')];
       const slides = [...home.querySelectorAll('.hero-slide')];
       const items = [...home.querySelectorAll('.rail-item')];
       const caps = [...home.querySelectorAll('.hero-cap')];
@@ -1160,6 +1263,7 @@
         i = (n + slides.length) % slides.length; load(slides[i]);
         slides.forEach((el, k) => el.classList.toggle('is-active', k === i));
         caps.forEach((el, k) => el.classList.toggle('is-active', k === i));
+        segs.forEach((el, k) => { el.classList.toggle('is-active', k === i); if (k === i) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
         items.forEach((el, k) => {
           el.classList.toggle('is-active', k === i);
           const b = el.querySelector('.rail-btn');
@@ -1178,8 +1282,7 @@
       const setPlaying = (on) => {
         playing = on;
         if (on) home.classList.add('is-auto');
-        toggle.classList.toggle('is-paused', !on);
-        toggle.setAttribute('aria-label', on ? 'Pause slideshow' : 'Play slideshow');
+        toggles.forEach(t => { t.classList.toggle('is-paused', !on); t.setAttribute('aria-label', on ? 'Pause slideshow' : 'Play slideshow'); });
         sync(); tick();
       };
       home.addEventListener('animationend', (e) => { if (e.animationName === 'railFill' && playing && !reduce) advance(); });
@@ -1193,7 +1296,18 @@
           if (e.target.closest('.rail-items')) items[i].querySelector('.rail-btn').focus();
         }
       });
-      toggle.addEventListener('click', () => setPlaying(!playing));
+      segs.forEach((el, k) => el.addEventListener('click', () => choose(k)));
+      toggles.forEach(t => t.addEventListener('click', () => setPlaying(!playing)));
+      // Swipe the render left or right to change development; up and down still scroll the page.
+      const stage = document.getElementById('heroStage');
+      let sx = null, sy = 0;
+      stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+      stage.addEventListener('pointerup', (e) => {
+        if (sx === null) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) choose(i + (dx < 0 ? 1 : -1));
+      });
+      stage.addEventListener('pointercancel', () => { sx = null; });
       document.addEventListener('visibilitychange', sync);
       requestAnimationFrame(() => requestAnimationFrame(() => home.classList.add('kb-on')));
       setPlaying(false);
@@ -1389,18 +1503,36 @@
       box.addEventListener('pointermove', (e) => { if (box.classList.contains('is-dragging')) at(e); });
       ['pointerup', 'pointercancel'].forEach(n => box.addEventListener(n, () => box.classList.remove('is-dragging')));
       input.addEventListener('input', () => set(+input.value));                  // arrow keys, Home, End, Page Up/Down
+      // Phones: two buttons under the frame show either side whole, for anyone who would rather tap than drag.
+      const jumps = [...document.querySelectorAll('.compare-jump button')];
+      let ease = 0;
+      jumps.forEach(b => b.addEventListener('click', () => {
+        box.classList.add('is-easing'); clearTimeout(ease); ease = setTimeout(() => box.classList.remove('is-easing'), 520);
+        set(+b.dataset.pos);
+        jumps.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+      }));
+      const unpress = () => jumps.forEach(o => o.setAttribute('aria-pressed', 'false'));
+      box.addEventListener('pointerdown', unpress); input.addEventListener('input', unpress);
       set(50);
     })();
 
     // ---------- Mobile action bar: after the hero, and out of the way of the form and footer ----------
+    // Shown once the page has moved 300px; hidden over the form and footer, and while a field has focus (the keyboard is up).
     (() => {
       const bar = document.getElementById('actionBar');
       const inView = new Set();
+      let typing = false;
+      const sync = () => bar.classList.toggle('is-off', window.scrollY < 300 || inView.size > 0 || typing);
       const io = new IntersectionObserver((ents) => {
         ents.forEach(e => e.isIntersecting ? inView.add(e.target) : inView.delete(e.target));
-        bar.classList.toggle('is-off', inView.size > 0);
+        sync();
       }, { threshold: 0.01 });
-      [document.getElementById('home'), document.getElementById('contact'), document.querySelector('footer')].forEach(el => io.observe(el));
+      [document.getElementById('contact'), document.querySelector('footer')].forEach(el => io.observe(el));
+      const field = (t) => t.matches && t.matches('input:not([type=radio]):not([type=checkbox]):not([type=range]), textarea, select');
+      document.addEventListener('focusin', (e) => { if (field(e.target)) { typing = true; sync(); } });
+      document.addEventListener('focusout', (e) => { if (field(e.target)) { typing = false; sync(); } });
+      window.addEventListener('scroll', sync, { passive: true });
+      sync();
     })();
 
     // ---------- Scrollspy ----------

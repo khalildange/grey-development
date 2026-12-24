@@ -44,14 +44,25 @@ PAGE_SCRIPT = r'''  <script>
     (() => {
       const header = document.getElementById('siteHeader');
       const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+      // Same full-screen menu as the home page: page locked behind it, Escape closes, Tab stays inside.
       const setMenu = (open) => {
         menu.classList.toggle('hidden', !open);
+        document.documentElement.classList.toggle('menu-open', open);
         menuBtn.setAttribute('aria-expanded', String(open));
         menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         menuBtn.querySelector('path').setAttribute('d', open ? 'M6 6l12 12M18 6 6 18' : 'M4 8h16M4 16h16');
       };
       menuBtn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
-      document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !menu.classList.contains('hidden')) { setMenu(false); menuBtn.focus(); } });
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (ev) => {
+        if (menu.classList.contains('hidden')) return;
+        if (ev.key === 'Escape') { setMenu(false); menuBtn.focus(); return; }
+        if (ev.key !== 'Tab') return;
+        const f = [...header.querySelectorAll('a[href], button')].filter(el => el.getClientRects().length);
+        if (ev.shiftKey && document.activeElement === f[0]) { ev.preventDefault(); f[f.length - 1].focus(); }
+        else if (!ev.shiftKey && document.activeElement === f[f.length - 1]) { ev.preventDefault(); f[0].focus(); }
+      });
+      matchMedia('(min-width:1024px)').addEventListener('change', (ev) => { if (ev.matches) setMenu(false); });
 
       // Delivery target: never show a date that has already passed (same rule as the home page)
       const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -402,7 +413,10 @@ def compare_block(cfg):
             f'              <div class="compare-a">{img}<span class="compare-tag">Rendering</span></div>\n'
             f'              <div class="compare-line" aria-hidden="true"><span class="compare-knob">{knob}</span></div>\n'
             '              <input type="range" min="0" max="100" value="50" step="5" aria-label="Compare the Eden I rendering with the delivered homes" />\n'
-            f'            </div>\n            <figcaption class="figcap">{cap}</figcaption>\n          </figure>')
+            '            </div>\n'
+            '            <div class="compare-jump"><button type="button" data-pos="100" aria-pressed="false">View rendering</button>'
+            '<button type="button" data-pos="0" aria-pressed="false">View delivered</button></div>\n'
+            f'            <figcaption class="figcap">{cap}</figcaption>\n          </figure>')
 
 
 def fix_img_sizes(src):

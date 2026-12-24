@@ -542,9 +542,9 @@ def enquiry_band(d):
             <div class="field"><label class="label" for="fDev">Development</label><input class="input" id="fDev" name="project" type="text" value="{e(name)}" readonly /></div>
             <div class="field"><label class="label" for="fUnit">Home</label><select class="input" id="fUnit" name="unit">{opts}</select></div>
             <div class="field"><label class="label" for="fName">Full name <small aria-hidden="true">*</small></label><input class="input" id="fName" name="name" type="text" required autocomplete="name" placeholder="Your name" aria-describedby="fError" /></div>
-            <div class="field"><label class="label" for="fPhone">Phone <small aria-hidden="true">*</small></label><input class="input" id="fPhone" name="phone" type="tel" required autocomplete="tel" placeholder="080..." aria-describedby="fError" /></div>
+            <div class="field"><label class="label" for="fPhone">Phone <small aria-hidden="true">*</small></label><input class="input" id="fPhone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="080..." aria-describedby="fError" /></div>
           </div>
-          <div class="field"><label class="label" for="fEmail">Email <small aria-hidden="true">*</small></label><input class="input" id="fEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="fError" /></div>
+          <div class="field"><label class="label" for="fEmail">Email <small aria-hidden="true">*</small></label><input class="input" id="fEmail" name="email" type="email" inputmode="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="fError" /></div>
           <fieldset class="field"><legend class="label">Preferred contact <small>(optional)</small></legend><div class="segs">{prefs}</div></fieldset>
           <div class="field"><label class="label" for="fMessage">Message <small>(optional)</small></label><textarea class="input" id="fMessage" name="message" rows="5" placeholder="What would you like to know?"></textarea>
             <p class="note enq-added" id="fAdded" role="status"></p></div>

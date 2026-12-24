@@ -260,3 +260,12 @@ html:not(.js) :is(.fp-tabs, .fp-levels, .fin-tabs, .fin-head, .pay-controls) { d
 
 .dl-compare .compare { aspect-ratio:auto; height:min(72svh, 62vw); }
 @media (prefers-reduced-motion: reduce) { .dl-card:hover img, .nx-img, .ph-back:hover .ico { transform:none; } }
+
+/* Phones and tablets: the slimmer menu bar, thumb-sized slider handles, and no field under 16px (iOS zooms on those) */
+@media (max-width:1023.98px) {
+  html { scroll-padding-top:8.75rem; }
+  .pn { top:4.25rem; }
+  .rate input { font-size:1rem; }
+  .slide input::-webkit-slider-thumb { width:1.75rem; height:1.75rem; }
+  .slide input::-moz-range-thumb { width:1.625rem; height:1.625rem; }
+}

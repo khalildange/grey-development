@@ -139,7 +139,9 @@ Section shapes (section 12 of the styles in `index.html`):
 
 The main menu is a full-width bar: a hairline over the hero, frosted obsidian once you scroll; its buttons are pills like everywhere else. The project section links are a floating pill under it; its side offset and inner padding add up to the page gutter, so its links line up with the content. If you change `.wrap` padding, change `--hx`/`--hp` on `.pn` to match.
 
-Shadows are used only on the floating pills (section links, the mobile action bar) and the comparison knob.
+Shadows are used only on the floating pills (section links) and the comparison knob.
+
+Phones and tablets (under 1024px) have their own layer at the end of the shared styles in `index.html`, all inside max-width queries so desktop is untouched: a slim solid menu bar and a full-screen menu (page locked behind it, Escape closes, Tab stays inside, call and WhatsApp at the foot); a hero that fits one 667px-tall screen, with swipe between slides; and on phones (under 768px) three progress segments in place of the slide index, a docked WhatsApp / Enquire bar that hides over the form, the footer and while typing, pillars as compact rows, a two-column intent grid and footer, and tap buttons under the Eden I comparison. Form fields stay at 16px or more so iOS never zooms.
 
 Home cards end with one link, Explore development. Brochure downloads live on each project page.
 
