@@ -512,7 +512,7 @@
     /* A dark band that ends a page curves in at the top and runs on into the footer. */
     main > .on-void:last-child { border-radius:var(--r-xl) var(--r-xl) 0 0; }
     /* A dark band that opens a page curves out at the bottom. */
-    .slab-foot { border-radius:0 0 var(--r-xl) var(--r-xl); }
+    .slab-foot { border-radius:0; }      /* page heroes end square, like the home hero */
     footer.on-void { border-radius:var(--r-xl) var(--r-xl) 0 0; }
     main:has(> .on-void:last-child) + footer.on-void { border-radius:0; }
     /* Arc lines: concentric quarter circles, a quiet architectural mark set in a corner */
@@ -552,7 +552,7 @@
       *, *::before, *::after, *::backdrop { animation-duration:.01ms !important; animation-iteration-count:1 !important; animation-delay:0ms !important; transition-duration:.01ms !important; transition-delay:0ms !important; }
     }
   </style>
-  <link rel="stylesheet" href="/assets/project.css?v=9a208496" />
+  <link rel="stylesheet" href="/assets/project.css?v=063d6f7b" />
   <link rel="stylesheet" href="/assets/tailwind.css?v=71c7e784" />
 </head>
 

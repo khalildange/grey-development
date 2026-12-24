@@ -127,11 +127,11 @@ Shape: nothing on the site is a sharp box, on any page. Use the radius tokens, n
 | `--r-pill` | 999px | buttons (the menu's Enquire and the hero buttons included), chips, badges, status tags, segmented controls; `50%` for round icon buttons, the hero arrows, slider knobs and dots |
 | `--r` | 20px | small surfaces: payment presets, the coordinates strip, the finish-schedule tab |
 | `--r-lg` | 28px | cards, images, the floor-plan canvas, the comparison slider |
-| `--r-xl` | 28–52px, fluid | section-scale curves: project page hero bottoms (the home hero is square), the ledger, inset panels, the enquiry form, the footer top |
+| `--r-xl` | 28–52px, fluid | section-scale curves: the ledger, inset panels, the enquiry form, the footer top |
 
 Section shapes (section 12 of the styles in `index.html`):
 - A dark section between light ones gets `slab` (the home page's `#standard` has it built in). It floats as an inset panel, `--inset` from the edges. `#standard` closes 48–64px under its last rule.
-- A dark section that opens a page and is followed by light content gets `slab-foot` (curved bottom).
+- A dark section that opens a page and is followed by light content gets `slab-foot` (square bottom, like every page hero).
 - The last dark section in `<main>` curves in at the top and runs into the footer, which then drops its own curve. This is automatic.
 - `bg-panel` sections become inset panels with the sand-to-sage wash. The home enquiry form is a curved sand-to-sage panel with a faint hairline; placeholders are 38% ink.
 - `arcs` adds the concentric-arc mark in the top-right corner; `arcs arcs--bl` puts it bottom-left. Use one per section at most.
