@@ -40,9 +40,30 @@ VIEWS = {
 }
 
 
+SUB_BAR = ('  <nav id="actionBar" class="actionbar on-void is-off" aria-label="Quick contact">'
+           '<a href="https://wa.me/2348078963703?text=Hello%20GREY%20Development%2C%20I%27d%20like%20to%20enquire%20about%20your%20developments." target="_blank" rel="noopener">'
+           '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> WhatsApp</a><a href="/#contact">Enquire</a></nav>')
+# Same rules as the home page: after 300px, never over the footer, never while typing.
+SUB_BAR_SCRIPT = r'''  <script>
+    (() => {
+      const bar = document.getElementById('actionBar'), foot = document.querySelector('footer');
+      let over = false, typing = false;
+      const sync = () => bar.classList.toggle('is-off', scrollY < 300 || over || typing);
+      new IntersectionObserver((ents) => { over = ents[0].isIntersecting; sync(); }, { threshold: 0.01 }).observe(foot);
+      const field = (t) => t instanceof HTMLElement && t.matches('input:not([type=radio]):not([type=checkbox]):not([type=range]), textarea, select');
+      document.addEventListener('focusin', (ev) => { if (field(ev.target)) { typing = true; sync(); } });
+      document.addEventListener('focusout', (ev) => { if (field(ev.target)) { typing = false; sync(); } });
+      addEventListener('scroll', sync, { passive: true });
+      sync();
+    })();
+  </script>'''
+
 PAGE_SCRIPT = r'''  <script>
     (() => {
       const header = document.getElementById('siteHeader');
+      // The bar is a touch taller at the top of the page and slims once it moves, on every page.
+      const onScroll = () => header.classList.toggle('scrolled', scrollY > 24);
+      onScroll(); addEventListener('scroll', onScroll, { passive: true });
       const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
       // Same full-screen menu as the home page: page locked behind it, Escape closes, Tab stays inside.
       const setMenu = (open) => {
@@ -300,6 +321,7 @@ def mark_active(header, href):
 
 
 def shell(title, desc, url, body, head, header, footer, ld, body_class='', noindex=False):
+    header = header.replace('class="scrolled ', 'class="solid scrolled ', 1)
     return f"""<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -336,8 +358,9 @@ def shell(title, desc, url, body, head, header, footer, ld, body_class='', noind
   </main>
 
 {footer}
-
+{SUB_BAR}
 {PAGE_SCRIPT}
+{SUB_BAR_SCRIPT}
 </body>
 </html>
 """
@@ -464,7 +487,8 @@ def main():
     head = (icon + fonts + "  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});v.updateCallbackDone.catch(function(){});}});</script>\n" + style + '\n  ' + rebase(css))
 
     header = rebase(between(src, '  <header id="siteHeader"', '</header>'))
-    # No hero to sit over here, so the bar starts in its scrolled (glass) state.
+    # No hero to sit over here, so the bar starts in its scrolled (glass) state. Pages without a hero
+    # also get "solid" (shell), which keeps the glass while the height follows the scroll like everywhere else.
     header = header.replace('class="fixed top-0 inset-x-0 z-50"', 'class="scrolled fixed top-0 inset-x-0 z-50"', 1)
     header = header.replace('href="/#home"', 'href="/"')
     footer = rebase(between(src, '  <footer class="on-void', '</footer>'))

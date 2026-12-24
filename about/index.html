@@ -177,7 +177,7 @@
     /* ============ 4. HEADER ============ */
     #siteHeader { --fg:var(--ink-light); --fg-3:var(--ink-light-2); --line:rgba(245,243,238,.14); --line-2:rgba(245,243,238,.32); --accent:var(--bronze-lt); --accent-text:var(--bronze-lt);
                   border-bottom:1px solid rgba(245,243,238,.08); transition:background-color 420ms var(--ease-std), border-color 420ms var(--ease-std); }
-    #siteHeader.scrolled, #siteHeader:has(#mobileMenu:not(.hidden)) { background:rgba(17,18,17,.92); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom-color:rgba(245,243,238,.1); }
+    #siteHeader.scrolled, #siteHeader.solid, #siteHeader:has(#mobileMenu:not(.hidden)) { background:rgba(17,18,17,.92); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom-color:rgba(245,243,238,.1); }
     .navbar-inner { height:4.75rem; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; transition:height var(--d-base) var(--ease-std); }
     @media (min-width:1024px) { .navbar-inner { display:grid; grid-template-columns:1fr auto 1fr; } .navbar-inner > .brand { justify-self:start; } .navbar-inner > :last-child { justify-self:end; } }
     #siteHeader.scrolled .navbar-inner { height:4rem; }
@@ -555,9 +555,8 @@
 
     /* Editorial pages: about, privacy, 404 */
     .ab-label { font-family:var(--f-mono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-text); }
-    .ab-h1, .ab-h2 { font-family:var(--f-display); font-weight:500; color:var(--fg); }
+    .ab-h1 { font-family:var(--f-display); font-weight:500; color:var(--fg); }
     .ab-h1 { font-size:clamp(2.6rem, 1.5rem + 4.4vw, 5.25rem); line-height:1; letter-spacing:-.028em; }
-    .ab-h2 { font-size:clamp(2.1rem, 1.5rem + 2.3vw, 3.25rem); line-height:1.05; letter-spacing:-.02em; }
     .ab-h3 { font-size:1.0625rem; line-height:1.45; font-weight:600; color:var(--fg); }
     .ab-lead { font-family:var(--f-display); font-size:clamp(1.5rem, 1.25rem + 1vw, 2rem); line-height:1.25; letter-spacing:-.01em; color:var(--fg); }
     .ab-body { font-size:1rem; line-height:1.7; color:var(--fg-2); }
@@ -629,7 +628,7 @@
 <body class="page-about">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:top-4 focus:left-4 focus:bg-void focus:text-offwhite focus:px-4 focus:py-2">Skip to content</a>
 
-  <header id="siteHeader" class="scrolled fixed top-0 inset-x-0 z-50">
+  <header id="siteHeader" class="solid scrolled fixed top-0 inset-x-0 z-50">
     <nav class="wrap" aria-label="Main">
       <div class="navbar-inner">
         <a href="/" class="brand" aria-label="GREY Development Limited — home">
@@ -688,7 +687,7 @@
     <section class="pb-20 sm:pb-28">
       <div class="wrap">
         <div class="ab-rule pt-10">
-          <h2 class="reveal ab-h2 mb-12">How we work</h2>
+          <h2 class="reveal display h-sec mb-12">How we work</h2>
           <ol class="reveal grid md:grid-cols-3 gap-x-12 gap-y-10" data-delay="1">
             <li class="ab-rule pt-6">
               <span class="ab-num block">01</span>
@@ -714,7 +713,7 @@
       <div class="wrap">
         <div class="ab-rule pt-10">
           <div class="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 lg:gap-16 mb-12">
-            <h2 class="reveal ab-h2">Services</h2>
+            <h2 class="reveal display h-sec">Services</h2>
             <p class="reveal ab-body max-w-xl" data-delay="1">We cover a development from land to estate management. Our clients are homeowners and investors.</p>
           </div>
           <div class="reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10" data-delay="1">
@@ -732,7 +731,7 @@
     <section class="pb-24 sm:pb-32">
       <div class="wrap">
         <div class="ab-rule pt-10 grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 lg:gap-16 items-end">
-          <h2 class="reveal ab-h2">Visit a development</h2>
+          <h2 class="reveal display h-sec">Visit a development</h2>
           <div class="reveal" data-delay="1">
             <p class="ab-body max-w-xl">Six developments across Abuja and Kaduna. Each one has its plans, specification and programme published.</p>
             <div class="flex flex-col sm:flex-row gap-3 mt-8">
@@ -790,10 +789,13 @@
       </div>
     </div>
   </footer>
-
+  <nav id="actionBar" class="actionbar on-void is-off" aria-label="Quick contact"><a href="https://wa.me/2348078963703?text=Hello%20GREY%20Development%2C%20I%27d%20like%20to%20enquire%20about%20your%20developments." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> WhatsApp</a><a href="/#contact">Enquire</a></nav>
   <script>
     (() => {
       const header = document.getElementById('siteHeader');
+      // The bar is a touch taller at the top of the page and slims once it moves, on every page.
+      const onScroll = () => header.classList.toggle('scrolled', scrollY > 24);
+      onScroll(); addEventListener('scroll', onScroll, { passive: true });
       const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
       // Same full-screen menu as the home page: page locked behind it, Escape closes, Tab stays inside.
       const setMenu = (open) => {
@@ -867,6 +869,19 @@
       } else {
         els.forEach(el => el.classList.add('is-visible'));
       }
+    })();
+  </script>
+  <script>
+    (() => {
+      const bar = document.getElementById('actionBar'), foot = document.querySelector('footer');
+      let over = false, typing = false;
+      const sync = () => bar.classList.toggle('is-off', scrollY < 300 || over || typing);
+      new IntersectionObserver((ents) => { over = ents[0].isIntersecting; sync(); }, { threshold: 0.01 }).observe(foot);
+      const field = (t) => t instanceof HTMLElement && t.matches('input:not([type=radio]):not([type=checkbox]):not([type=range]), textarea, select');
+      document.addEventListener('focusin', (ev) => { if (field(ev.target)) { typing = true; sync(); } });
+      document.addEventListener('focusout', (ev) => { if (field(ev.target)) { typing = false; sync(); } });
+      addEventListener('scroll', sync, { passive: true });
+      sync();
     })();
   </script>
 </body>

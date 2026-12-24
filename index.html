@@ -268,7 +268,7 @@
     /* ============ 4. HEADER ============ */
     #siteHeader { --fg:var(--ink-light); --fg-3:var(--ink-light-2); --line:rgba(245,243,238,.14); --line-2:rgba(245,243,238,.32); --accent:var(--bronze-lt); --accent-text:var(--bronze-lt);
                   border-bottom:1px solid rgba(245,243,238,.08); transition:background-color 420ms var(--ease-std), border-color 420ms var(--ease-std); }
-    #siteHeader.scrolled, #siteHeader:has(#mobileMenu:not(.hidden)) { background:rgba(17,18,17,.92); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom-color:rgba(245,243,238,.1); }
+    #siteHeader.scrolled, #siteHeader.solid, #siteHeader:has(#mobileMenu:not(.hidden)) { background:rgba(17,18,17,.92); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom-color:rgba(245,243,238,.1); }
     .navbar-inner { height:4.75rem; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; transition:height var(--d-base) var(--ease-std); }
     @media (min-width:1024px) { .navbar-inner { display:grid; grid-template-columns:1fr auto 1fr; } .navbar-inner > .brand { justify-self:start; } .navbar-inner > :last-child { justify-self:end; } }
     #siteHeader.scrolled .navbar-inner { height:4rem; }
@@ -646,9 +646,8 @@
 
     /* Editorial pages: about, privacy, 404 */
     .ab-label { font-family:var(--f-mono); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-text); }
-    .ab-h1, .ab-h2 { font-family:var(--f-display); font-weight:500; color:var(--fg); }
+    .ab-h1 { font-family:var(--f-display); font-weight:500; color:var(--fg); }
     .ab-h1 { font-size:clamp(2.6rem, 1.5rem + 4.4vw, 5.25rem); line-height:1; letter-spacing:-.028em; }
-    .ab-h2 { font-size:clamp(2.1rem, 1.5rem + 2.3vw, 3.25rem); line-height:1.05; letter-spacing:-.02em; }
     .ab-h3 { font-size:1.0625rem; line-height:1.45; font-weight:600; color:var(--fg); }
     .ab-lead { font-family:var(--f-display); font-size:clamp(1.5rem, 1.25rem + 1vw, 2rem); line-height:1.25; letter-spacing:-.01em; color:var(--fg); }
     .ab-body { font-size:1rem; line-height:1.7; color:var(--fg-2); }
