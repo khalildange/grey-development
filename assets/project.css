@@ -268,4 +268,52 @@ html:not(.js) :is(.fp-tabs, .fp-levels, .fin-tabs, .fin-head, .pay-controls) { d
   .rate input { font-size:1rem; }
   .slide input::-webkit-slider-thumb { width:1.75rem; height:1.75rem; }
   .slide input::-moz-range-thumb { width:1.625rem; height:1.625rem; }
+  .slide input { height:2.75rem; background-size:100% 6px; background-repeat:no-repeat; background-position:center; }
+
+  /* Steppers either side of each slider: nudge 5% or three months without dragging */
+  .slide-row { grid-column:1 / -1; display:grid; grid-template-columns:2.75rem minmax(0,1fr) 2.75rem; align-items:center; gap:.75rem; }
+  .slide-row input { grid-column:auto; }
+  .step { display:grid; place-items:center; width:2.75rem; height:2.75rem; border:1px solid var(--field); border-radius:50%; background:none; cursor:pointer; font-size:1.125rem; line-height:1; color:var(--fg); }
+  .step:disabled { opacity:.35; cursor:not-allowed; }
+
+  /* The figure that matters, pinned under the section links while the controls are on screen */
+  .pay-live { position:sticky; top:8.25rem; z-index:5; display:block; margin:0 0 1.5rem; padding:.85rem 1rem; border-radius:var(--r-sm); background:var(--obsidian); color:var(--ink-light);
+              box-shadow:0 10px 24px -14px rgba(17,18,17,.6); }
+  .pl-what { font-size:.6875rem; letter-spacing:.06em; text-transform:uppercase; color:var(--bronze-lt); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pl-figs { display:flex; justify-content:space-between; gap:1rem; margin-top:.35rem; }
+  .pl-figs p { min-width:0; } .pl-figs p + p { text-align:right; }
+  .pl-figs small { display:block; font-size:.75rem; color:rgba(245,243,238,.62); }
+  .pl-figs b { display:block; font-family:var(--f-mono); font-size:1.125rem; font-weight:500; font-variant-numeric:tabular-nums; color:var(--ink-light); }
+  .pl-figs p:first-child b { color:var(--bronze-lt); }
+
+  .vw-z { display:inline-block; min-width:3.25rem; font-size:.75rem; text-align:center; color:var(--ink-light); }
+}
+.step, .pay-live, .gal-n, .vw-z { display:none; }
+@media (min-width:1024px) { .slide-row { display:contents; } }
+@media (max-width:1023.98px) { .step { display:grid; } .pay-live { display:block; } .vw-z { display:inline-block; } }
+html.vw-open { overflow:hidden; }
+
+/* Phones (under 768px) */
+@media (max-width:767.98px) {
+  /* Hero: the render on top (42svh under the menu bar), the words and specs below it on obsidian */
+  .ph { min-height:0; }
+  .ph-img, .ph-scrim { bottom:auto; height:calc(3.75rem + 42svh); }
+  .ph-scrim { background:linear-gradient(to bottom, rgba(17,18,17,.72) 0, rgba(17,18,17,.3) 8.5rem, rgba(17,18,17,0) 13rem), linear-gradient(to top, rgba(17,18,17,.6) 0, rgba(17,18,17,0) 5rem); }
+  .ph-top { padding-top:4.25rem; }
+  .ph-copy { margin-top:calc(42svh - 3.25rem); padding-top:1.5rem; padding-bottom:1.75rem; }
+  .ph-copy h1 { font-size:clamp(2rem, 8.5vw, 2.6rem); }
+  .ph-intro { font-size:.9375rem; }
+  .sb { background:var(--obsidian); }
+  .sb-actions { flex-direction:column; align-items:stretch; gap:.25rem; }
+  .sb-actions .btn { width:100%; min-height:3rem; }
+  .sb-actions .sb-dl { align-self:center; }
+
+  /* Gallery: a swipeable strip, the next image peeking in */
+  .bento-grid { display:flex; gap:.75rem; margin-inline:-1.25rem; padding-inline:1.25rem; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:1.25rem; scrollbar-width:none; overscroll-behavior-x:contain; }
+  .bento-grid::-webkit-scrollbar { display:none; }
+  .bento { flex:0 0 85%; scroll-snap-align:start; }
+  .bento .gal, .bento.is-wide .gal { aspect-ratio:4/3; height:auto; }
+  .gal-n { display:block; margin-top:1rem; font-size:.75rem; letter-spacing:.06em; color:var(--fg-3); } .gal-n span { color:var(--accent-text); }
+
+  .nx-in { padding-bottom:3rem; }
 }

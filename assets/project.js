@@ -79,13 +79,16 @@
     return { select, place };
   };
 
+  const phone = () => matchMedia('(max-width:767.98px)').matches;
+
   // ---------- Floor plans ----------
   all('.fp-unit').forEach(unit => {
     const list = /** @type {HTMLElement|null} */ (unit.querySelector('.fp-levels'));
     const rooms = /** @type {HTMLDetailsElement[]} */ (all('.rooms', unit));
+    if (phone()) rooms.forEach(r => { r.open = false; });                 // phones: room lists start closed
     if (!list) return;
     // The drawing and its room schedule move together.
-    const levels = tabs(list, (i) => { if (rooms[i]) rooms.forEach((r, k) => { r.open = k === i; }); });
+    const levels = tabs(list, (i) => { if (!rooms[i]) return; const show = !phone() || rooms.some(r => r.open); rooms.forEach((r, k) => { r.open = show && k === i; }); });
     rooms.forEach((r, i) => r.addEventListener('click', (ev) => {
       if (!r.open && /** @type {HTMLElement} */ (ev.target).closest('summary')) { levels.select(i, true); rooms.forEach((o, k) => { if (k !== i) o.open = false; }); }
     }));
@@ -266,11 +269,29 @@
       summary = `${unit.name} at ${project.name}. Plan: ${shape}.` +
         (known ? ` Worked from ${official ? 'the published price' : 'a sample figure'} of ${money(total)}.` : ' Please confirm the official price.');
       /** @type {HTMLAnchorElement} */ (el('planWa')).href = project.wa + '?text=' + encodeURIComponent(`Hello GREY Development, I'd like to discuss a payment plan for the ${summary}`);
+      // The pinned figure on phones and tablets.
+      const freqWord = step === 3 ? 'Quarterly' : 'Monthly';
+      el('plWhat').textContent = `${unit.name} · ${title}`;
+      /** @type {[string, string]} */
+      const main = outright ? ['Paid at subscription', part(100)]
+        : published ? ['Then, in ' + plural(published.stages.length - 1, 'stage'), part(100 - d)]
+        : [`${count} ${freqWord.toLowerCase()} payments of`, part(each)];
+      el('plMainK').textContent = main[0]; el('plMain').textContent = main[1];
+      el('plDepBox').hidden = outright; el('plDep').textContent = part(d);
+      all('.step', box).forEach(b => {
+        const s = /** @type {HTMLInputElement} */ (el(b.dataset.for || '')), dir = +(b.dataset.dir || 0);
+        /** @type {HTMLButtonElement} */ (b).disabled = s.disabled || (dir < 0 ? +s.value <= +s.min : +s.value >= +s.max);
+      });
       clearTimeout(live);
       live = window.setTimeout(() => { el('lgLive').textContent = `${title}. ` + rows.map(r => `${r[0]} ${r[1]}`).join('. '); }, 600);
     };
 
     f.addEventListener('submit', ev => ev.preventDefault());
+    all('.step', box).forEach(b => b.addEventListener('click', () => {
+      const s = /** @type {HTMLInputElement} */ (el(b.dataset.for || ''));
+      s.value = String(Math.max(+s.min, Math.min(+s.max, +s.value + (+(b.dataset.dir || 0)) * +s.step)));
+      s.dispatchEvent(new Event('input', { bubbles: true }));
+    }));
     box.addEventListener('input', (ev) => {
       const t = /** @type {HTMLInputElement} */ (ev.target);
       if (t === deposit || t === months) all('input[name=preset]', box).forEach(r => { /** @type {HTMLInputElement} */ (r).checked = false; });
@@ -328,6 +349,7 @@
       img.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
       stage.classList.toggle('is-zoomed', zoom > 1);
       tool('out').disabled = tool('fit').disabled = zoom === 1; tool('in').disabled = zoom >= 6;
+      el('vwZ').textContent = Math.round(zoom * 100) + '%';
     };
     /** Zoom about a point measured from the middle of the stage. @param {number} to @param {number} [px] @param {number} [py] */
     const zoomTo = (to, px = 0, py = 0) => {
@@ -350,7 +372,7 @@
       ev.preventDefault();
       const scope = a.closest('.fp-unit') || document;                // plans: only the levels of this home
       set = links.filter(l => l.dataset.view === a.dataset.view && scope.contains(l));
-      dlg.showModal(); go(set.indexOf(a)); stage.focus({ preventScroll: true });
+      dlg.showModal(); document.documentElement.classList.add('vw-open'); go(set.indexOf(a)); stage.focus({ preventScroll: true });
     }));
     /** @type {Record<string, () => void>} */
     const act = { prev: () => go(at - 1), next: () => go(at + 1), in: () => zoomTo(zoom * 1.5), out: () => zoomTo(zoom / 1.5), fit: () => zoomTo(1), close: () => dlg.close() };
@@ -390,11 +412,36 @@
     };
     stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
     dlg.addEventListener('close', () => {
-      img.removeAttribute('src'); down.clear();
+      img.removeAttribute('src'); down.clear(); document.documentElement.classList.remove('vw-open');
       const a = set[at], panel = a.closest('.fp-panel');
       // Leave the page on the level that was open in the viewer.
       if (panel && !panel.classList.contains('is-on')) { const t = document.getElementById('tab-' + panel.id); if (t) t.click(); }
       a.focus();
     });
+  })();
+
+  // ---------- Phones: the thumb bar, and where you are in the gallery strip ----------
+  (() => {
+    const bar = document.getElementById('actionBar');
+    if (bar) {
+      const inView = new Set();
+      let typing = false;
+      const sync = () => bar.classList.toggle('is-off', scrollY < 280 || inView.size > 0 || typing);
+      const io = new IntersectionObserver((ents) => { ents.forEach(x => x.isIntersecting ? inView.add(x.target) : inView.delete(x.target)); sync(); }, { threshold: 0.01 });
+      ['enquire'].map(id => document.getElementById(id)).concat([document.querySelector('.nx'), document.querySelector('footer')]).forEach(n => { if (n) io.observe(n); });
+      const field = (/** @type {EventTarget|null} */ t) => t instanceof HTMLElement && t.matches('input:not([type=radio]):not([type=checkbox]):not([type=range]), textarea, select');
+      document.addEventListener('focusin', (ev) => { if (field(ev.target)) { typing = true; sync(); } });
+      document.addEventListener('focusout', (ev) => { if (field(ev.target)) { typing = false; sync(); } });
+      addEventListener('scroll', sync, { passive: true });
+      sync();
+    }
+    const strip = /** @type {HTMLElement|null} */ (document.querySelector('.bento-grid')), n = document.querySelector('.gal-n span');
+    if (strip && n) {
+      const figs = /** @type {HTMLElement[]} */ (all('.bento', strip));
+      strip.addEventListener('scroll', () => {
+        const k = figs.reduce((best, f, i) => Math.abs(f.offsetLeft - strip.scrollLeft - strip.offsetLeft) < Math.abs(figs[best].offsetLeft - strip.scrollLeft - strip.offsetLeft) ? i : best, 0);
+        n.textContent = String(k + 1).padStart(2, '0');
+      }, { passive: true });
+    }
   })();
 })();

@@ -27,6 +27,7 @@ STATUS = {'selling': 'Now selling', 'completed': 'Completed', 'coming': 'Coming 
 AVAILABILITY = {'available': 'Available', 'limited': 'Limited', 'sold-out': 'Sold out', 'coming-soon': 'Coming soon'}
 IMAGE_KIND = {'impression': 'Artist’s impression', 'photo': 'Delivered photography', 'drawing': 'Drawing, not to scale'}
 PHONE, WA = '+2348078963703', 'https://wa.me/2348078963703'
+WA_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'
 
 e = lambda s: html.escape(str(s))
 
@@ -354,6 +355,8 @@ def payment_calculator(d):
         {head_block('04', 'Payment plan', 'See how the payments fall.', lede, 'payTitle')}
         <div class="pay reveal" id="paymentCalculator">
           <form class="pay-controls" autocomplete="off">
+            <div class="pay-live" aria-hidden="true"><p class="mono pl-what" id="plWhat"></p>
+              <div class="pl-figs"><p><small id="plMainK"></small><b id="plMain"></b></p><p id="plDepBox"><small>Deposit</small><b id="plDep"></b></p></div></div>
             <div class="pay-view segs" role="group" aria-label="Figures"{' hidden' if priced else ''}>
               <label class="choice"><input type="radio" name="figures" value="share" checked /><span>Price on application</span></label>
               <label class="choice"><input type="radio" name="figures" value="estimate" /><span>Indicative estimator</span></label>
@@ -385,12 +388,16 @@ def payment_calculator(d):
             </fieldset>
             <div class="field slide">
               <label class="label" for="payDeposit">Initial deposit</label><output class="mono" for="payDeposit" id="payDepositOut">{start['deposit']}%</output>
+              <div class="slide-row"><button type="button" class="step" data-for="payDeposit" data-dir="-1" aria-label="Deposit 5% lower">&minus;</button>
               <input type="range" id="payDeposit" name="deposit" min="20" max="50" step="5" value="{start['deposit']}" />
+              <button type="button" class="step" data-for="payDeposit" data-dir="1" aria-label="Deposit 5% higher">+</button></div>
               <div class="slide-ends mono" aria-hidden="true"><span>20%</span><span>50%</span></div>
             </div>
             <div class="field slide">
               <label class="label" for="payMonths">Duration</label><output class="mono" for="payMonths" id="payMonthsOut">{start['months']} months</output>
+              <div class="slide-row"><button type="button" class="step" data-for="payMonths" data-dir="-1" aria-label="Three months shorter">&minus;</button>
               <input type="range" id="payMonths" name="months" min="6" max="24" step="3" value="{start['months']}" />
+              <button type="button" class="step" data-for="payMonths" data-dir="1" aria-label="Three months longer">+</button></div>
               <div class="slide-ends mono" aria-hidden="true"><span>6 months</span><span>24 months</span></div>
             </div>
           </form>
@@ -470,6 +477,7 @@ def project_gallery(d):
       <div class="wrap">
         {head_block('05', 'Gallery', 'Inside and out.', note, 'galTitle')}
         <div class="bento-grid">{figs}</div>
+        <p class="gal-n mono" aria-hidden="true"><span>01</span> / {n:02d}</p>
       </div>
     </section>'''
 
@@ -574,7 +582,7 @@ def viewer():
     """ProjectGalleryLightbox: plans, gallery and map, with zoom and pan."""
     b = lambda cls, act, label, d: f'<button type="button" class="{cls}" data-do="{act}" aria-label="{label}">{icon(d)}</button>'
     return ('<dialog id="viewer" class="vw on-void" aria-label="Image viewer"><div class="vw-bar"><p><span id="vwCap"></span> <span class="mono" id="vwKind"></span></p><p class="mono" id="vwN"></p><div class="vw-tools">'
-            + b('', 'out', 'Zoom out', '<path d="M5 12h14"/>') + b('', 'in', 'Zoom in', '<path d="M12 5v14M5 12h14"/>')
+            + b('', 'out', 'Zoom out', '<path d="M5 12h14"/>') + '<span class="mono vw-z" id="vwZ" aria-hidden="true">100%</span>' + b('', 'in', 'Zoom in', '<path d="M12 5v14M5 12h14"/>')
             + b('', 'fit', 'Fit to screen', '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>') + b('', 'close', 'Close viewer', '<path d="M6 6l12 12M18 6 6 18"/>')
             + '</div></div><div class="vw-stage" id="vwStage" tabindex="0" aria-label="Image. Plus and minus zoom; arrow keys pan when zoomed, and change image otherwise."><img id="vwImg" alt="" draggable="false" /></div>'
             + b('vw-prev', 'prev', 'Previous image', '<path d="M19 12H5M11 6l-6 6 6 6"/>') + b('vw-next', 'next', 'Next image', '<path d="M5 12h14M13 6l6 6-6 6"/>')
@@ -597,5 +605,8 @@ def project_page(d, everyone, email, compare=''):
         project_hero(d, index, len(everyone)), project_sticky_nav(d), overview(d), floor_plan_explorer(d), finish_schedule(d),
         payment_calculator(d) or delivery_record(d, everyone, compare), project_gallery(d), neighbourhood(d), enquiry_band(d),
         next_development_bar(d, everyone)))
-    after = viewer() + f'\n  <script type="application/json" id="projectData">{client_data(d, email)}</script>'
+    hello = quote(f"Hello GREY Development, I'm interested in {d['name']}.")
+    bar = (f'\n  <nav id="actionBar" class="actionbar on-void is-off" aria-label="Quick contact">'
+           f'<a href="{WA}?text={hello}" target="_blank" rel="noopener">{WA_ICON} WhatsApp</a><a href="#enquire">Enquire</a></nav>')
+    after = viewer() + bar + f'\n  <script type="application/json" id="projectData">{client_data(d, email)}</script>'
     return re.sub(r'[ \t]+\n', '\n', main), after
