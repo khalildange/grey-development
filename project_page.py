@@ -177,11 +177,6 @@ def project_sticky_nav(d):
 
 
 def overview(d):
-    f = d['facts']
-    rows = [('Title &amp; documentation', f.get('title')), ('Total units', f.get('totalUnits')),
-            ('Security &amp; access', f.get('security')), ('Power &amp; water', f.get('utilities')), ('Parking', f.get('parking'))]
-    facts = ''.join(f'<div><dt>{k}</dt><dd{"" if v else " class=is-open"}>{e(v or "On request")}</dd></div>' for k, v in rows)
-    facts += (f'<div><dt>Coordinates</dt><dd><span class="mono">{e(d["geo"]["label"])}</span><small>{e(d["geo"]["note"])}</small></dd></div>')
     paras = ''.join(f'<p>{e(p)}</p>' for p in d['narrative'][1:])
     feats = ''.join(f'<li>{e(x)}</li>' for x in d['features'])
     return f'''
@@ -193,10 +188,6 @@ def overview(d):
             <h2 class="display h-sec" id="overviewTitle">Specified for the second owner.</h2>
             <p class="ov-lead">{e(d['narrative'][0])}</p>
             <div class="ov-body">{paras}</div>
-          </div>
-          <div class="reveal" data-delay="1">
-            <h3 class="h3">Fact sheet</h3>
-            <dl class="facts">{facts}</dl>
           </div>
         </div>
         <div class="ov-track reveal">

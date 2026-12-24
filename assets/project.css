@@ -84,16 +84,9 @@ html:not(.js) :is(.fp-tabs, .fp-levels, .fin-tabs, .fin-head, .pay-controls) { d
 
 /* ---------- Overview ---------- */
 .ov { display:grid; gap:3.5rem; }
-@media (min-width:1024px) { .ov { grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:clamp(4rem, 8vw, 8rem); } }
 .ov h2 { margin-top:1rem; }
-.ov-lead { margin-top:2rem; font-family:var(--f-display); font-size:clamp(1.5rem, 1.25rem + 1vw, 2rem); line-height:1.28; letter-spacing:-.01em; color:var(--fg); }
+.ov-lead { max-width:48rem; margin-top:2rem; font-family:var(--f-display); font-size:clamp(1.5rem, 1.25rem + 1vw, 2rem); line-height:1.28; letter-spacing:-.01em; color:var(--fg); }
 .ov-body { max-width:40rem; margin-top:1.75rem; } .ov-body p + p { margin-top:1.1rem; }
-.facts { margin-top:1rem; border-top:1px solid var(--line-2); }
-.facts > div { display:grid; gap:.1rem 1.25rem; padding:1rem 0; border-bottom:1px solid var(--line); }
-.facts dt { font-size:.875rem; color:var(--fg-3); }
-.facts dd { font-size:.9375rem; line-height:1.55; color:var(--fg); } .facts dd.is-open { color:var(--fg-3); }
-.facts small { display:block; font-size:.8125rem; color:var(--fg-3); }
-@media (min-width:480px) { .facts > div { grid-template-columns:9.5rem minmax(0,1fr); } }
 .ov-track { display:grid; gap:1.5rem 3rem; margin-top:clamp(3rem, 6vw, 5.5rem); padding:1.75rem 0; border-block:1px solid var(--line); }
 .ov-track .mono { font-size:.8125rem; color:var(--accent-text); }
 @media (min-width:768px) { .ov-track { grid-template-columns:minmax(0,1fr) minmax(0,2fr); align-items:center; } }
