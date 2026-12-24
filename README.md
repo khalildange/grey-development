@@ -179,3 +179,5 @@ Third-party software used by the site, with the notices its licences require,
 is listed in [`assets/third-party-licenses.txt`](assets/third-party-licenses.txt)
 (Tailwind CSS, its Preflight base styles, Heroicons, Lucide). `build.sh` keeps Tailwind's
 licence line at the top of the minified stylesheet.
+
+Fonts are self-hosted in `assets/fonts` (Plus Jakarta Sans, Cormorant Garamond, IBM Plex Mono; latin and latin-ext only, OFL licences alongside). The `@font-face` rules live in the FONTS block of `index.html`, which the build copies to every page. Its `<style id="fonts">` tag must keep the id, or the build would lift it as the page stylesheet.
