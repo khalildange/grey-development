@@ -147,10 +147,11 @@
   -->
 
   <script>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});v.updateCallbackDone.catch(function(){});}});</script>
+  <link rel="preload" as="image" imagesrcset="assets/projects/hero-eden-ii-1100.webp 1100w, assets/projects/hero-eden-ii-2000.webp 2000w" imagesizes="(min-width:1024px) 56vw, 100vw" fetchpriority="high" />
   <!-- FONTS:start -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" />
   <!-- FONTS:end -->
   <style>
     /* ============ 1. TOKENS ============ */
@@ -806,7 +807,7 @@
            Specs are brochure figures. -->
       <div class="hero-stage" id="heroStage">
         <div class="absolute inset-0" aria-hidden="true">
-          <img class="hero-slide is-active" src="assets/projects/hero-eden-ii-2000.webp" srcset="assets/projects/hero-eden-ii-1100.webp 1100w, assets/projects/hero-eden-ii-2000.webp 2000w" sizes="(min-width:1024px) 56vw, 100vw" width="2000" height="1131" alt="" fetchpriority="high" decoding="async" />
+          <img class="hero-slide is-active" src="assets/projects/hero-eden-ii-2000.webp" srcset="assets/projects/hero-eden-ii-1100.webp 1100w, assets/projects/hero-eden-ii-2000.webp 2000w" sizes="(min-width:1024px) 56vw, 100vw" width="2000" height="1131" alt="" fetchpriority="high" />
           <img class="hero-slide" data-src="assets/projects/hero-shafas-2000.webp" data-srcset="assets/projects/hero-shafas-1100.webp 1100w, assets/projects/hero-shafas-2000.webp 2000w" sizes="(min-width:1024px) 56vw, 100vw" width="2000" height="1131" alt="" decoding="async" />
           <img class="hero-slide" data-src="assets/projects/hero-grey-oasis-2000.webp" data-srcset="assets/projects/hero-grey-oasis-1100.webp 1100w, assets/projects/hero-grey-oasis-2000.webp 2000w" sizes="(min-width:1024px) 56vw, 100vw" width="2000" height="1040" alt="" decoding="async" />
           <div class="hero-shade"></div>
@@ -1310,7 +1311,11 @@
       document.addEventListener('visibilitychange', sync);
       requestAnimationFrame(() => requestAnimationFrame(() => home.classList.add('kb-on')));
       setPlaying(false);
-      if (!reduce) window.addEventListener('load', () => { setPlaying(true); load(slides[1]); }, { once: true });
+      // Slide 2 is fetched once the page has loaded and the browser is idle, never alongside slide 1.
+      // On Data Saver nothing plays by itself, so nothing is fetched until someone moves the slides.
+      const saveData = !!(navigator.connection && navigator.connection.saveData);
+      const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+      if (!reduce && !saveData) window.addEventListener('load', () => idle(() => { load(slides[1]); setPlaying(true); }, { timeout: 2000 }), { once: true });
     })();
 
     // Sections that moved to their own pages: send old shared links there.

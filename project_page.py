@@ -68,6 +68,21 @@ def img_size(path):
     return jpeg_size(path.with_suffix('.jpg') if path.suffix == '.webp' else path)
 
 
+def hero_of(d):
+    return d.get('hero') or {'src': d['cover']['src'], 'srcLarge': d['cover'].get('srcLarge'), 'alt': d['cover']['alt'], 'kind': d['cover'].get('kind', 'impression')}
+
+
+def hero_preload(d):
+    """A preload for the hero render that matches its <img>, so the fetch starts before the long <style> block is read."""
+    hero = hero_of(d)
+    src, large = hero['src'], hero.get('srcLarge')
+    if not large:
+        return f'  <link rel="preload" as="image" href="/{src}" fetchpriority="high" />\n'
+    sw, _ = img_size(ROOT / src)
+    lw, _ = img_size(ROOT / large)
+    return f'  <link rel="preload" as="image" imagesrcset="/{src} {sw}w, /{large} {lw}w" imagesizes="100vw" fetchpriority="high" />\n'
+
+
 def picture(src, large, alt, sizes, cls='', eager=False, extra=''):
     """An <img> at one or two widths with its real dimensions."""
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
@@ -77,7 +92,7 @@ def picture(src, large, alt, sizes, cls='', eager=False, extra=''):
     if large:
         sw, _ = img_size(ROOT / src)
         sset = f'srcset="/{src} {sw}w, /{large} {w}w" sizes="{sizes}" '
-    return f'<img src="/{use}" {sset}width="{w}" height="{h}" alt="{e(alt)}" {load} decoding="async" class="{cls}" {extra}/>'
+    return f'<img src="/{use}" {sset}width="{w}" height="{h}" alt="{e(alt)}" {load} {'' if eager else 'decoding="async" '}class="{cls}" {extra}/>'
 
 
 def media_path(d, m):
@@ -130,7 +145,7 @@ def head_block(num, eyebrow, title, lede='', tid=''):
 # ------------------------------------------------------------- components
 
 def project_hero(d, index, total):
-    hero = d.get('hero') or {'src': d['cover']['src'], 'srcLarge': d['cover'].get('srcLarge'), 'alt': d['cover']['alt'], 'kind': d['cover'].get('kind', 'impression')}
+    hero = hero_of(d)
     focus = hero.get('focus', '50% 50%')
     img = picture(hero['src'], hero.get('srcLarge'), hero['alt'], '100vw', 'ph-img', eager=True, extra=f'style="object-position:{focus}" ')
     quiet = '' if d['status'] == 'selling' else ' is-quiet'

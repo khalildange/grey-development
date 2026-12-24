@@ -12,7 +12,7 @@ be rebuilt afterwards, because it only contains classes it finds in the HTML.
 import html, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
-from project_page import ARROW, ROOT, SITE, STATUS, e, img_size, jpeg_size, project_page
+from project_page import ARROW, ROOT, SITE, STATUS, e, hero_preload, img_size, jpeg_size, project_page
 
 # Search and link-preview descriptions for the development pages: plain facts from the
 # cards' spec lines (index.html), under 160 characters with the status appended. The
@@ -264,6 +264,7 @@ def page(d, devs, head, header, footer, cfg):
                 {'@type': 'ListItem', 'position': 2, 'name': 'Developments', 'item': SITE + '/#developments'},
                 {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]},
         ]}, ensure_ascii=False, indent=2)
+    head = hero_preload(d) + head   # first in <head>, ahead of the inline styles
     # The page's own stylesheet sits between the shared styles and Tailwind, whose utilities win ties.
     head = head.replace('  <link rel="stylesheet" href="/assets/tailwind.css', '  <link rel="stylesheet" href="/assets/project.css" />\n  <link rel="stylesheet" href="/assets/tailwind.css', 1)
 
