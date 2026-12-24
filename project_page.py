@@ -178,7 +178,6 @@ def project_sticky_nav(d):
 
 def overview(d):
     paras = ''.join(f'<p>{e(p)}</p>' for p in d['narrative'][1:])
-    feats = ''.join(f'<li>{e(x)}</li>' for x in d['features'])
     return f'''
     <section class="sec" id="overview" aria-labelledby="overviewTitle">
       <div class="wrap">
@@ -193,10 +192,6 @@ def overview(d):
         <div class="ov-track reveal">
           <div><h3 class="h3">Delivery stage</h3><p class="mono">{e(stage_label(d))}{f' <span aria-hidden="true">/</span> {target(d)}' if target(d) else ''}</p></div>
           <div>{track(d)}</div>
-        </div>
-        <div class="ov-feats reveal">
-          <h3 class="display h-sub">What comes with the address.</h3>
-          <ul>{feats}</ul>
         </div>
       </div>
     </section>'''
