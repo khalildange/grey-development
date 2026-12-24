@@ -40,7 +40,6 @@ def icon(d, cls=''):
 ARROW = icon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', 'ico-14 nudge-r')
 ARROW_UR = icon('<path d="M7 7h10v10"/><path d="M7 17 17 7"/>', 'ico-14 nudge-ur')
 BACK = icon('<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>', 'ico-14')
-DOWN = icon('<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>', 'ico-14')
 FILE = icon('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>', 'ico-14')
 EXPAND = icon('<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/>')
 PLUS = '<svg class="dd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
@@ -252,7 +251,6 @@ def _unit_panel(d, u, n, tabbed):
         rooms += (f'<details class="rooms" data-level="{i}"{" open" if i == 0 else ""}><summary><span>{e(lv["name"])}</span>'
                   f'<small>{e(lv.get("source", ""))}</small>{PLUS}</summary><dl>{rows}</dl></details>')
     hl = ''.join(f'<li>{e(x)}</li>' for x in u['highlights'])
-    calc = (f'<a href="#payment" class="btn btn-secondary" data-calc="{u["id"]}">Calculate payment plan {DOWN}</a>' if d['status'] != 'completed' else '')
     role = f'role="tabpanel" aria-labelledby="tab-unit-{u["id"]}" ' if tabbed else ''
     return f'''
           <div class="fp-unit{' is-on' if n == 0 else ''}" id="unit-{u['id']}" {role}data-unit="{u['id']}">
@@ -266,7 +264,7 @@ def _unit_panel(d, u, n, tabbed):
               <ul class="ticks">{hl}</ul>
               <h4 class="h3 fp-rooms-h">Room schedule</h4>
               {rooms}
-              <div class="fp-actions">{calc}{ask('Enquire about this unit', 'btn btn-primary', unit=u['id'])}</div>
+              <div class="fp-actions">{ask('Enquire about this unit', 'btn btn-primary', unit=u['id'])}</div>
             </div>
           </div>'''
 

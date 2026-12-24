@@ -310,7 +310,6 @@
       ev.preventDefault();
       ask({ unit: payUnit.value, note: `I would like to discuss a payment plan for the ${summary}` });
     });
-    all('[data-calc]').forEach(a => a.addEventListener('click', (ev) => { ev.preventDefault(); setUnit(a.dataset.calc || ''); scrollToNode(el('payment')); }));
     redraw = draw; draw();
   })();
 
