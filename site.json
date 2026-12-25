@@ -1,10 +1,11 @@
 {
   "_email": "The one place to change the contact address. Swap to enquiries@greydevelopment.ng once the domain mailbox is active, then run ./build.sh.",
   "email": "greydevelopment.ng@gmail.com",
-  "_eden_i_compare": "Add assets/projects/eden-i/delivered.jpg and run ./build.sh. Set show_empty_slot to false to hide the empty side until then.",
-  "eden_i_compare": {
-    "show_empty_slot": true
-  },
+  "_form": "Leave form_endpoint empty to keep the email-app hand-off. To receive enquiries directly, set it to a Formspree form URL (https://formspree.io/f/...) or to https://api.web3forms.com/submit with that form's public access key in form_access_key, put the service's name in form_service (the privacy page names it), update the privacy page's 'Last updated' date in src/privacy.html, and run ./build.sh.",
+  "form_endpoint": "",
+  "form_access_key": "",
+  "form_service": "",
+  "_eden_i_compare": "The home page shows Eden I's delivery record until the handover photograph exists. Save it as assets/projects/eden-i/delivered.jpg and run ./build.sh: the render / delivered slider then takes its place, here and on the Eden I page.",
   "eden_i_proof": {
     "facts": [],
     "quotes": []

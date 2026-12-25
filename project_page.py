@@ -68,6 +68,16 @@ def img_size(path):
     return jpeg_size(path.with_suffix('.jpg') if path.suffix == '.webp' else path)
 
 
+def article(phrase):
+    """"a" or "an" for the sound the phrase starts with: an 8-, 11- or 18-month plan, a 12-month plan."""
+    word = phrase.split()[0].lower() if phrase.strip() else ''
+    digits = ''.join(ch for ch in word.split('-')[0] if ch.isdigit())
+    if digits and word[0].isdigit():
+        # eight, eighty, eight hundred...; eleven and eighteen, also as thousands (11,000) and millions
+        return 'an' if digits[0] == '8' or (len(digits) % 3 == 2 and digits[:2] in ('11', '18')) else 'a'
+    return 'an' if word[:1] in tuple('aeio') else 'a'
+
+
 def hero_of(d):
     return d.get('hero') or {'src': d['cover']['src'], 'srcLarge': d['cover'].get('srcLarge'), 'alt': d['cover']['alt'], 'kind': d['cover'].get('kind', 'impression')}
 
@@ -199,7 +209,7 @@ def overview(d):
         <div class="ov">
           <div class="reveal">
             <p class="eyebrow">01 | Overview</p>
-            <h2 class="display h-sec" id="overviewTitle">Specified for the second owner.</h2>
+            <h2 class="display h-sec" id="overviewTitle">{e(d['overviewTitle'])}</h2>
             <p class="ov-lead">{e(d['narrative'][0])}</p>
             <div class="ov-body">{paras}</div>
           </div>
@@ -293,10 +303,13 @@ def floor_plan_explorer(d):
 
 
 def finish_schedule(d):
-    cats = d['finishes']
-    # Opens on the group we can say most about, so nobody lands on a page of "On application".
+    # A group with nothing published would be a tab of "On application" rows, so it is left out;
+    # the callout under the schedule says the full schedule comes in writing.
+    cats = [c for c in d['finishes'] if any(r.get('standard') for r in c['rows'])]
+    assert cats, f'{d["slug"]}: no published finishes'
+    # Opens on the group we can say most about.
     first = max(range(len(cats)), key=lambda i: (sum('standard' in r for r in cats[i]['rows']), -i))
-    tabs, panels, rendered, tiers = '', '', False, False
+    tabs, panels, rendered, tiers, open_rows = '', '', False, False, False
     for i, c in enumerate(cats):
         on = i == first
         tabs += (f'<button type="button" role="tab" id="tab-fin-{c["id"]}" aria-controls="fin-{c["id"]}" aria-selected="{str(on).lower()}" tabindex="{0 if on else -1}">'
@@ -306,6 +319,7 @@ def finish_schedule(d):
             rendered |= 'rendered' in r.get('source', '')
             tier = {'standard': 'Standard', 'upgrade': 'Optional upgrade'}.get(r.get('tier'), '')
             tiers |= bool(tier)
+            open_rows |= not r.get('standard')
             val = (f'<span>{e(r["standard"])}</span>' if r.get('standard') else '<span class="is-open">On application</span>')
             meta = ''.join(f'<small>{e(x)}</small>' for x in (r.get('source'), tier) if x)
             rows += f'<div class="fin-row"><dt>{e(r["component"])}</dt><dd>{val}{meta}</dd></div>'
@@ -313,6 +327,7 @@ def finish_schedule(d):
                    f'<div class="fin-panel{" is-on is-open" if on else ""}" id="fin-{c["id"]}" data-tab="tab-fin-{c["id"]}"><h3 class="display h-sub">{e(c["title"])}</h3>'
                    f'<div class="fin-cols mono" aria-hidden="true"><span>Component</span><span>Specified standard</span></div><dl>{rows}</dl></div></div>')
     extra = ' Rows marked “As rendered” describe the artist’s impressions, which the brochure calls illustrative.' if rendered else ''
+    open_note = ' “On application” means the sales team confirms the specification and brand in writing.' if open_rows else ''
     return f'''
     <section class="sec on-void slab arcs" id="finishes" aria-labelledby="finTitle">
       <div class="wrap">
@@ -322,7 +337,8 @@ def finish_schedule(d):
           <div class="fin-panels">{panels}</div>
         </div>
         <div class="fin-foot">
-          <p class="note">What is listed here comes from the brochure and its drawings. “On application” means the sales team confirms the specification and brand in writing.{extra}</p>
+          <p class="fin-callout">Complete structural, flooring and brand-level finish schedules are issued in writing before subscription.</p>
+          <p class="note">What is listed here comes from the brochure and its drawings.{open_note}{extra}</p>
           <div class="fin-cta">{brochure_link(d, 'Download brochure', 'btn btn-line')}{ask('Request the full schedule', 'golink', note='Please send me the full finish schedule.')}</div>
         </div>
       </div>
@@ -345,7 +361,7 @@ def payment_calculator(d):
     rows = (''.join(f'<div class="lg-row"><dt>{e(s["label"])}</dt><dd>{s["percent"]}%</dd></div>' for s in pub['stages']) if pub
             else '<div class="lg-row"><dt>Plan</dt><dd>On request</dd></div>')
     priced = any(u.get('priceNgn') for u in units)
-    lede = (f'The brochure sets out a {e(pub["title"][0].lower() + pub["title"][1:])}. Start from it, or try another shape to see how the payments would fall.' if pub
+    lede = (f'The brochure sets out {article(pub["title"])} {e(pub["title"][0].lower() + pub["title"][1:])}. Start from it, or try another shape to see how the payments would fall.' if pub
             else 'The brochure does not publish a plan for this development. Try a shape that suits you, then ask us for the official terms.')
     rate = p['fx']['ngnPerUsd']
     return f'''
@@ -556,9 +572,10 @@ def enquiry_band(d):
           <div class="field"><label class="label" for="fMessage">Message <small>(optional)</small></label><textarea class="input" id="fMessage" name="message" rows="5" placeholder="What would you like to know?"></textarea>
             <p class="note enq-added" id="fAdded" role="status"></p></div>
           <p id="fError" class="enq-error" role="alert"></p>
+          <div class="hp" aria-hidden="true"><label for="fWebsite">Leave this empty</label><input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
           <button type="submit" class="btn btn-primary btn-submit"><span id="fSubmit">Send request</span></button>
-          <div id="fDone" class="form-ok" role="status" hidden><p class="h3">Enquiry ready to send.</p>
-            <p>Your email app is opening with the details filled in. Prefer to chat? <a href="{wa}" target="_blank" rel="noopener" class="tlink">Message us on WhatsApp</a>. We respond within one business day.</p></div>
+          <div id="fDone" class="form-ok" role="status" hidden><p class="h3" id="fDoneTitle">Enquiry ready to send.</p>
+            <p><span id="fDoneText">Your email app is opening with the details filled in.</span> Prefer to chat? <a href="{wa}" target="_blank" rel="noopener" class="tlink">Message us on WhatsApp</a>. We respond within one business day.</p></div>
           <p class="note">We use your details only to answer your enquiry. See our <a href="/privacy/" class="tlink">privacy notice</a>.</p>
         </form>
       </div>
@@ -588,16 +605,16 @@ def viewer():
             + '<p class="sr-only" id="vwLive" aria-live="polite"></p></dialog>')
 
 
-def client_data(d, email):
+def client_data(d, email, form=None):
     """What project.js needs to know, as JSON in the page."""
     p = d['payment']
-    data = {'name': d['name'], 'email': email, 'wa': WA, 'status': d['status'],
+    data = {'name': d['name'], 'email': email, 'wa': WA, 'status': d['status'], 'form': form or {'endpoint': '', 'key': ''},
             'units': [{'id': u['id'], 'name': u['name'], 'priceNgn': u.get('priceNgn')} for u in d['units']],
             'payment': None if d['status'] == 'completed' else {k: p.get(k) for k in ('published', 'outrightDiscountPercent', 'presets', 'milestones', 'sampleTotalNgn', 'fx')}}
     return json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
 
 
-def project_page(d, everyone, email, compare=''):
+def project_page(d, everyone, email, compare='', form=None):
     """The whole <main> and what follows the footer: (main, after_footer)."""
     index = next(k for k, x in enumerate(everyone) if x['slug'] == d['slug']) + 1
     main = ''.join((
@@ -607,5 +624,5 @@ def project_page(d, everyone, email, compare=''):
     hello = quote(f"Hello GREY Development, I'm interested in {d['name']}.")
     bar = (f'\n  <nav id="actionBar" class="actionbar on-void is-off" aria-label="Quick contact">'
            f'<a href="{WA}?text={hello}" target="_blank" rel="noopener">{WA_ICON} WhatsApp</a><a href="#enquire">Enquire</a></nav>')
-    after = viewer() + bar + f'\n  <script type="application/json" id="projectData">{client_data(d, email)}</script>'
+    after = viewer() + bar + f'\n  <script type="application/json" id="projectData">{client_data(d, email, form)}</script>'
     return re.sub(r'[ \t]+\n', '\n', main), after

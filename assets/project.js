@@ -13,6 +13,20 @@
 
   /** @type {Project} */
   const project = JSON.parse(el('projectData').textContent || '{}');
+
+  /**
+   * POSTs an enquiry as JSON to the form service in site.json (Formspree, Web3Forms or an API
+   * route that accepts JSON). Resolves when the service accepts it, rejects otherwise.
+   * @param {{endpoint:string, key:string}} cfg @param {Record<string,string>} fields
+   */
+  const sendEnquiry = (cfg, fields) => {
+    const payload = cfg.key ? { access_key: cfg.key, from_name: 'greydevelopmentng.com', ...fields } : { _subject: fields.subject, ...fields };
+    const timeout = 'timeout' in AbortSignal ? AbortSignal.timeout(15000) : undefined;
+    return fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload), signal: timeout })
+      .then(res => res.json().catch(() => ({})).then(json => {
+        if (!res.ok || json.success === false || json.ok === false) throw new Error('Form service refused the enquiry: ' + res.status);
+      }));
+  };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** @param {HTMLElement} node */
   const scrollToNode = (node) => node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
@@ -169,13 +183,44 @@
         'Interested in: ' + (get('intent') || 'General enquiry'), 'Development: ' + project.name,
         unit ? 'Home: ' + unit.name : '', get('contactPref') ? 'Preferred contact: ' + get('contactPref') : '',
         get('message') ? '\n' + get('message') : '', extra ? '\n' + extra : ''].filter(Boolean).join('\n');
-      submit.disabled = true; submit.classList.add('is-loading'); label.textContent = 'Preparing…';
-      // No server: hand over to the visitor's email app, as the home page form does.
-      setTimeout(() => {
-        location.href = 'mailto:' + project.email + '?subject=' + encodeURIComponent('Enquiry — ' + topic + ' (' + get('name') + ')') + '&body=' + encodeURIComponent(body);
-        submit.disabled = false; submit.classList.remove('is-loading'); label.textContent = 'Send request';
-        done.hidden = false;      // the form keeps its contents, in case no email app opened
-      }, reduce ? 150 : 850);
+      const subject = 'Enquiry — ' + topic + ' (' + get('name') + ')';
+      const busy = (/** @type {boolean} */ on, /** @type {string} */ text) => {
+        submit.disabled = on; submit.classList.toggle('is-loading', on); label.textContent = on ? text : 'Send request';
+      };
+      const doneTitle = el('fDoneTitle'), doneText = el('fDoneText');
+      const cfg = project.form || { endpoint: '', key: '' };
+      if (get('website')) { form.reset(); doneTitle.textContent = 'Enquiry sent.'; doneText.textContent = 'Thank you.'; done.hidden = false; return; }   // honeypot: a person never fills it
+      if (!cfg.endpoint) {
+        busy(true, 'Preparing…');
+        // No form service configured: hand over to the visitor's email app, as the home page form does.
+        setTimeout(() => {
+          location.href = 'mailto:' + project.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          busy(false, '');
+          done.hidden = false;      // the form keeps its contents, in case no email app opened
+        }, reduce ? 150 : 850);
+        return;
+      }
+      /** WhatsApp carries the same message when the form cannot be sent. @param {string} why */
+      const fallback = (why) => {
+        error.textContent = why + ' Your details are still in the form. Try again, or ';
+        const a = document.createElement('a');
+        a.href = project.wa + '?text=' + encodeURIComponent('Hello GREY Development.\n\n' + body);
+        a.target = '_blank'; a.rel = 'noopener'; a.className = 'tlink'; a.textContent = 'send them on WhatsApp';
+        error.append(a, '.');
+      };
+      if (!navigator.onLine) { fallback('You appear to be offline, so the enquiry was not sent.'); return; }
+      busy(true, 'Sending…');
+      sendEnquiry(cfg, {
+        name: get('name'), phone: get('phone'), email: get('email'), interest: get('intent') || 'General enquiry',
+        development: project.name, home: unit ? unit.name : '', contactPreference: get('contactPref'),
+        message: [get('message'), extra].filter(Boolean).join('\n\n'), subject, page: location.href,
+      }).then(() => {
+        form.reset(); auto = ''; extra = ''; added.textContent = '';
+        doneTitle.textContent = 'Enquiry sent.';
+        doneText.textContent = 'Thank you, ' + get('name').split(' ')[0] + '. Your enquiry has reached the GREY team.';
+        done.hidden = false;
+      }, () => fallback(navigator.onLine ? 'Your enquiry could not be sent.' : 'You appear to be offline, so the enquiry was not sent.'))
+        .finally(() => busy(false, ''));
     });
   })();
 

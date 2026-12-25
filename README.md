@@ -154,7 +154,7 @@ Each featured development is three matching pieces, in the same order: a `.hero-
 ## Site settings
 
 - **Contact email** lives in `site.json`. Change it there (to `enquiries@greydevelopment.ng` once that mailbox is active) and run `./build.sh`; the build writes it into `CONTACT_EMAIL` in the page script, the contact section, the privacy notice and the search-engine data.
-- **Eden I comparison slider**: save the handover photograph as `assets/projects/eden-i/delivered.jpg` (landscape, about 2000px wide, taken from the same viewpoint as the rendering) and run `./build.sh`. The photograph fills the home page slider, and the same slider appears on the Eden I page. Until then the home page says the photograph is to follow; set `show_empty_slot` to `false` in `site.json` to show the rendering alone.
+- **Eden I comparison slider**: save the handover photograph as `assets/projects/eden-i/delivered.jpg` (landscape, about 2000px wide, taken from the same viewpoint as the rendering) and run `./build.sh`. The photograph fills the home page slider, and the same slider appears on the Eden I page. Until then the home page shows Eden I's delivery record and an Inspect Eden I link in the slider's place.
 - **Delivery stage**: `stage` in the data file (0 = In planning … 5 = Delivered). `stageLabel` overrides the wording.
 - **Photo or render**: `kind` on each image is `'impression'` or `'photo'`, which sets the label printed beside it. When a real photograph replaces a render, change `kind` and the alt text.
 
@@ -181,3 +181,7 @@ is listed in [`assets/third-party-licenses.txt`](assets/third-party-licenses.txt
 licence line at the top of the minified stylesheet.
 
 Fonts are self-hosted in `assets/fonts` (Plus Jakarta Sans, Cormorant Garamond, IBM Plex Mono; latin and latin-ext only, OFL licences alongside). The `@font-face` rules live in the FONTS block of `index.html`, which the build copies to every page. Its `<style id="fonts">` tag must keep the id, or the build would lift it as the page stylesheet.
+
+Enquiry forms post JSON to `form_endpoint` in `site.json` (Formspree, Web3Forms with `form_access_key`, or any route that accepts JSON), with sending, sent and error states. If sending fails or the visitor is offline, the error offers the same message on WhatsApp. With no endpoint set, submitting opens the visitor's email app as before. Setting an endpoint also needs `form_service`, which the privacy page names.
+
+The finish schedule leaves out any group with nothing published from the brochure, and a callout under it says the full schedules come in writing before subscription. Each development's Overview heading is `overviewTitle` in the data file.

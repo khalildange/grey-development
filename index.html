@@ -107,7 +107,7 @@
               "@type": "ApartmentComplex", "name": "Grey Altura",
               "description": "A contemporary residential development in Mabushi, Abuja.",
               "url": "https://greydevelopmentng.com/developments/grey-altura/",
-              "image": "https://greydevelopmentng.com/assets/projects/grey-altura-cover.jpg",
+              "image": "https://greydevelopmentng.com/assets/projects/hero-grey-altura-2000.jpg",
               "address": { "@type": "PostalAddress", "addressLocality": "Mabushi", "addressRegion": "FCT", "addressCountry": "NG" },
               "provider": { "@id": "https://greydevelopmentng.com/#org" } } },
           { "@type": "ListItem", "position": 5, "item": {
@@ -582,6 +582,18 @@
 
     /* Phones (under 768px) */
     .hero-prog { display:none; }
+    /* Eden I's delivery record, in the comparison's place until the handover photograph exists. */
+    .rec-card { display:flex; flex-direction:column; gap:1.5rem; padding:2rem; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--obsidian-2); }
+    .rec-title { margin-top:-.5rem; }
+    .rec-rows > div { display:flex; justify-content:space-between; gap:1.5rem; padding:.875rem 0; border-top:1px solid var(--line); }
+    .rec-rows > div:last-child { border-bottom:1px solid var(--line); }
+    .rec-rows dt { font-family:var(--f-mono); font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; color:var(--fg-3); }
+    .rec-rows dd { text-align:right; color:var(--fg); }
+    .rec-note { max-width:34rem; color:var(--fg-2); }
+    .rec-go { align-self:flex-start; }
+    @media (min-width:768px) { .rec-card { padding:2.5rem; } }
+    /* Spam trap on the enquiry forms: off screen, never focused, read by bots only. */
+    .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
     .compare-jump { display:none; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.5rem; margin-top:1rem; }
     .compare-jump button { min-height:2.75rem; border:1px solid var(--field); border-radius:var(--r-pill); background:none; cursor:pointer; font-size:.8125rem; font-weight:500; color:var(--fg); }
     .compare-jump button[aria-pressed="true"] { background:var(--fg); border-color:var(--fg); color:var(--bg); }
@@ -970,14 +982,14 @@
 
           <!-- Grey Altura -->
           <article class="card reveal" data-status="selling" data-location="mabushi" data-stage="0" data-stage-label="Off-plan" data-updated="ON REQUEST">
-            <div class="card-media">
-              <img src="assets/projects/grey-altura-cover.webp" width="1000" height="707" alt="Grey Altura brochure cover — Mabushi, Abuja" loading="lazy" decoding="async" />
+            <div class="card-media" data-media="impression">
+              <img src="assets/projects/hero-grey-altura-1100.webp" srcset="assets/projects/hero-grey-altura-1100.webp 1100w, assets/projects/hero-grey-altura-2000.webp 2000w" sizes="(min-width:768px) 46vw, 92vw" width="1100" height="739" alt="Grey Altura — side elevation at dusk, with curved balconies and the entrance gate, Mabushi, Abuja. Artist's impression." loading="lazy" decoding="async" style="object-position:70% 35%" />
               <span class="badge"><i aria-hidden="true"></i>Now Selling</span>
             </div>
             <div class="card-body">
               <div>
                 <h3 class="card-title display h-item">Grey Altura</h3>
-                <p class="card-spec"><span class="card-loc">Mabushi, Abuja</span> &middot; Residential &middot; Off-plan</p>
+                <p class="card-spec"><span class="card-loc">Mabushi, Abuja</span> &middot; 4-bed apartments &middot; 5-bed penthouse</p>
               </div>
               <p class="card-desc">A contemporary residential development in the heart of Mabushi — elevated living, built to the GREY standard.</p>
               <div class="tl">
@@ -1037,16 +1049,13 @@
 
           <!-- Rendering against delivered. Written by build_pages.py (compare_block): save the
                handover photograph as assets/projects/eden-i/delivered.jpg and run ./build.sh. -->
-          <!-- COMPARE:start --><figure class="reveal" data-delay="1">
-            <div class="compare" id="compare">
-              <div class="compare-b"><div class="compare-slot"><p>Eden I, Katampe<br />Handover photograph to follow</p></div><span class="compare-tag">Delivered</span></div>
-              <div class="compare-a"><img src="assets/projects/view-eden-i-1100.webp" srcset="assets/projects/view-eden-i-1100.webp 1100w, assets/projects/view-eden-i-2000.webp 2000w" sizes="(min-width:1024px) 52vw, 92vw" width="1100" height="622" alt="Eden I, Katampe: the terrace homes from the estate road, as rendered." loading="lazy" decoding="async" /><span class="compare-tag">Rendering</span></div>
-              <div class="compare-line" aria-hidden="true"><span class="compare-knob"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
-              <input type="range" min="0" max="100" value="50" step="5" aria-label="Compare the Eden I rendering with the delivered homes" />
-            </div>
-            <div class="compare-jump"><button type="button" data-pos="100" aria-pressed="false">View rendering</button><button type="button" data-pos="0" aria-pressed="false">View delivered</button></div>
-            <figcaption class="figcap">Eden I, Katampe. Left, the brochure rendering. Right, reserved for the handover photograph.</figcaption>
-          </figure><!-- COMPARE:end -->
+          <!-- COMPARE:start --><div class="reveal rec-card" data-delay="1">
+            <p class="eyebrow">Delivery record &middot; Eden I, Katampe</p>
+            <p class="display h-sub rec-title">Built, finished and handed over.</p>
+            <dl class="rec-rows"><div><dt>Programme</dt><dd>All five stages complete</dd></div><div><dt>Status</dt><dd>Completed and delivered</dd></div><div><dt>Homes</dt><dd>4-bed townhomes</dd></div><div><dt>Floor area</dt><dd>360 m² per home</dd></div></dl>
+            <p class="rec-note">Eden I is where the standard can be checked. Ask us to arrange a visit before you choose a home elsewhere in the collection.</p>
+            <a href="developments/eden-i/" class="btn btn-line rec-go">Inspect Eden I <svg class="ico ico-14 nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div><!-- COMPARE:end -->
         </div>
 
         <ol class="pillars mt-20 lg:mt-28">
@@ -1099,9 +1108,8 @@
           </dl>
         </div>
 
-        <!-- NOTE: no backend. On submit this opens the visitor's email app pre-addressed to the
-             address in site.json. To collect submissions directly, point the form at a form
-             service and replace the submit handler at the bottom of this file. -->
+        <!-- Sends to the form service named in site.json (form_endpoint), as JSON. With no endpoint
+             set, submitting opens the visitor's email app pre-addressed to the site.json email. -->
         <form id="quoteForm" class="reveal form-panel" data-delay="1" novalidate>
           <fieldset>
             <legend class="label">I'm interested in</legend>
@@ -1152,10 +1160,11 @@
             <textarea id="message" name="message" rows="4" class="input" placeholder="Tell us a little about what you'd like to build or invest in..."></textarea>
           </div>
           <p id="formError" class="mt-5 text-sm text-error empty:hidden" role="alert"></p>
+          <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
           <button id="formSubmit" type="submit" class="btn btn-primary btn-submit"><span id="formSubmitLabel">Send Request</span></button>
           <div id="formSuccess" class="form-ok hidden" role="status">
-            <p class="h3">Enquiry ready to send.</p>
-            <p class="mt-1 text-[.9375rem]">Your email app is opening with the details filled in. Prefer to chat? <a href="https://wa.me/2348078963703" target="_blank" rel="noopener" class="tlink">Message us on WhatsApp</a>. We respond within one business day.</p>
+            <p class="h3" id="formOkTitle">Enquiry ready to send.</p>
+            <p class="mt-1 text-[.9375rem]"><span id="formOkText">Your email app is opening with the details filled in.</span> Prefer to chat? <a href="https://wa.me/2348078963703" target="_blank" rel="noopener" class="tlink">Message us on WhatsApp</a>. We respond within one business day.</p>
           </div>
           <p class="note mt-5">We use your details only to answer your enquiry. See our <a href="/privacy/" class="tlink">privacy notice</a>.</p>
         </form>
@@ -1221,6 +1230,8 @@
     // ./build.sh, which writes it here, into the visible links and into the structured data.
     // Swap to enquiries@greydevelopment.ng there once the domain mailbox is active.
     const CONTACT_EMAIL = 'greydevelopment.ng@gmail.com';
+    const FORM = {"endpoint": "", "key": ""};   // written from site.json by build_pages.py
+    const WHATSAPP = 'https://wa.me/2348078963703';
 
     document.getElementById('year').textContent = new Date().getFullYear();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1381,10 +1392,10 @@
     };
     preselect(new URLSearchParams(location.search).get('interest'));
 
-    const setLoading = (on) => {
+    const setLoading = (on, text) => {
       formSubmit.disabled = on;
       formSubmit.classList.toggle('is-loading', on);
-      formSubmitLabel.textContent = on ? 'Preparing…' : 'Send Request';
+      formSubmitLabel.textContent = on ? text : 'Send Request';
     };
     const markInvalid = (el, bad) => { if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); };
     requiredFields.forEach(n => form[n].addEventListener('input', () => markInvalid(form[n], false)));
@@ -1407,19 +1418,48 @@
         formError.textContent = 'Please enter a valid email address.';
         form.email.focus(); return;
       }
-      setLoading(true);
       const topic = [vals.intent, vals.project].filter(Boolean).join(', ');
-      const subject = encodeURIComponent((topic ? 'Enquiry — ' + topic : 'General enquiry') + ' (' + vals.name + ')');
-      const body = encodeURIComponent('Name: ' + vals.name + '\nPhone: ' + vals.phone + '\nEmail: ' + vals.email +
+      const subjectText = (topic ? 'Enquiry — ' + topic : 'General enquiry') + ' (' + vals.name + ')';
+      const bodyText = 'Name: ' + vals.name + '\nPhone: ' + vals.phone + '\nEmail: ' + vals.email +
         '\nInterested in: ' + (vals.intent || 'General enquiry') + (vals.project ? '\nDevelopment: ' + vals.project : '') +
-        (vals.pref ? '\nPreferred contact: ' + vals.pref : '') + (vals.message ? '\n\nProject details:\n' + vals.message : ''));
-      // Brief, honest "preparing" state, then hand off to the visitor's mail app.
-      setTimeout(() => {
-        window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
-        setLoading(false);      // what they typed stays, in case no email app opened
-        formSuccess.classList.remove('hidden');
-        formSuccess.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
-      }, reduce ? 150 : 850);
+        (vals.pref ? '\nPreferred contact: ' + vals.pref : '') + (vals.message ? '\n\nProject details:\n' + vals.message : '');
+      const okTitle = document.getElementById('formOkTitle'), okText = document.getElementById('formOkText');
+      const showOk = () => { formSuccess.classList.remove('hidden'); formSuccess.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); };
+      if (form.website.value) { form.reset(); syncProject(); okTitle.textContent = 'Enquiry sent.'; okText.textContent = 'Thank you.'; showOk(); return; }   // honeypot
+      if (!FORM.endpoint) {
+        // No form service configured: a brief "preparing" state, then hand off to the visitor's mail app.
+        setLoading(true, 'Preparing…');
+        setTimeout(() => {
+          window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subjectText) + '&body=' + encodeURIComponent(bodyText);
+          setLoading(false);      // what they typed stays, in case no email app opened
+          showOk();
+        }, reduce ? 150 : 850);
+        return;
+      }
+      // WhatsApp carries the same message when the form cannot be sent.
+      const fallback = (why) => {
+        formError.textContent = why + ' Your details are still in the form. Try again, or ';
+        const a = document.createElement('a');
+        a.href = WHATSAPP + '?text=' + encodeURIComponent('Hello GREY Development.\n\n' + bodyText);
+        a.target = '_blank'; a.rel = 'noopener'; a.className = 'tlink'; a.textContent = 'send them on WhatsApp';
+        formError.append(a, '.');
+      };
+      const offline = 'You appear to be offline, so the enquiry was not sent.';
+      if (!navigator.onLine) { fallback(offline); return; }
+      setLoading(true, 'Sending…');
+      const fields = { name: vals.name, phone: vals.phone, email: vals.email, interest: vals.intent || 'General enquiry',
+        development: vals.project, contactPreference: vals.pref, message: vals.message, subject: subjectText, page: location.href };
+      const payload = FORM.key ? { access_key: FORM.key, from_name: 'greydevelopmentng.com', ...fields } : { _subject: subjectText, ...fields };
+      fetch(FORM.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload),
+        signal: 'timeout' in AbortSignal ? AbortSignal.timeout(15000) : undefined })
+        .then(res => res.json().catch(() => ({})).then(json => { if (!res.ok || json.success === false || json.ok === false) throw new Error('refused: ' + res.status); }))
+        .then(() => {
+          form.reset(); syncProject();
+          okTitle.textContent = 'Enquiry sent.';
+          okText.textContent = 'Thank you, ' + vals.name.split(' ')[0] + '. Your enquiry has reached the GREY team.';
+          showOk();
+        }, () => fallback(navigator.onLine ? 'Your enquiry could not be sent.' : offline))
+        .finally(() => setLoading(false));
     });
 
     // ---------- Delivery target: never show a date that has already passed ----------

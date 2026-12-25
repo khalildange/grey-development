@@ -150,10 +150,12 @@ export interface Development {
   /** One-sentence positioning, on the card and in the hero. */
   intro: string;
   /** Home page card and link previews. */
-  cover: { src: string; srcLarge?: string; alt: string; kind?: 'impression' | 'photo' };
+  cover: { src: string; srcLarge?: string; alt: string; kind?: 'impression' | 'photo'; focus?: string };
   /** Full-bleed image on the detail page. Left out: the cover is used. */
   hero?: { src: string; srcLarge: string; alt: string; kind: 'impression' | 'photo'; focus?: string };
   brochure?: string;
+  /** Heading of the Overview section. Each development has its own, drawn from its narrative. */
+  overviewTitle: string;
   narrative: readonly string[];
   facts: FactSheet;
   features: readonly string[];
@@ -287,6 +289,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       kind: 'impression', focus: '60% 40%',
     },
     brochure: 'assets/brochures/eden-ii-brochure.pdf',
+    overviewTitle: 'Terraces and flats behind one gate.',
     narrative: [
       'The Eden II puts two kinds of home on one estate in Katampe: a row of four-bedroom terraces and a block of flats, sharing the same gate, green area and gym.',
       'Each terrace is a house in three layers. The ground floor is for company, with a 42 m² living and dining area and the kitchen, store and BQ behind it. The first floor opens into a 32 m² mini lounge between two bedrooms. The master’s suite is at the top, with its own closet, safe and balcony.',
@@ -367,6 +370,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       kind: 'impression', focus: '50% 45%',
     },
     brochure: 'assets/brochures/shafas-residences-brochure.pdf',
+    overviewTitle: 'An L of homes around one court.',
     narrative: [
       'Shafa’s Residences is drawn as an L. The homes follow the west and south sides of the plot and face a shared court to the north, so parking, planting and front doors look onto one space.',
       'The terraces climb through three floors, each upper level with its own lounge, so a large family has somewhere to gather without coming downstairs. The flats repeat one generous single-level plan from the ground to the second floor: a 42 m² living and dining area, a separate lounge and three bedrooms, each with a bath.',
@@ -446,6 +450,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       kind: 'impression', focus: '86% 50%',   // phones crop to the lit balconies, not the blank centre wall
     },
     brochure: 'assets/brochures/amrahs-villas-brochure.pdf',
+    overviewTitle: 'One half of a mirrored pair.',
     narrative: [
       'Each villa is one half of a mirrored pair, with a front door, forecourt and staircase of its own.',
       'The two upper floors are equals. Each has a 34 m² master bedroom with a 19 m² walk-in closet and a 16 m² balcony, and a madam’s bedroom beside it. Two generations can share the house without sharing a floor. Downstairs, an ante-room receives guests before they reach the 44 m² living room.',
@@ -506,6 +511,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       alt: "Grey Oasis — luxury townhouses at night, Unguwan Rimi GRA, Kaduna. Artist's impression.", kind: 'impression',
     },
     brochure: 'assets/brochures/grey-oasis-brochure.pdf',
+    overviewTitle: 'Rows of townhouses, palms at every frontage.',
     narrative: [
       'Grey Oasis is laid out in rows, with wide internal driveways between them and palms along every frontage. Cars park at the front door of each home, off the driveway.',
       'The townhouse keeps to two floors. There is a bedroom on the ground floor for a parent or a guest, a 46 m² living and dining room, and parking for three cars at the door. Upstairs, a family living room sits between two bedrooms and the master, which has a 7 m² bathroom of its own.',
@@ -579,15 +585,21 @@ export const DEVELOPMENTS: readonly Development[] = [
     address: 'Ahmadu Bello Way, Mabushi, Abuja',
     typology: '4-bed apartments and a 5-bed penthouse',
     // floorArea: TODO: Confirm with GREY sales team - the brochure states no areas.
-    cardSpec: ['Residential', 'Off-plan'],
+    cardSpec: ['4-bed apartments', '5-bed penthouse'],
     intro: 'A contemporary residential development in the heart of Mabushi — elevated living, built to the GREY standard.',
-    cover: { src: 'assets/projects/grey-altura-cover.webp', alt: 'Grey Altura brochure cover — Mabushi, Abuja' },
+    // The card shows the same dusk elevation as the detail page, not the brochure cover.
+    cover: {
+      src: 'assets/projects/hero-grey-altura-1100.webp', srcLarge: 'assets/projects/hero-grey-altura-2000.webp',
+      alt: "Grey Altura — side elevation at dusk, with curved balconies and the entrance gate, Mabushi, Abuja. Artist's impression.",
+      kind: 'impression', focus: '70% 35%',
+    },
     hero: {
       src: 'assets/projects/hero-grey-altura-1100.webp', srcLarge: 'assets/projects/hero-grey-altura-2000.webp',
       alt: "Grey Altura — side elevation at dusk, with curved balconies and the entrance gate, Mabushi, Abuja. Artist's impression.",
       kind: 'impression', focus: '70% 35%',
     },
     brochure: 'assets/brochures/grey-altura-brochure.pdf',
+    overviewTitle: 'Deep overhangs, glass to the floor.',
     narrative: [
       'Grey Altura is a building of apartments off Ahmadu Bello Way. Curved roof lines and deep overhangs shade the glass behind them, so the rooms can have floor-to-ceiling windows.',
       'From the first to the sixth floor, two four-bedroom apartments share each landing, one on either side of the lift and stair. Every bedroom is en-suite, and a private living room is set apart from the main living and dining space. The penthouse takes a whole floor, with five bedrooms and its own gym.',
@@ -663,6 +675,7 @@ export const DEVELOPMENTS: readonly Development[] = [
       alt: "Eden I — the terrace homes seen from the estate road, Katampe, Abuja. Artist's impression.", kind: 'impression',
     },
     brochure: 'assets/brochures/eden-i-brochure.pdf',
+    overviewTitle: 'Where the EDEN line began.',
     narrative: [
       'Eden I is where the EDEN line began: a collection of four-bedroom townhomes in Katampe, complete and delivered.',
       'A small courtyard is the idea behind the plan. It is drawn at the same point on all three floors, across from the stair. Around it the house moves from a 47 m² living room at the entrance, through a family living room and mini lounge, to a 37 m² master’s suite at the top.',

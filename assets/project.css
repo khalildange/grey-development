@@ -156,6 +156,9 @@ html:not(.js) :is(.fp-tabs, .fp-levels, .fin-tabs, .fin-head, .pay-controls) { d
   .fin-row { padding:1.1rem 0; }
 }
 .fin-foot { display:grid; gap:1.75rem 4rem; margin-top:2.5rem; } .fin-foot .note { max-width:42rem; }
+/* One line under the schedule for what the brochure leaves out: a bronze rule, set in the display face. */
+.fin-callout { grid-column:1 / -1; max-width:44rem; padding-left:1.25rem; border-left:1px solid var(--accent); font-family:var(--f-display); font-size:1.25rem; line-height:1.4; color:var(--fg); text-wrap:pretty; }
+@media (min-width:768px) { .fin-callout { font-size:1.4375rem; } }
 .fin-cta { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 2rem; } .fin-cta .golink { min-height:2.75rem; }
 @media (min-width:1024px) { .fin-foot { grid-template-columns:minmax(0,1fr) auto; align-items:center; } }
 

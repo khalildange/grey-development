@@ -209,7 +209,7 @@ def card_html(d, wide):
           <!-- {d['name']} -->
           <article class="card reveal{' is-wide' if wide else ''}" data-status="{d['status']}" data-location="{d['district']}" data-stage="{d['stage']}"{label} data-updated="{d['target']}">
             <div class="card-media"{f' data-media="{kind}"' if kind else ''}>
-              <img src="{c['src']}"{sset} width="{w}" height="{h}" alt="{html.escape(c['alt'], quote=False)}" loading="lazy" decoding="async" />
+              <img src="{c['src']}"{sset} width="{w}" height="{h}" alt="{html.escape(c['alt'], quote=False)}" loading="lazy" decoding="async"{f' style="object-position:{c["focus"]}"' if c.get('focus') else ''} />
               <span class="badge{'' if d['status'] == 'selling' else ' badge--quiet'}"><i aria-hidden="true"></i>{STATUS[d['status']].title()}</span>
             </div>
             <div class="card-body">
@@ -253,7 +253,7 @@ def page(d, devs, head, header, footer, cfg):
     assert len(sdesc) <= 160, (slug, len(sdesc))
     og_w, og_h = img_size(ROOT / cover.lstrip('/'))
     compare = rebase(compare_block(cfg)) if slug == 'eden-i' and DELIVERED.exists() else ''
-    main, after = project_page(d, devs, cfg['email'], compare)
+    main, after = project_page(d, devs, cfg['email'], compare, form_config(cfg))
     ld = json.dumps({
         '@context': 'https://schema.org',
         '@graph': [
@@ -408,29 +408,24 @@ def proof_block(cfg):
 DELIVERED = ROOT / 'assets/projects/eden-i/delivered.jpg'
 
 
-def compare_block(cfg):
+def compare_block(cfg, eden=None):
     """The Eden I comparison slider: the brochure rendering against the delivered building.
-    Save the handover photograph as assets/projects/eden-i/delivered.jpg (landscape, about
-    2000px wide, taken from the same viewpoint as view-eden-i) and run ./build.sh: the WebP
-    copy, the image and the caption follow. Until then the delivered side is a marked slot.
-    "show_empty_slot": false in site.json hides the slider and shows the rendering alone."""
+    It appears only once the handover photograph exists: save it as
+    assets/projects/eden-i/delivered.jpg (landscape, about 2000px wide, taken from the same
+    viewpoint as view-eden-i) and run ./build.sh; the WebP copy, image and caption follow.
+    Until then the home page shows Eden I's delivery record (delivery_card) in its place."""
+    photo = DELIVERED
+    if not photo.exists():
+        return delivery_card(eden) if eden else ''
     base = 'assets/projects/view-eden-i'
     img = (f'<img src="{base}-1100.webp" srcset="{base}-1100.webp 1100w, {base}-2000.webp 2000w" sizes="(min-width:1024px) 52vw, 92vw" '
            'width="1100" height="622" alt="Eden I, Katampe: the terrace homes from the estate road, as rendered." loading="lazy" decoding="async" />')
-    photo = DELIVERED
-    if photo.exists():
-        if not photo.with_suffix('.webp').exists() or photo.with_suffix('.webp').stat().st_mtime < photo.stat().st_mtime:
-            webp(photo)
-        w, h = img_size(photo)
-        side = (f'<img src="assets/projects/eden-i/delivered.webp" width="{w}" height="{h}" '
-                'alt="Eden I, Katampe: the completed terrace homes, photographed." loading="lazy" decoding="async" />')
-        cap = 'Eden I, Katampe. Left, the brochure rendering. Right, the completed homes.'
-    elif cfg.get('eden_i_compare', {}).get('show_empty_slot', True):
-        side = '<div class="compare-slot"><p>Eden I, Katampe<br />Handover photograph to follow</p></div>'
-        cap = 'Eden I, Katampe. Left, the brochure rendering. Right, reserved for the handover photograph.'
-    else:
-        return (f'<figure class="reveal" data-delay="1"><div class="compare" style="cursor:default">{img}</div>'
-                '<figcaption class="figcap">Eden I, Katampe. Artist\u2019s impression.</figcaption></figure>')
+    if not photo.with_suffix('.webp').exists() or photo.with_suffix('.webp').stat().st_mtime < photo.stat().st_mtime:
+        webp(photo)
+    w, h = img_size(photo)
+    side = (f'<img src="assets/projects/eden-i/delivered.webp" width="{w}" height="{h}" '
+            'alt="Eden I, Katampe: the completed terrace homes, photographed." loading="lazy" decoding="async" />')
+    cap = 'Eden I, Katampe. Left, the brochure rendering. Right, the completed homes.'
     knob = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>'
     return (f'<figure class="reveal" data-delay="1">\n            <div class="compare" id="compare">\n'
             f'              <div class="compare-b">{side}<span class="compare-tag">Delivered</span></div>\n'
@@ -441,6 +436,22 @@ def compare_block(cfg):
             '            <div class="compare-jump"><button type="button" data-pos="100" aria-pressed="false">View rendering</button>'
             '<button type="button" data-pos="0" aria-pressed="false">View delivered</button></div>\n'
             f'            <figcaption class="figcap">{cap}</figcaption>\n          </figure>')
+
+
+def delivery_card(d):
+    """Eden I's delivery record, in the slider's place until the handover photograph exists.
+    Every line comes from the development data."""
+    rows = [('Programme', 'All five stages complete'), ('Status', STATUS[d['status']].capitalize() + ' and delivered'),
+            ('Homes', d['typology'][0].upper() + d['typology'][1:])] + ([('Floor area', d['floorArea'])] if d.get('floorArea') else [])
+    dl = ''.join(f'<div><dt>{k}</dt><dd>{e(v)}</dd></div>' for k, v in rows)
+    arrow = '<svg class="ico ico-14 nudge-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+    return (f'<div class="reveal rec-card" data-delay="1">\n'
+            f'            <p class="eyebrow">Delivery record &middot; {e(d["name"])}, {e(d["location"].split(",")[0])}</p>\n'
+            '            <p class="display h-sub rec-title">Built, finished and handed over.</p>\n'
+            f'            <dl class="rec-rows">{dl}</dl>\n'
+            f'            <p class="rec-note">{e(d["name"])} is where the standard can be checked. Ask us to arrange a visit before you choose a home elsewhere in the collection.</p>\n'
+            f'            <a href="developments/{d["slug"]}/" class="btn btn-line rec-go">Inspect {e(d["name"])} {arrow}</a>\n'
+            '          </div>')
 
 
 def fix_img_sizes(src):
@@ -456,9 +467,21 @@ def fix_img_sizes(src):
     return re.sub(r'<img\s[^>]*>', fix, src)
 
 
+def form_config(cfg):
+    """Where the enquiry forms send. An empty endpoint keeps the email-app hand-off."""
+    endpoint = cfg.get('form_endpoint', '').strip()
+    if endpoint:
+        assert endpoint.startswith('https://'), 'site.json: form_endpoint must be an https:// URL'
+        assert cfg.get('form_service', '').strip(), 'site.json: name the form service in form_service, for the privacy page'
+    return {'endpoint': endpoint, 'key': cfg.get('form_access_key', '').strip()}
+
+
 def apply_site_config(src):
-    """Write the contact email from site.json into index.html wherever it appears."""
-    email = json.loads((ROOT / 'site.json').read_text())['email']
+    """Write the contact email and form endpoint from site.json into index.html."""
+    cfg = json.loads((ROOT / 'site.json').read_text())
+    email = cfg['email']
+    form = json.dumps(form_config(cfg))
+    src = re.sub(r"(const FORM = )\{[^\n]*\}(;)", lambda m: m[1] + form + m[2], src, count=1)
     src = re.sub(r'(<a data-site-email href="mailto:)[^"]*("[^>]*>)[^<]*(</a>)', lambda m: m[1] + email + m[2] + email + m[3], src)
     src = re.sub(r'("email": ")[^"]*(")', lambda m: m[1] + email + m[2], src, count=1)
     src = re.sub(r"(const CONTACT_EMAIL = ')[^']*(')", lambda m: m[1] + email + m[2], src, count=1)
@@ -468,10 +491,12 @@ def apply_site_config(src):
 def main():
     src = (ROOT / 'index.html').read_text()
     cfg = json.loads((ROOT / 'site.json').read_text())
+    form_config(cfg)
+    devs = load_developments()
+    eden = next(x for x in devs if x['slug'] == 'eden-i')
     new = apply_site_config(src)
     new = re.sub(r'<!-- PROOF:start -->.*?<!-- PROOF:end -->', lambda m: '<!-- PROOF:start -->' + proof_block(cfg) + '<!-- PROOF:end -->', new, flags=re.S)
-    new = re.sub(r'<!-- COMPARE:start -->.*?<!-- COMPARE:end -->', lambda m: '<!-- COMPARE:start -->' + compare_block(cfg) + '<!-- COMPARE:end -->', new, flags=re.S)
-    devs = load_developments()
+    new = re.sub(r'<!-- COMPARE:start -->.*?<!-- COMPARE:end -->', lambda m: '<!-- COMPARE:start -->' + compare_block(cfg, eden) + '<!-- COMPARE:end -->', new, flags=re.S)
     cards = ''.join(card_html(d, d is devs[0] or d is devs[-1]) for d in devs)   # first and last run the full width
     new = re.sub(r'<!-- CARDS:start.*?<!-- CARDS:end -->', lambda m: '<!-- CARDS:start (written by build_pages.py from src/data/developments.ts) -->' + cards + '          <!-- CARDS:end -->', new, flags=re.S)
     new = fix_img_sizes(new)
@@ -520,6 +545,10 @@ def main():
         body = body[body.index('-->') + 3:].lstrip('\n')          # drop the source note
         for k, v in fill.items():
             body = body.replace(k, v)
+        if slug == 'privacy' and form_config(cfg)['endpoint']:
+            old = re.search(r'<p data-form-privacy>.*?</p>', body, re.S)
+            assert old, 'src/privacy.html: the form paragraph lost its data-form-privacy marker'
+            body = body.replace(old.group(0), f'<p data-form-privacy>When you send the form, your details go to {e(cfg["form_service"])}, the service we use to receive enquiries, which passes them on to us. If the form cannot be sent, it offers WhatsApp instead.</p>')
         assert '{{' not in body, f'unfilled placeholder in src/{slug}.html'
         # contact email from site.json, as on the home page
         body = re.sub(r'(<a data-site-email href="mailto:)[^"]*("[^>]*>)[^<]*(</a>)',

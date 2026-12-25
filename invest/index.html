@@ -490,6 +490,18 @@
 
     /* Phones (under 768px) */
     .hero-prog { display:none; }
+    /* Eden I's delivery record, in the comparison's place until the handover photograph exists. */
+    .rec-card { display:flex; flex-direction:column; gap:1.5rem; padding:2rem; border:1px solid var(--line); border-radius:var(--r-lg); background:var(--obsidian-2); }
+    .rec-title { margin-top:-.5rem; }
+    .rec-rows > div { display:flex; justify-content:space-between; gap:1.5rem; padding:.875rem 0; border-top:1px solid var(--line); }
+    .rec-rows > div:last-child { border-bottom:1px solid var(--line); }
+    .rec-rows dt { font-family:var(--f-mono); font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; color:var(--fg-3); }
+    .rec-rows dd { text-align:right; color:var(--fg); }
+    .rec-note { max-width:34rem; color:var(--fg-2); }
+    .rec-go { align-self:flex-start; }
+    @media (min-width:768px) { .rec-card { padding:2.5rem; } }
+    /* Spam trap on the enquiry forms: off screen, never focused, read by bots only. */
+    .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
     .compare-jump { display:none; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.5rem; margin-top:1rem; }
     .compare-jump button { min-height:2.75rem; border:1px solid var(--field); border-radius:var(--r-pill); background:none; cursor:pointer; font-size:.8125rem; font-weight:500; color:var(--fg); }
     .compare-jump button[aria-pressed="true"] { background:var(--fg); border-color:var(--fg); color:var(--bg); }
